@@ -1,0 +1,1395 @@
+# Compose overlay for the existing Dockerized LiteLLM stack.
+# Run together with your existing compose file, e.g.:
+#   docker compose -f docker-compose.yml -f docker-compose.warp-egress.yml up -d
+#
+# This fabric declares 112 distinct credential identities (family consolidation keeps
+# every key) and the overlay ships 112 independently addressable WARP workers
+# for credential-affine egress. Strict isolation is based on VERIFIED UNIQUE PUBLIC
+# EXITS, not merely worker count.
+#
+# The upstream dublok/cloudflare-warp image is CC-BY-NC-4.0. For commercial use,
+# set WARP_DOCKER_IMAGE to a compatible independently-addressable WARP proxy image.
+
+services:
+  litellm:
+    environment:
+      WARP_EGRESS_ENABLED: "${WARP_EGRESS_ENABLED:-false}"
+      WARP_EGRESS_REDIS_URL: "${WARP_EGRESS_REDIS_URL:-redis://redis:6379/0}"
+      WARP_EGRESS_REDIS_PREFIX: "${WARP_EGRESS_REDIS_PREFIX:-litellm:warp_egress:v1}"
+      WARP_EGRESS_FAIL_OPEN: "${WARP_EGRESS_FAIL_OPEN:-false}"
+      WARP_EGRESS_FAILURE_THRESHOLD: "${WARP_EGRESS_FAILURE_THRESHOLD:-3}"
+      WARP_EGRESS_REQUIRE_UNIQUE_EXIT: "${WARP_EGRESS_REQUIRE_UNIQUE_EXIT:-true}"
+      WARP_EGRESS_STRICT_LITELLM_VERSION: "${WARP_EGRESS_STRICT_LITELLM_VERSION:-true}"
+      WARP_EGRESS_MANAGER_URL: "http://warp-egress-manager:8088"
+      # WARP_EGRESS_FINGERPRINT_SECRET and WARP_EGRESS_ADMIN_TOKEN come from
+      # the base compose file's env_file (.env). They are NOT re-mapped here
+      # via ${VAR}: an environment: entry (even empty) overrides env_file, and
+      # bare ${VAR} (no default) resolved empty for these keys.
+    volumes:
+      - ./plugins:/app/plugins:ro
+      - ./warp_egress:/app/warp_egress:ro
+      - ./scripts:/app/scripts:ro
+
+  warp-egress-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile.warp-egress-manager
+    restart: unless-stopped
+    env_file:
+      - "${APPLYPILOT_DIR:-$USERPROFILE/.applypilot}/.env"
+    environment:
+      WARP_EGRESS_REDIS_URL: "${WARP_EGRESS_REDIS_URL:-redis://redis:6379/0}"
+      WARP_EGRESS_REDIS_PREFIX: "${WARP_EGRESS_REDIS_PREFIX:-litellm:warp_egress:v1}"
+      WARP_EGRESS_HEALTH_INTERVAL_SECONDS: "${WARP_EGRESS_HEALTH_INTERVAL_SECONDS:-30}"
+      WARP_EGRESS_REQUIRE_UNIQUE_EXIT: "${WARP_EGRESS_REQUIRE_UNIQUE_EXIT:-true}"
+      WARP_EGRESS_EXTERNAL_IP_URL: "${WARP_EGRESS_EXTERNAL_IP_URL:-https://ifconfig.co/json}"
+      WARP_EGRESS_REQUIRE_EXTERNAL_IP: "${WARP_EGRESS_REQUIRE_EXTERNAL_IP:-true}"
+      WARP_EGRESS_EXTERNAL_VERIFY_INTERVAL_SECONDS: "${WARP_EGRESS_EXTERNAL_VERIFY_INTERVAL_SECONDS:-300}"
+      WARP_EGRESS_WORKERS: "warp-01=http://warp-01:8080, warp-02=http://warp-02:8080, warp-03=http://warp-03:8080, warp-04=http://warp-04:8080, warp-05=http://warp-05:8080, warp-06=http://warp-06:8080, warp-07=http://warp-07:8080, warp-08=http://warp-08:8080, warp-09=http://warp-09:8080, warp-10=http://warp-10:8080, warp-11=http://warp-11:8080, warp-12=http://warp-12:8080, warp-13=http://warp-13:8080, warp-14=http://warp-14:8080, warp-15=http://warp-15:8080, warp-16=http://warp-16:8080, warp-17=http://warp-17:8080, warp-18=http://warp-18:8080, warp-19=http://warp-19:8080, warp-20=http://warp-20:8080, warp-21=http://warp-21:8080, warp-22=http://warp-22:8080, warp-23=http://warp-23:8080, warp-24=http://warp-24:8080, warp-25=http://warp-25:8080, warp-26=http://warp-26:8080, warp-27=http://warp-27:8080, warp-28=http://warp-28:8080, warp-29=http://warp-29:8080, warp-30=http://warp-30:8080, warp-31=http://warp-31:8080, warp-32=http://warp-32:8080, warp-33=http://warp-33:8080, warp-34=http://warp-34:8080, warp-35=http://warp-35:8080, warp-36=http://warp-36:8080, warp-37=http://warp-37:8080, warp-38=http://warp-38:8080, warp-39=http://warp-39:8080, warp-40=http://warp-40:8080, warp-41=http://warp-41:8080, warp-42=http://warp-42:8080, warp-43=http://warp-43:8080, warp-44=http://warp-44:8080, warp-45=http://warp-45:8080, warp-46=http://warp-46:8080, warp-47=http://warp-47:8080, warp-48=http://warp-48:8080, warp-49=http://warp-49:8080, warp-50=http://warp-50:8080, warp-51=http://warp-51:8080, warp-52=http://warp-52:8080, warp-53=http://warp-53:8080, warp-54=http://warp-54:8080, warp-55=http://warp-55:8080, warp-56=http://warp-56:8080, warp-57=http://warp-57:8080, warp-58=http://warp-58:8080, warp-59=http://warp-59:8080, warp-60=http://warp-60:8080, warp-61=http://warp-61:8080, warp-62=http://warp-62:8080, warp-63=http://warp-63:8080, warp-64=http://warp-64:8080, warp-65=http://warp-65:8080, warp-66=http://warp-66:8080, warp-67=http://warp-67:8080, warp-68=http://warp-68:8080, warp-69=http://warp-69:8080, warp-70=http://warp-70:8080, warp-71=http://warp-71:8080, warp-72=http://warp-72:8080, warp-73=http://warp-73:8080, warp-74=http://warp-74:8080, warp-75=http://warp-75:8080, warp-76=http://warp-76:8080, warp-77=http://warp-77:8080, warp-78=http://warp-78:8080, warp-79=http://warp-79:8080, warp-80=http://warp-80:8080, warp-81=http://warp-81:8080, warp-82=http://warp-82:8080, warp-83=http://warp-83:8080, warp-84=http://warp-84:8080, warp-85=http://warp-85:8080, warp-86=http://warp-86:8080, warp-87=http://warp-87:8080, warp-88=http://warp-88:8080, warp-89=http://warp-89:8080, warp-90=http://warp-90:8080, warp-91=http://warp-91:8080, warp-92=http://warp-92:8080, warp-93=http://warp-93:8080, warp-94=http://warp-94:8080, warp-95=http://warp-95:8080, warp-96=http://warp-96:8080, warp-97=http://warp-97:8080, warp-98=http://warp-98:8080, warp-99=http://warp-99:8080, warp-100=http://warp-100:8080, warp-101=http://warp-101:8080, warp-102=http://warp-102:8080, warp-103=http://warp-103:8080, warp-104=http://warp-104:8080, warp-105=http://warp-105:8080, warp-106=http://warp-106:8080, warp-107=http://warp-107:8080, warp-108=http://warp-108:8080, warp-109=http://warp-109:8080, warp-110=http://warp-110:8080, warp-111=http://warp-111:8080, warp-112=http://warp-112:8080"
+    depends_on:
+      - warp-01
+      - warp-02
+      - warp-03
+      - warp-04
+      - warp-05
+      - warp-06
+      - warp-07
+      - warp-08
+      - warp-09
+      - warp-10
+      - warp-11
+      - warp-12
+      - warp-13
+      - warp-14
+      - warp-15
+      - warp-16
+      - warp-17
+      - warp-18
+      - warp-19
+      - warp-20
+      - warp-21
+      - warp-22
+      - warp-23
+      - warp-24
+      - warp-25
+      - warp-26
+      - warp-27
+      - warp-28
+      - warp-29
+      - warp-30
+      - warp-31
+      - warp-32
+      - warp-33
+      - warp-34
+      - warp-35
+      - warp-36
+      - warp-37
+      - warp-38
+      - warp-39
+      - warp-40
+      - warp-41
+      - warp-42
+      - warp-43
+      - warp-44
+      - warp-45
+      - warp-46
+      - warp-47
+      - warp-48
+      - warp-49
+      - warp-50
+      - warp-51
+      - warp-52
+      - warp-53
+      - warp-54
+      - warp-55
+      - warp-56
+      - warp-57
+      - warp-58
+      - warp-59
+      - warp-60
+      - warp-61
+      - warp-62
+      - warp-63
+      - warp-64
+      - warp-65
+      - warp-66
+      - warp-67
+      - warp-68
+      - warp-69
+      - warp-70
+      - warp-71
+      - warp-72
+      - warp-73
+      - warp-74
+      - warp-75
+      - warp-76
+      - warp-77
+      - warp-78
+      - warp-79
+      - warp-80
+      - warp-81
+      - warp-82
+      - warp-83
+      - warp-84
+      - warp-85
+      - warp-86
+      - warp-87
+      - warp-88
+      - warp-89
+      - warp-90
+      - warp-91
+      - warp-92
+      - warp-93
+      - warp-94
+      - warp-95
+      - warp-96
+      - warp-97
+      - warp-98
+      - warp-99
+      - warp-100
+      - warp-101
+      - warp-102
+      - warp-103
+      - warp-104
+      - warp-105
+      - warp-106
+      - warp-107
+      - warp-108
+      - warp-109
+      - warp-110
+      - warp-111
+      - warp-112
+
+  warp-01:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-01-data:/var/lib/cloudflare-warp
+
+  warp-02:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-02-data:/var/lib/cloudflare-warp
+
+  warp-03:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-03-data:/var/lib/cloudflare-warp
+
+  warp-04:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-04-data:/var/lib/cloudflare-warp
+
+  warp-05:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-05-data:/var/lib/cloudflare-warp
+
+  warp-06:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-06-data:/var/lib/cloudflare-warp
+
+  warp-07:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-07-data:/var/lib/cloudflare-warp
+
+  warp-08:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-08-data:/var/lib/cloudflare-warp
+
+  warp-09:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-09-data:/var/lib/cloudflare-warp
+
+  warp-10:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-10-data:/var/lib/cloudflare-warp
+
+  warp-11:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-11-data:/var/lib/cloudflare-warp
+
+  warp-12:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-12-data:/var/lib/cloudflare-warp
+
+  warp-13:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-13-data:/var/lib/cloudflare-warp
+
+  warp-14:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-14-data:/var/lib/cloudflare-warp
+
+  warp-15:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-15-data:/var/lib/cloudflare-warp
+
+  warp-16:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-16-data:/var/lib/cloudflare-warp
+
+  warp-17:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-17-data:/var/lib/cloudflare-warp
+
+  warp-18:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-18-data:/var/lib/cloudflare-warp
+
+  warp-19:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-19-data:/var/lib/cloudflare-warp
+
+  warp-20:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-20-data:/var/lib/cloudflare-warp
+
+  warp-21:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-21-data:/var/lib/cloudflare-warp
+
+  warp-22:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-22-data:/var/lib/cloudflare-warp
+
+  warp-23:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-23-data:/var/lib/cloudflare-warp
+
+  warp-24:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-24-data:/var/lib/cloudflare-warp
+
+  warp-25:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-25-data:/var/lib/cloudflare-warp
+
+  warp-26:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-26-data:/var/lib/cloudflare-warp
+
+  warp-27:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-27-data:/var/lib/cloudflare-warp
+
+  warp-28:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-28-data:/var/lib/cloudflare-warp
+
+  warp-29:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-29-data:/var/lib/cloudflare-warp
+
+  warp-30:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-30-data:/var/lib/cloudflare-warp
+
+  warp-31:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-31-data:/var/lib/cloudflare-warp
+
+  warp-32:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-32-data:/var/lib/cloudflare-warp
+
+  warp-33:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-33-data:/var/lib/cloudflare-warp
+
+  warp-34:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-34-data:/var/lib/cloudflare-warp
+
+  warp-35:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-35-data:/var/lib/cloudflare-warp
+
+  warp-36:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-36-data:/var/lib/cloudflare-warp
+
+  warp-37:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-37-data:/var/lib/cloudflare-warp
+
+  warp-38:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-38-data:/var/lib/cloudflare-warp
+
+  warp-39:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-39-data:/var/lib/cloudflare-warp
+
+  warp-40:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-40-data:/var/lib/cloudflare-warp
+
+  warp-41:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-41-data:/var/lib/cloudflare-warp
+
+  warp-42:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-42-data:/var/lib/cloudflare-warp
+
+  warp-43:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-43-data:/var/lib/cloudflare-warp
+
+  warp-44:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-44-data:/var/lib/cloudflare-warp
+
+  warp-45:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-45-data:/var/lib/cloudflare-warp
+
+  warp-46:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-46-data:/var/lib/cloudflare-warp
+
+  warp-47:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-47-data:/var/lib/cloudflare-warp
+
+  warp-48:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-48-data:/var/lib/cloudflare-warp
+
+  warp-49:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-49-data:/var/lib/cloudflare-warp
+
+  warp-50:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-50-data:/var/lib/cloudflare-warp
+
+  warp-51:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-51-data:/var/lib/cloudflare-warp
+
+  warp-52:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-52-data:/var/lib/cloudflare-warp
+
+  warp-53:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-53-data:/var/lib/cloudflare-warp
+
+  warp-54:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-54-data:/var/lib/cloudflare-warp
+
+  warp-55:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-55-data:/var/lib/cloudflare-warp
+
+  warp-56:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-56-data:/var/lib/cloudflare-warp
+
+  warp-57:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-57-data:/var/lib/cloudflare-warp
+
+  warp-58:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-58-data:/var/lib/cloudflare-warp
+
+  warp-59:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-59-data:/var/lib/cloudflare-warp
+
+  warp-60:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-60-data:/var/lib/cloudflare-warp
+
+  warp-61:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-61-data:/var/lib/cloudflare-warp
+
+  warp-62:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-62-data:/var/lib/cloudflare-warp
+
+  warp-63:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-63-data:/var/lib/cloudflare-warp
+
+  warp-64:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-64-data:/var/lib/cloudflare-warp
+
+  warp-65:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-65-data:/var/lib/cloudflare-warp
+
+  warp-66:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-66-data:/var/lib/cloudflare-warp
+
+  warp-67:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-67-data:/var/lib/cloudflare-warp
+
+  warp-68:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-68-data:/var/lib/cloudflare-warp
+
+  warp-69:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-69-data:/var/lib/cloudflare-warp
+
+  warp-70:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-70-data:/var/lib/cloudflare-warp
+
+  warp-71:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-71-data:/var/lib/cloudflare-warp
+
+  warp-72:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-72-data:/var/lib/cloudflare-warp
+
+  warp-73:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-73-data:/var/lib/cloudflare-warp
+
+  warp-74:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-74-data:/var/lib/cloudflare-warp
+
+  warp-75:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-75-data:/var/lib/cloudflare-warp
+
+  warp-76:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-76-data:/var/lib/cloudflare-warp
+
+  warp-77:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-77-data:/var/lib/cloudflare-warp
+
+  warp-78:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-78-data:/var/lib/cloudflare-warp
+
+  warp-79:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-79-data:/var/lib/cloudflare-warp
+
+  warp-80:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-80-data:/var/lib/cloudflare-warp
+
+  warp-81:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-81-data:/var/lib/cloudflare-warp
+
+  warp-82:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-82-data:/var/lib/cloudflare-warp
+
+  warp-83:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-83-data:/var/lib/cloudflare-warp
+
+  warp-84:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-84-data:/var/lib/cloudflare-warp
+
+  warp-85:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-85-data:/var/lib/cloudflare-warp
+
+  warp-86:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-86-data:/var/lib/cloudflare-warp
+
+  warp-87:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-87-data:/var/lib/cloudflare-warp
+
+  warp-88:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-88-data:/var/lib/cloudflare-warp
+
+  warp-89:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-89-data:/var/lib/cloudflare-warp
+
+  warp-90:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-90-data:/var/lib/cloudflare-warp
+
+  warp-91:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-91-data:/var/lib/cloudflare-warp
+
+  warp-92:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-92-data:/var/lib/cloudflare-warp
+
+  warp-93:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-93-data:/var/lib/cloudflare-warp
+
+  warp-94:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-94-data:/var/lib/cloudflare-warp
+
+  warp-95:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-95-data:/var/lib/cloudflare-warp
+
+  warp-96:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-96-data:/var/lib/cloudflare-warp
+
+  warp-97:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-97-data:/var/lib/cloudflare-warp
+
+  warp-98:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-98-data:/var/lib/cloudflare-warp
+
+  warp-99:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-99-data:/var/lib/cloudflare-warp
+
+  warp-100:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-100-data:/var/lib/cloudflare-warp
+
+  warp-101:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-101-data:/var/lib/cloudflare-warp
+
+  warp-102:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-102-data:/var/lib/cloudflare-warp
+
+  warp-103:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-103-data:/var/lib/cloudflare-warp
+
+  warp-104:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-104-data:/var/lib/cloudflare-warp
+
+  warp-105:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-105-data:/var/lib/cloudflare-warp
+
+  warp-106:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-106-data:/var/lib/cloudflare-warp
+
+  warp-107:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-107-data:/var/lib/cloudflare-warp
+
+  warp-108:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-108-data:/var/lib/cloudflare-warp
+
+  warp-109:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-109-data:/var/lib/cloudflare-warp
+
+  warp-110:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-110-data:/var/lib/cloudflare-warp
+
+  warp-111:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-111-data:/var/lib/cloudflare-warp
+
+  warp-112:
+    image: ${WARP_DOCKER_IMAGE:-dublok/cloudflare-warp:latest}
+    restart: unless-stopped
+    environment:
+      WARP_INSTANCES: "1"
+      PROXY_MAX_CONN: "${WARP_PROXY_MAX_CONN:-100}"
+      PROXY_MAX_RPS: "${WARP_PROXY_MAX_RPS:-100}"
+    volumes:
+      - warp-112-data:/var/lib/cloudflare-warp
+
+volumes:
+  warp-01-data:
+  warp-02-data:
+  warp-03-data:
+  warp-04-data:
+  warp-05-data:
+  warp-06-data:
+  warp-07-data:
+  warp-08-data:
+  warp-09-data:
+  warp-10-data:
+  warp-11-data:
+  warp-12-data:
+  warp-13-data:
+  warp-14-data:
+  warp-15-data:
+  warp-16-data:
+  warp-17-data:
+  warp-18-data:
+  warp-19-data:
+  warp-20-data:
+  warp-21-data:
+  warp-22-data:
+  warp-23-data:
+  warp-24-data:
+  warp-25-data:
+  warp-26-data:
+  warp-27-data:
+  warp-28-data:
+  warp-29-data:
+  warp-30-data:
+  warp-31-data:
+  warp-32-data:
+  warp-33-data:
+  warp-34-data:
+  warp-35-data:
+  warp-36-data:
+  warp-37-data:
+  warp-38-data:
+  warp-39-data:
+  warp-40-data:
+  warp-41-data:
+  warp-42-data:
+  warp-43-data:
+  warp-44-data:
+  warp-45-data:
+  warp-46-data:
+  warp-47-data:
+  warp-48-data:
+  warp-49-data:
+  warp-50-data:
+  warp-51-data:
+  warp-52-data:
+  warp-53-data:
+  warp-54-data:
+  warp-55-data:
+  warp-56-data:
+  warp-57-data:
+  warp-58-data:
+  warp-59-data:
+  warp-60-data:
+  warp-61-data:
+  warp-62-data:
+  warp-63-data:
+  warp-64-data:
+  warp-65-data:
+  warp-66-data:
+  warp-67-data:
+  warp-68-data:
+  warp-69-data:
+  warp-70-data:
+  warp-71-data:
+  warp-72-data:
+  warp-73-data:
+  warp-74-data:
+  warp-75-data:
+  warp-76-data:
+  warp-77-data:
+  warp-78-data:
+  warp-79-data:
+  warp-80-data:
+  warp-81-data:
+  warp-82-data:
+  warp-83-data:
+  warp-84-data:
+  warp-85-data:
+  warp-86-data:
+  warp-87-data:
+  warp-88-data:
+  warp-89-data:
+  warp-90-data:
+  warp-91-data:
+  warp-92-data:
+  warp-93-data:
+  warp-94-data:
+  warp-95-data:
+  warp-96-data:
+  warp-97-data:
+  warp-98-data:
+  warp-99-data:
+  warp-100-data:
+  warp-101-data:
+  warp-102-data:
+  warp-103-data:
+  warp-104-data:
+  warp-105-data:
+  warp-106-data:
+  warp-107-data:
+  warp-108-data:
+  warp-109-data:
+  warp-110-data:
+  warp-111-data:
+  warp-112-data:

@@ -1,0 +1,21 @@
+# Merge this into litellm.yaml after setting SLACK_WEBHOOK_URL or ALERTING_WEBHOOK_URL.
+general_settings:
+  alerting: ["slack"]
+  alert_types:
+    - llm_exceptions
+    - cooldown_deployment
+    - outage_alerts
+    - daily_reports
+    - fallback_reports
+  alerting_threshold: 300
+  alerting_args:
+    daily_report_frequency: 43200
+    report_check_interval: 3600
+    outage_alert_ttl: 60
+    minor_outage_alert_threshold: 5
+    major_outage_alert_threshold: 10
+    max_outage_alert_list_size: 1000
+    log_to_console: false
+
+litellm_settings:
+  redact_messages_in_exceptions: true

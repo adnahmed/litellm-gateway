@@ -1,0 +1,11 @@
+# Optional LiteLLM Headroom prompt-compression guardrail.
+# Merge this top-level block only after a Headroom sidecar is reachable.
+# It is intentionally opt-in during rollout.
+guardrails:
+  - guardrail_name: headroom-compression
+    litellm_params:
+      guardrail: headroom
+      mode: pre_call
+      api_base: os.environ/HEADROOM_API_BASE
+      # api_key: os.environ/HEADROOM_API_KEY
+      # default_on: true  # deliberately disabled initially

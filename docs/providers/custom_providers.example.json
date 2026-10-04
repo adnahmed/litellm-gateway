@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "providers": [
+    {
+      "id": "my-free-api",
+      "api_base": "https://api.example.com/v1",
+      "api_key_env": "MY_FREE_API_KEY",
+      "models": ["MODEL_ID"],
+      "rate_limits": {"rpm": 20, "rpd": 500},
+      "capabilities": {"tools": true, "streaming": true}
+    },
+    {
+      "id": "public-api",
+      "api_base": "https://public.example.com/v1"
+    }
+  ]
+}

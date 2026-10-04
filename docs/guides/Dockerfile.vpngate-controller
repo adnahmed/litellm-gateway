@@ -1,0 +1,17 @@
+FROM guides-vpngate-manager:latest
+
+# Add the docker CLI so the controller can restart worker containers via
+# the host docker socket mounted at /var/run/docker.sock.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && curl -fsSL https://download.docker.com/linux/static/stable/x86_64/docker-27.5.1.tgz -o /tmp/docker.tgz \
+    && tar -xzf /tmp/docker.tgz -C /tmp \
+    && install -o root -g root -m 0755 /tmp/docker/docker /usr/local/bin/docker \
+    && rm -rf /tmp/docker /tmp/docker.tgz
+
+WORKDIR /app
+COPY warp_egress /app/warp_egress
+COPY vpngate_egress /app/vpngate_egress
+COPY scripts /app/scripts
+
+CMD ["python", "vpngate_egress/controller.py"]

@@ -1,0 +1,453 @@
+# =============================================================================
+# LiteLLM Agent Fabric - Docker Compose (single operational stack)
+#
+# Replaces the old hand-written litellm-multi.yaml + minimal compose. Provides the
+# full runtime:
+#   * redis          - router state, exact cache, quota/cooldown, verified egress lease state
+#   * postgres       - LiteLLM proxy DB / virtual keys / spend (DATABASE_URL)
+#   * litellm        - the proxy (litellm.yaml + plugins + verified non-WARP egress)
+#   * raw-proxy + sing-box controllers - verified non-WARP credential-affine egress
+#   * prometheus + grafana - runtime/quota/refresh monitoring
+#
+# Target: LiteLLM 1.98.0 (see requirements.txt: litellm[proxy]==1.98.0).
+# EGRESS_ENABLED=true uses verified sing-box/raw-proxy/OpenVPN workers only.
+# Legacy WARP_EGRESS_* Redis/secret keys remain compatibility names, not a backend.
+#
+# Credentials go in docs/guides/.env (gitignored). Only .env.example is committed.
+# =============================================================================
+
+services:
+  flaresolverr:
+    image: ${FLARESOLVERR_IMAGE:-ghcr.io/flaresolverr/flaresolverr:latest}
+    init: true
+    restart: unless-stopped
+    environment:
+      LOG_LEVEL: warning
+    ports:
+      - "127.0.0.1:${FLARESOLVERR_PORT:-8191}:8191"
+    shm_size: 512mb
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - litellm-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-litellm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-litellm}
+    volumes:
+      - litellm-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  gateway-config:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway-refresh
+    image: applypilot-gateway-refresh:local
+    entrypoint: ["python", "/source/gateway_runtime.py", "bootstrap"]
+    volumes:
+      - .:/source:ro
+      - gateway-runtime:/gateway
+    network_mode: none
+    restart: "no"
+
+  gateway-refresh:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway-refresh
+    image: applypilot-gateway-refresh:local
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - "${LITELLM_ENV_FILE:-.env}"
+    environment:
+      GATEWAY_REFRESH_SECONDS: "${GATEWAY_REFRESH_SECONDS:-86400}"
+      GATEWAY_REFRESH_RETRY_SECONDS: "${GATEWAY_REFRESH_RETRY_SECONDS:-3600}"
+      PROVIDER_ERROR_DIRECTORY: /provider-errors
+      GATEWAY_WORKFLOW_LOCK: /gateway/refresh.lock
+    volumes:
+      - ..:/workspace/docs:ro
+      - ../providers:/workspace/docs/providers
+      - .:/workspace/docs/guides
+      - ./runtime/provider-errors:/provider-errors
+      - gateway-runtime:/gateway
+      - "${APPLYPILOT_DIR:-${USERPROFILE:-${HOME}}/.applypilot}/operations:/operations"
+    depends_on:
+      litellm:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+
+  litellm:
+    init: true
+    stop_grace_period: 11m
+    entrypoint: ["python", "-u", "/app/gateway-source/gateway_entrypoint.py"]
+    build:
+      context: .
+      dockerfile: Dockerfile.litellm
+      args:
+        LITELLM_BASE_IMAGE: "${LITELLM_IMAGE:-ghcr.io/berriai/litellm@sha256:20b5044b619055374061a6d5b7b08754cad75aeabbf82ddf4f69cc0cf80ddaf4}"
+    image: ${LITELLM_RUNTIME_IMAGE:-applypilot-litellm:1.98.0-socks}
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - .:/app/gateway-source:ro
+      - gateway-runtime:/gateway
+      - type: bind
+        source: ./litellm.yaml
+        target: /app/config.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./provider_quotas.generated.json
+        target: /app/provider_quotas.generated.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./plugins:/app/plugins:ro
+      - ./warp_egress:/app/warp_egress:ro
+      - ./scripts:/app/scripts:ro
+      - ./vpngate_egress:/app/vpngate_egress:ro
+      - ./runtime/provider-errors:/app/provider-errors
+    env_file:
+      - "${LITELLM_ENV_FILE:-.env}"
+    environment:
+      EGRESS_PARALLELISM_MODE: "${EGRESS_PARALLELISM_MODE:-bounded}"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379/0}"
+      DATABASE_URL: "${DATABASE_URL:-postgresql://${POSTGRES_USER:-litellm}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-litellm}}"
+      PROVIDER_QUOTA_CONFIG: /app/provider_quotas.generated.json
+      PROVIDER_CHANGE_PREFIX: "${PROVIDER_CHANGE_PREFIX:-litellm:catalog_change}"
+      PROVIDER_CHANGE_WINDOW_SECONDS: "${PROVIDER_CHANGE_WINDOW_SECONDS:-900}"
+      PROVIDER_CHANGE_STATE_TTL_SECONDS: "${PROVIDER_CHANGE_STATE_TTL_SECONDS:-604800}"
+      EGRESS_ENABLED: "${EGRESS_ENABLED:-true}"
+      EGRESS_PROVIDER_POLICY_FILE: /app/warp_egress/provider_regions.json
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      PROVIDER_ADMISSION_WAIT_SECONDS: "${PROVIDER_ADMISSION_WAIT_SECONDS:-90}"
+      PROVIDER_ERROR_DIRECTORY: /app/provider-errors
+      PROVIDER_QUOTA_FAIL_OPEN: "false"
+      PROVIDER_ENABLE_GLOBAL_INFLIGHT: "${PROVIDER_ENABLE_GLOBAL_INFLIGHT:-false}"
+      PROVIDER_GLOBAL_INFLIGHT: "${PROVIDER_GLOBAL_INFLIGHT:-0}"
+      PROVIDER_ADMISSION_LEASE_SECONDS: "${PROVIDER_ADMISSION_LEASE_SECONDS:-360}"
+      PROVIDER_INFLIGHT_REQUESTY: "${PROVIDER_INFLIGHT_REQUESTY:-}"
+      EGRESS_ALLOWED_BACKENDS: "${EGRESS_ALLOWED_BACKENDS:-singbox}"
+      GEMINI_EGRESS_COUNTRY_TTL_SECONDS: "${GEMINI_EGRESS_COUNTRY_TTL_SECONDS:-600}"
+      WARP_EGRESS_REDIS_URL: "${WARP_EGRESS_REDIS_URL:-redis://redis:6379/0}"
+      WARP_EGRESS_REDIS_PREFIX: "${WARP_EGRESS_REDIS_PREFIX:-litellm:warp_egress:v1}"
+      WARP_EGRESS_FAIL_OPEN: "${WARP_EGRESS_FAIL_OPEN:-false}"
+      WARP_EGRESS_FAILURE_THRESHOLD: "${WARP_EGRESS_FAILURE_THRESHOLD:-3}"
+      WARP_EGRESS_REQUIRE_UNIQUE_EXIT: "${WARP_EGRESS_REQUIRE_UNIQUE_EXIT:-true}"
+      WARP_EGRESS_STRICT_LITELLM_VERSION: "${WARP_EGRESS_STRICT_LITELLM_VERSION:-true}"
+      # NOTE: LITELLM_MASTER_KEY, WARP_EGRESS_FINGERPRINT_SECRET and
+      # WARP_EGRESS_ADMIN_TOKEN come from env_file (.env) above. They are NOT
+      # re-mapped here via ${VAR} interpolation: compose's environment block
+      # overrides env_file even for empty values, and bare ${VAR} (no default)
+      # resolved empty for these keys, silently knocking them out. env_file
+      # loads them directly (normal Compose env-file interpolation still applies).
+    command: []
+    depends_on:
+      gateway-config:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      # Start the country verifier even when only `up litellm` is requested.
+      # Do not block local liveness on public reflectors or an eligible exit.
+      egress-region-controller:
+        condition: service_started
+      egress-singbox-controller:
+        condition: service_started
+    healthcheck:
+      # NOTE: litellm:1.98.0 image ships Python but NOT curl, so probe with urllib.
+      # Readiness is a local snapshot/process check; it does not probe models.
+      # Ignore HTTP_PROXY/HTTPS_PROXY and use IPv4 loopback explicitly.
+      test: ["CMD", "python", "/app/gateway-source/gateway_runtime.py", "health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 600s
+    restart: unless-stopped
+
+  # Backend-neutral country verification. This used to run only in the retired
+  # WARP manager, leaving the default non-WARP stack with no Gemini country evidence.
+  # No provider credentials, WARP containers or host-published ports are required.
+  egress-region-controller:
+    build:
+      context: .
+      dockerfile: Dockerfile.vpngate-controllers
+    command: ["python", "-m", "warp_egress.region_controller"]
+    restart: unless-stopped
+    environment:
+      EGRESS_PARALLELISM_MODE: "${EGRESS_PARALLELISM_MODE:-bounded}"
+      WARP_EGRESS_REDIS_URL: "${WARP_EGRESS_REDIS_URL:-redis://redis:6379/0}"
+      WARP_EGRESS_REDIS_PREFIX: "${WARP_EGRESS_REDIS_PREFIX:-litellm:warp_egress:v1}"
+      EGRESS_ALLOWED_BACKENDS: "${EGRESS_ALLOWED_BACKENDS:-singbox}"
+      GEMINI_EGRESS_COUNTRY_TTL_SECONDS: "${GEMINI_EGRESS_COUNTRY_TTL_SECONDS:-600}"
+      GEMINI_EGRESS_GEO_CONCURRENCY: "${GEMINI_EGRESS_GEO_CONCURRENCY:-16}"
+      GEMINI_EGRESS_HTTP_CONCURRENCY: "${GEMINI_EGRESS_HTTP_CONCURRENCY:-48}"
+      GEMINI_EGRESS_EARLY_QUORUM: "${GEMINI_EGRESS_EARLY_QUORUM:-true}"
+      EGRESS_REGION_LOOP_SECONDS: "${EGRESS_REGION_LOOP_SECONDS:-30}"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "warp_egress.region_controller", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+    security_opt: ["no-new-privileges:true"]
+
+  # ---- Decision #63 stage-2 controllers ---------------------------------------
+  # Alternative egress is opt-in: the normal provider path uses sing-box.
+  # Do not spend discovery/reflector capacity on an unused raw proxy pool.
+  # Enable the profile only together with a reviewed backend-policy override.
+  egress-raw-proxy-controller:
+    profiles: [alternative-egress]
+    networks: [default, egress-public]
+    build:
+      context: .
+      dockerfile: Dockerfile.vpngate-controllers
+    command: ["python", "-c", "from vpngate_egress.controllers import main_raw_proxy; raise SystemExit(main_raw_proxy())"]
+    restart: unless-stopped
+    environment:
+      # Refill batches quickly while below target; feed downloads stay cached.
+      EGRESS_REFILL_SECONDS: "${EGRESS_REFILL_SECONDS:-5}"
+      EGRESS_FEED_REFRESH_SECONDS: "${EGRESS_FEED_REFRESH_SECONDS:-300}"
+      EGRESS_FEED_MAX_STALE_SECONDS: "${EGRESS_FEED_MAX_STALE_SECONDS:-3600}"
+      # Bounded dispatch: probe capacity is separate from the target pool size.
+      EGRESS_PARALLELISM_MODE: "${EGRESS_PARALLELISM_MODE:-bounded}"
+      EGRESS_FEED_RETRY_SECONDS: "${EGRESS_FEED_RETRY_SECONDS:-60}"
+      EGRESS_FEED_REQUEST_TIMEOUT_SECONDS: "${EGRESS_FEED_REQUEST_TIMEOUT_SECONDS:-12}"
+      EGRESS_FEED_ATTEMPTS: "${EGRESS_FEED_ATTEMPTS:-2}"
+      EGRESS_SOURCE_PROXY_URL: "${EGRESS_SOURCE_PROXY_URL:-}"
+      EGRESS_DISCOVERY_HTTP_CONCURRENCY: "${EGRESS_DISCOVERY_HTTP_CONCURRENCY:-64}"
+      EGRESS_MAINTENANCE_HTTP_CONCURRENCY: "${EGRESS_MAINTENANCE_HTTP_CONCURRENCY:-48}"
+      EGRESS_MAINTENANCE_CONCURRENCY: "${EGRESS_MAINTENANCE_CONCURRENCY:-16}"
+      EGRESS_SOURCE_CONCURRENCY: "${EGRESS_SOURCE_CONCURRENCY:-8}"
+      EGRESS_DISCOVERY_BATCH_WAVES: "${EGRESS_DISCOVERY_BATCH_WAVES:-4}"
+      EGRESS_DISCOVERY_BATCH_CEILING: "${EGRESS_DISCOVERY_BATCH_CEILING:-256}"
+      EGRESS_REFLECTOR_MAX_INFLIGHT: "${EGRESS_REFLECTOR_MAX_INFLIGHT:-3}"
+      EGRESS_REFLECTOR_HEDGE_SECONDS: "${EGRESS_REFLECTOR_HEDGE_SECONDS:-0.5}"
+      EGRESS_FAILURE_THRESHOLD: "${EGRESS_FAILURE_THRESHOLD:-3}"
+      EGRESS_RAW_SOURCES: "${EGRESS_RAW_SOURCES:-}"
+      EGRESS_DISABLED_SOURCES: "${EGRESS_DISABLED_SOURCES:-}"
+      EGRESS_RAW_TCP_PREFLIGHT: "${EGRESS_RAW_TCP_PREFLIGHT:-false}"
+      EGRESS_RAW_TCP_TIMEOUT: "${EGRESS_RAW_TCP_TIMEOUT:-3}"
+      EGRESS_RAW_VERIFY_TIMEOUT: "${EGRESS_RAW_VERIFY_TIMEOUT:-15}"
+      EGRESS_PROBE_CONCURRENCY: "${EGRESS_PROBE_CONCURRENCY:-32}"
+      EGRESS_IPV4_REFLECTOR_QUORUM: "${EGRESS_IPV4_REFLECTOR_QUORUM:-2}"
+      EGRESS_IPV4_REFLECTORS: "${EGRESS_IPV4_REFLECTORS:-https://api.ipify.org,https://ipv4.icanhazip.com,https://ifconfig.co/ip,https://checkip.amazonaws.com,https://ifconfig.me/ip}"
+      EGRESS_SOURCE_TIMEOUT_SECONDS: "${EGRESS_SOURCE_TIMEOUT_SECONDS:-90}"
+      EGRESS_MAINTENANCE_SECONDS: "${EGRESS_MAINTENANCE_SECONDS:-60}"
+      EGRESS_CANDIDATE_WORKERS: "${EGRESS_CANDIDATE_WORKERS:-}"
+      EGRESS_DESIRED_HEALTHY_EXITS: "${EGRESS_DESIRED_HEALTHY_EXITS:-}"
+      EGRESS_TARGET_UNIQUE_EXITS: "${EGRESS_TARGET_UNIQUE_EXITS:-}"
+      WARP_EGRESS_REDIS_URL: "${WARP_EGRESS_REDIS_URL:-redis://redis:6379/0}"
+      WARP_EGRESS_REDIS_PREFIX: "${WARP_EGRESS_REDIS_PREFIX:-litellm:warp_egress:v1}"
+      EGRESS_LITELLM_CONFIG: "${EGRESS_LITELLM_CONFIG:-/gateway/current/litellm.yaml}"
+      EGRESS_CONTROLLER_LOOP_SECONDS: "${EGRESS_CONTROLLER_LOOP_SECONDS:-300}"
+      EGRESS_RAW_VERIFICATION_TTL_SECONDS: "${EGRESS_RAW_VERIFICATION_TTL_SECONDS:-1800}"
+    volumes:
+      - gateway-runtime:/gateway:ro
+      - egress-raw-state:/app/vpngate_egress_state
+      - ./vpngate_egress/capacity.py:/app/vpngate_egress/capacity.py:ro
+      - ./litellm.yaml:/app/config.yaml:ro
+
+    depends_on:
+      gateway-config:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "vpngate_egress.controller_status", "raw_proxy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    init: true
+    security_opt: ["no-new-privileges:true"]
+
+  # ---- sing-box egress backend ------------------------------------------------
+  # Materializes one independent sing-box child per verified free node (0xRadikal
+  # verified primary, Au1rxx secondary, and optional 0xRadikal all discovery), each with a container-network-only SOCKS5
+  # inbound, and registers the verified IPv4 exits as backend="singbox" workers into
+  # the SAME WARP_EGRESS_REDIS_PREFIX the LiteLLM callback reads. SOCKS listeners
+  # are never published to the host (no ports: mapping) and are not externally
+  # reachable. Pool size is derived dynamically from litellm.yaml (no hardcoded
+  # capacity; see vpngate_egress.pool.resolve_target_*) -- these env defaults just
+  # allow operator override of the *mechanism*, not the target count.
+  egress-singbox-controller:
+    networks: [default, egress-public]
+    build:
+      context: .
+      dockerfile: Dockerfile.singbox-controller
+    command: ["python", "-c", "from vpngate_egress.controllers import main_singbox; raise SystemExit(main_singbox())"]
+    restart: unless-stopped
+    environment:
+      # Refill batches quickly while below target; feed downloads stay cached.
+      EGRESS_REFILL_SECONDS: "${EGRESS_REFILL_SECONDS:-5}"
+      EGRESS_FEED_REFRESH_SECONDS: "${EGRESS_FEED_REFRESH_SECONDS:-300}"
+      EGRESS_FEED_MAX_STALE_SECONDS: "${EGRESS_FEED_MAX_STALE_SECONDS:-3600}"
+      # Bounded dispatch: probe capacity is separate from the target pool size.
+      EGRESS_PARALLELISM_MODE: "${EGRESS_PARALLELISM_MODE:-bounded}"
+      EGRESS_FEED_RETRY_SECONDS: "${EGRESS_FEED_RETRY_SECONDS:-60}"
+      EGRESS_FEED_REQUEST_TIMEOUT_SECONDS: "${EGRESS_FEED_REQUEST_TIMEOUT_SECONDS:-12}"
+      EGRESS_FEED_ATTEMPTS: "${EGRESS_FEED_ATTEMPTS:-2}"
+      EGRESS_SOURCE_PROXY_URL: "${EGRESS_SOURCE_PROXY_URL:-}"
+      EGRESS_DISCOVERY_HTTP_CONCURRENCY: "${EGRESS_DISCOVERY_HTTP_CONCURRENCY:-64}"
+      EGRESS_MAINTENANCE_HTTP_CONCURRENCY: "${EGRESS_MAINTENANCE_HTTP_CONCURRENCY:-48}"
+      EGRESS_MAINTENANCE_CONCURRENCY: "${EGRESS_MAINTENANCE_CONCURRENCY:-16}"
+      EGRESS_SOURCE_CONCURRENCY: "${EGRESS_SOURCE_CONCURRENCY:-8}"
+      EGRESS_DISCOVERY_BATCH_WAVES: "${EGRESS_DISCOVERY_BATCH_WAVES:-4}"
+      EGRESS_DISCOVERY_BATCH_CEILING: "${EGRESS_DISCOVERY_BATCH_CEILING:-256}"
+      EGRESS_REFLECTOR_MAX_INFLIGHT: "${EGRESS_REFLECTOR_MAX_INFLIGHT:-3}"
+      EGRESS_REFLECTOR_HEDGE_SECONDS: "${EGRESS_REFLECTOR_HEDGE_SECONDS:-0.5}"
+      EGRESS_SINGBOX_WORKDIR: "${EGRESS_SINGBOX_WORKDIR:-/var/lib/applypilot-singbox}"
+      EGRESS_SINGBOX_INCLUDE_ALL: "${EGRESS_SINGBOX_INCLUDE_ALL:-true}"
+      EGRESS_IPV4_REFLECTOR_QUORUM: "${EGRESS_IPV4_REFLECTOR_QUORUM:-2}"
+      EGRESS_IPV4_REFLECTORS: "${EGRESS_IPV4_REFLECTORS:-https://api.ipify.org,https://ipv4.icanhazip.com,https://ifconfig.co/ip,https://checkip.amazonaws.com,https://ifconfig.me/ip}"
+      EGRESS_SOURCE_TIMEOUT_SECONDS: "${EGRESS_SOURCE_TIMEOUT_SECONDS:-90}"
+      EGRESS_MAINTENANCE_SECONDS: "${EGRESS_MAINTENANCE_SECONDS:-60}"
+      EGRESS_CANDIDATE_WORKERS: "${EGRESS_CANDIDATE_WORKERS:-}"
+      EGRESS_DESIRED_HEALTHY_EXITS: "${EGRESS_DESIRED_HEALTHY_EXITS:-}"
+      EGRESS_TARGET_UNIQUE_EXITS: "${EGRESS_TARGET_UNIQUE_EXITS:-}"
+      WARP_EGRESS_REDIS_URL: "${WARP_EGRESS_REDIS_URL:-redis://redis:6379/0}"
+      WARP_EGRESS_REDIS_PREFIX: "${WARP_EGRESS_REDIS_PREFIX:-litellm:warp_egress:v1}"
+      EGRESS_LITELLM_CONFIG: "${EGRESS_LITELLM_CONFIG:-/gateway/current/litellm.yaml}"
+      EGRESS_SINGBOX_PROXY_HOST: "${EGRESS_SINGBOX_PROXY_HOST:-egress-singbox-controller}"
+      EGRESS_SINGBOX_LISTEN: "${EGRESS_SINGBOX_LISTEN:-0.0.0.0}"
+      EGRESS_SINGBOX_PORT_BASE: "${EGRESS_SINGBOX_PORT_BASE:-20000}"
+      EGRESS_SINGBOX_PORTS: "${EGRESS_SINGBOX_PORTS:-10000}"
+      EGRESS_SINGBOX_LOOP_SECONDS: "${EGRESS_SINGBOX_LOOP_SECONDS:-300}"
+      EGRESS_SINGBOX_SPAWN_CONCURRENCY: "${EGRESS_SINGBOX_SPAWN_CONCURRENCY:-16}"
+      EGRESS_SINGBOX_VERIFY_TIMEOUT: "${EGRESS_SINGBOX_VERIFY_TIMEOUT:-15}"
+      EGRESS_SINGBOX_VERIFICATION_TTL_SECONDS: "${EGRESS_SINGBOX_VERIFICATION_TTL_SECONDS:-900}"
+      EGRESS_SINGBOX_FAILURE_THRESHOLD: "${EGRESS_SINGBOX_FAILURE_THRESHOLD:-3}"
+      EGRESS_SINGBOX_VERIFY_JITTER_SECONDS: "${EGRESS_SINGBOX_VERIFY_JITTER_SECONDS:-30}"
+    volumes:
+      - gateway-runtime:/gateway:ro
+      - egress-singbox-state:/var/lib/applypilot-singbox
+      - ./vpngate_egress/capacity.py:/app/vpngate_egress/capacity.py:ro
+      - ./litellm.yaml:/app/config.yaml:ro
+    depends_on:
+      gateway-config:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "vpngate_egress.controller_status", "singbox"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    init: true
+    security_opt: ["no-new-privileges:true"]
+
+  gateway-exporter:
+    build:
+      context: .
+      dockerfile: monitoring/Dockerfile.gateway
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      GATEWAY_STATUS_FILE: /workspace/operations/provider_refresh_status.json
+    volumes:
+      - type: bind
+        source: "${APPLYPILOT_DIR:-${USERPROFILE:-${HOME}}/.applypilot}/operations"
+        target: /workspace/operations
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs: [/tmp]
+
+  prometheus-token-init:
+    image: busybox:1.37
+    user: "0:0"
+    command: ["sh", "/init/init_metrics_token.sh"]
+    # Same env_file as LiteLLM: no host token file or manual repair prerequisite.
+    env_file:
+      - "${LITELLM_ENV_FILE:-.env}"
+    environment:
+      METRICS_TOKEN_MODE: environment
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    volumes:
+      - type: bind
+        source: ./monitoring/init_metrics_token.sh
+        target: /init/init_metrics_token.sh
+        read_only: true
+        bind:
+          create_host_path: false
+      - litellm-metrics-token:/token
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+
+  prometheus:
+    image: prom/prometheus:latest
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./monitoring/prometheus.compose.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - litellm-metrics-token:/run/secrets:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      prometheus-token-init:
+        condition: service_completed_successfully
+      # Monitoring must start even while the proxy is starting/unhealthy,
+      # otherwise the dashboard cannot show the very outage it should diagnose.
+      litellm:
+        condition: service_started
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+volumes:
+  gateway-runtime:
+  egress-raw-state:
+  egress-singbox-state:
+  litellm-redis-data:
+  litellm-pg-data:
+  prometheus-data:
+  litellm-metrics-token:
+  grafana-data:
+networks:
+  default:
+  egress-public:

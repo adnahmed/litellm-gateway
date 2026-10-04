@@ -1,0 +1,253 @@
+{
+  "source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "captured_at": "2026-08-30T00:00:00+00:00",
+  "method": "parsed official Gemini API pricing page accordions; free tier = a pricing row whose Free-tier cell equals 'Free of charge'. Models absent from the page (preview/experimental, image/audio/music paid products, latest-aliases resolved to their free family) are marked billing-only unless resolved.",
+  "models": {
+    "antigravity-preview-05-2026": {
+      "free_tier": false
+    },
+    "deep-research-max-preview-04-2026": {
+      "free_tier": false
+    },
+    "deep-research-preview-04-2026": {
+      "free_tier": false
+    },
+    "deep-research-pro-preview-12-2025": {
+      "free_tier": false
+    },
+    "gemini-2.5-computer-use-preview-10-2025": {
+      "free_tier": false
+    },
+    "gemini-2.5-flash": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-2.5-flash-image": {
+      "free_tier": false
+    },
+    "gemini-2.5-flash-lite": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-2.5-flash-native-audio-latest": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-2.5-flash-native-audio-preview-09-2025": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-2.5-flash-native-audio-preview-12-2025": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-2.5-flash-preview-tts": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-2.5-pro": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-2.5-pro-preview-tts": {
+      "free_tier": false
+    },
+    "gemini-3-flash-preview": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3-pro-image": {
+      "free_tier": false
+    },
+    "gemini-3-pro-image-preview": {
+      "free_tier": false
+    },
+    "gemini-3.1-flash-image": {
+      "free_tier": false
+    },
+    "gemini-3.1-flash-image-preview": {
+      "free_tier": false
+    },
+    "gemini-3.1-flash-lite": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.1-flash-lite-image": {
+      "free_tier": false
+    },
+    "gemini-3.1-flash-lite-preview": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.1-flash-live-preview": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.1-flash-tts-preview": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.1-pro-preview": {
+      "free_tier": false
+    },
+    "gemini-3.1-pro-preview-customtools": {
+      "free_tier": false
+    },
+    "gemini-3.5-flash": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.5-flash-lite": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.5-live-translate-preview": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.5-transcribe": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.5-transcribe-live": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.6-flash": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-3.7-flash": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-flash-latest": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-flash-lite-latest": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-omni-1.1-flash": {
+      "free_tier": false
+    },
+    "gemini-omni-flash-preview": {
+      "free_tier": false
+    },
+    "gemini-pro-latest": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-robotics-er-1.6-preview": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-robotics-er-2-preview": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemini-robotics-er-2-streaming-preview": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemma-4-26b-a4b-it": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "gemma-4-31b-it": {
+      "free_tier": true,
+      "rpm": null,
+      "rpd": null,
+      "tpm": null,
+      "tpd": null
+    },
+    "lyria-3-clip-preview": {
+      "free_tier": false
+    },
+    "lyria-3-pro-preview": {
+      "free_tier": false
+    },
+    "nano-banana-pro-preview": {
+      "free_tier": false
+    }
+  }
+}

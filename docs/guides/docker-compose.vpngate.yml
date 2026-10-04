@@ -1,0 +1,701 @@
+# Compose overlay for the VPNGate egress pool (48 workers).
+# Each worker is an OpenVPN + tinyproxy container egressing through a distinct
+# VPNGate volunteer server. Manager reuses the WARP-style Redis lease machinery.
+#
+# Usage (alongside your LiteLLM compose, or standalone):
+#   docker compose -f docker-compose.vpngate.yml up -d --build
+#
+# Worker assignments live in vpngate/assignments/vpn-*.ovpn (see
+# `python vpngate_egress/assign.py --csv <file>`).
+services:
+  vpngate-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile.vpngate-manager
+    restart: unless-stopped
+    env_file:
+      - "${APPLYPILOT_DIR:-$USERPROFILE/.applypilot}/.env"
+    environment:
+      WARP_EGRESS_REDIS_URL: "${WARP_EGRESS_REDIS_URL:-redis://redis:6379/0}"
+      WARP_EGRESS_REDIS_PREFIX: "${WARP_EGRESS_REDIS_PREFIX:-litellm:warp_egress:v1}"
+      WARP_EGRESS_HEALTH_INTERVAL_SECONDS: "${WARP_EGRESS_HEALTH_INTERVAL_SECONDS:-30}"
+      WARP_EGRESS_REQUIRE_UNIQUE_EXIT: "${WARP_EGRESS_REQUIRE_UNIQUE_EXIT:-true}"
+      WARP_EGRESS_EXTERNAL_IP_URL: "${WARP_EGRESS_EXTERNAL_IP_URL:-https://ifconfig.co/json}"
+      WARP_EGRESS_REQUIRE_EXTERNAL_IP: "${WARP_EGRESS_REQUIRE_EXTERNAL_IP:-true}"
+      WARP_EGRESS_EXTERNAL_VERIFY_INTERVAL_SECONDS: "${WARP_EGRESS_EXTERNAL_VERIFY_INTERVAL_SECONDS:-300}"
+      WARP_EGRESS_WORKERS: "vpn-01=http://vpn-01:8080,vpn-02=http://vpn-02:8080,vpn-03=http://vpn-03:8080,vpn-04=http://vpn-04:8080,vpn-05=http://vpn-05:8080,vpn-06=http://vpn-06:8080,vpn-07=http://vpn-07:8080,vpn-08=http://vpn-08:8080,vpn-09=http://vpn-09:8080,vpn-10=http://vpn-10:8080,vpn-11=http://vpn-11:8080,vpn-12=http://vpn-12:8080,vpn-13=http://vpn-13:8080,vpn-14=http://vpn-14:8080,vpn-15=http://vpn-15:8080,vpn-16=http://vpn-16:8080,vpn-17=http://vpn-17:8080,vpn-18=http://vpn-18:8080,vpn-19=http://vpn-19:8080,vpn-20=http://vpn-20:8080,vpn-21=http://vpn-21:8080,vpn-22=http://vpn-22:8080,vpn-23=http://vpn-23:8080,vpn-24=http://vpn-24:8080,vpn-25=http://vpn-25:8080,vpn-26=http://vpn-26:8080,vpn-27=http://vpn-27:8080,vpn-28=http://vpn-28:8080,vpn-29=http://vpn-29:8080,vpn-30=http://vpn-30:8080,vpn-31=http://vpn-31:8080,vpn-32=http://vpn-32:8080,vpn-33=http://vpn-33:8080,vpn-34=http://vpn-34:8080,vpn-35=http://vpn-35:8080,vpn-36=http://vpn-36:8080,vpn-37=http://vpn-37:8080,vpn-38=http://vpn-38:8080,vpn-39=http://vpn-39:8080,vpn-40=http://vpn-40:8080,vpn-41=http://vpn-41:8080,vpn-42=http://vpn-42:8080,vpn-43=http://vpn-43:8080,vpn-44=http://vpn-44:8080,vpn-45=http://vpn-45:8080,vpn-46=http://vpn-46:8080,vpn-47=http://vpn-47:8080,vpn-48=http://vpn-48:8080"
+    depends_on:
+      - vpn-01
+      - vpn-02
+      - vpn-03
+      - vpn-04
+      - vpn-05
+      - vpn-06
+      - vpn-07
+      - vpn-08
+      - vpn-09
+      - vpn-10
+      - vpn-11
+      - vpn-12
+      - vpn-13
+      - vpn-14
+      - vpn-15
+      - vpn-16
+      - vpn-17
+      - vpn-18
+      - vpn-19
+      - vpn-20
+      - vpn-21
+      - vpn-22
+      - vpn-23
+      - vpn-24
+      - vpn-25
+      - vpn-26
+      - vpn-27
+      - vpn-28
+      - vpn-29
+      - vpn-30
+      - vpn-31
+      - vpn-32
+      - vpn-33
+      - vpn-34
+      - vpn-35
+      - vpn-36
+      - vpn-37
+      - vpn-38
+      - vpn-39
+      - vpn-40
+      - vpn-41
+      - vpn-42
+      - vpn-43
+      - vpn-44
+      - vpn-45
+      - vpn-46
+      - vpn-47
+      - vpn-48
+
+  vpn-01:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-01.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-02:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-02.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-03:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-03.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-04:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-04.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-05:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-05.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-06:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-06.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-07:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-07.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-08:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-08.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-09:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-09.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-10:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-10.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-11:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-11.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-12:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-12.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-13:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-13.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-14:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-14.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-15:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-15.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-16:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-16.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-17:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-17.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-18:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-18.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-19:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-19.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-20:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-20.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-21:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-21.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-22:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-22.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-23:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-23.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-24:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-24.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-25:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-25.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-26:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-26.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-27:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-27.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-28:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-28.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-29:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-29.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-30:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-30.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-31:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-31.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-32:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-32.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-33:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-33.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-34:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-34.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-35:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-35.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-36:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-36.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-37:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-37.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-38:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-38.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-39:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-39.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-40:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-40.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-41:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-41.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-42:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-42.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-43:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-43.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-44:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-44.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-45:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-45.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-46:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-46.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-47:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-47.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  vpn-48:
+    build:
+      context: ./workers/vpngate
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpngate/assignments/vpn-48.ovpn:/config/worker.ovpn:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+

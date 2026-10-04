@@ -1,0 +1,49 @@
+groups:
+  - name: gateway-runtime-and-refresh
+    rules:
+      - alert: LiteLLMCatalogRefreshStrong
+        expr: litellm_catalog_refresh_score >= 0.80
+        for: 2m
+        labels: {severity: warning, action: refresh_provider_inventory}
+        annotations:
+          summary: "Provider catalog refresh likely needed"
+          description: "{{ $labels.provider }} {{ $labels.model }} has refresh score {{ $value }}."
+      - alert: LiteLLMCredentialIssue
+        expr: sum by (api_provider, litellm_model_name, model_id, exception_status) (increase(litellm_deployment_failure_responses_total{exception_status=~"401|403"}[15m])) >= 2
+        for: 2m
+        labels: {severity: warning, action: inspect_credential_or_access}
+        annotations:
+          summary: "Provider credential/access error"
+          description: "Provider errors remain visible; successful provider refreshes continue."
+      - alert: LiteLLMQuotaNearlyExhausted
+        expr: (litellm_provider_quota_used / clamp_min(litellm_provider_quota_limit, 1e-9)) >= 0.90
+        for: 1m
+        labels: {severity: info}
+        annotations:
+          summary: "Provider quota is at least 90% consumed"
+      - alert: LiteLLMScrapeUnavailable
+        expr: up{job="litellm"} == 0 or absent(up{job="litellm"})
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "LiteLLM metrics are unavailable"
+          description: "Check the scrape target and metrics token; this is not proof of provider downtime."
+      - alert: GatewayProviderRefreshErrors
+        expr: applypilot_provider_refresh_errors > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Provider refresh recorded errors"
+          description: "Inspect the provider dashboard/evidence. Partial refreshes continue using retained inventories."
+      - alert: GatewayRefreshWorkflowBlocked
+        expr: applypilot_provider_refresh_run_blocked == 1
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Gateway refresh workflow could not publish safely"
+      - alert: GatewayRefreshStale
+        expr: applypilot_provider_refresh_age_seconds > 172800
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "No gateway inventory refresh for two days"

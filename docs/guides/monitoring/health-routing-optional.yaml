@@ -1,0 +1,7 @@
+# Defaults background health checks to monitoring-only.
+# Merge these values only if you want the small, source-derived health-probe subset
+# to proactively affect routing. A short staleness window avoids a single check
+# suppressing a lane for the full six-hour probe interval.
+general_settings:
+  enable_health_check_routing: true
+  health_check_staleness_threshold: 1800

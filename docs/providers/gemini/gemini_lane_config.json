@@ -1,0 +1,48 @@
+{
+  "_comment": "Operator routing decisions for Gemini lanes. These are NOT derived from API data — they are human choices about which models get lanes, timeouts, and priority ordering. Update when changing lane structure; the limits in gemini_free_tier_limits.json are refreshed separately by the updater script.",
+  "provider": "google_gemini_api",
+  "lane_prefix": "browser-gemini",
+  "api_key_env_pattern": "GEMINI_KEY_{N}",
+  "api_base_env": "GEMINI_API_BASE",
+  "num_keys": 7,
+  "lanes": [
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "litellm_group": "browser-gemini",
+      "timeout": 240,
+      "max_parallel_requests": 2,
+      "priority": 1,
+      "notes": "Highest documented RPD (500/key), strong first fallback after Hy3",
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "gemini",
+        "structured_output": {
+          "json_object": {"support": "documented", "wire": "responseMimeType APPLICATION_JSON", "enforcement": "native_constrained", "streaming": true, "source": "https://ai.google.dev/gemini-api/docs/structured-output"},
+          "json_schema": {"support": "documented", "wire": "responseJsonSchema", "enforcement": "native_constrained", "streaming": true, "source": "https://ai.google.dev/gemini-api/docs/structured-output"},
+          "forced_tool_schema": {"support": "unsupported"}
+        },
+        "tools": {"support": "documented", "tool_choice_auto": true, "tool_choice_required": true, "tool_choice_named": true, "source": "https://ai.google.dev/gemini-api/docs/function-calling"},
+        "reasoning": {"supported": true, "default": "on", "minimum": "none", "can_disable": true, "disable_wire": "thinkingConfig.enabled=false", "response_fields": ["thoughts"], "shares_completion_budget": false, "source": "https://ai.google.dev/gemini-api/docs/thinking"}
+      }
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "litellm_group": "browser-gemini-light",
+      "timeout": 180,
+      "max_parallel_requests": 3,
+      "priority": 2,
+      "notes": "Co-equal Gemini tier, also RPD 500",
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "gemini",
+        "structured_output": {
+          "json_object": {"support": "documented", "wire": "responseMimeType APPLICATION_JSON", "enforcement": "native_constrained", "streaming": true, "source": "https://ai.google.dev/gemini-api/docs/structured-output"},
+          "json_schema": {"support": "documented", "wire": "responseJsonSchema", "enforcement": "native_constrained", "streaming": true, "source": "https://ai.google.dev/gemini-api/docs/structured-output"},
+          "forced_tool_schema": {"support": "unsupported"}
+        },
+        "tools": {"support": "documented", "tool_choice_auto": true, "tool_choice_required": true, "tool_choice_named": true, "source": "https://ai.google.dev/gemini-api/docs/function-calling"},
+        "reasoning": {"supported": true, "default": "on", "minimum": "none", "can_disable": true, "disable_wire": "thinkingConfig.enabled=false", "response_fields": ["thoughts"], "shares_completion_budget": false, "source": "https://ai.google.dev/gemini-api/docs/thinking"}
+      }
+    }
+  ]
+}

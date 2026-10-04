@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: litellm
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["litellm:4000"]
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/litellm_metrics_token
+
+  - job_name: applypilot
+    scrape_interval: 15s
+    scrape_timeout: 5s
+    static_configs:
+      - targets: ["gateway-exporter:9108"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Retired WARP manager is not a runtime health target.

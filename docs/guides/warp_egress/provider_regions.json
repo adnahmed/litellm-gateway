@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "notes": "Migrated from the supplied Gemini policy snapshot. Provider/account access and quotas are separate from exit geography. Review provider country policy when upgrading; unknown/stale geography cannot satisfy a positive list.",
+  "providers": {
+    "gemini": {"countries_file": "gemini_regions.json"},
+    "groq": {"countries": null},
+    "requesty": {"countries": null}
+  }
+}

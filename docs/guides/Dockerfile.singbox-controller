@@ -1,0 +1,14 @@
+# Explicit 1.13 maintenance release, not the moving latest/1.14 schema.
+ARG SINGBOX_IMAGE=ghcr.io/sagernet/sing-box:v1.13.21@sha256:fe3c3e11b9eb464c8c7688eb848d907e9c8e2e507bc5858a308941b964695d25
+FROM ${SINGBOX_IMAGE} AS singbox
+FROM python:3.12-alpine
+WORKDIR /app
+RUN apk add --no-cache ca-certificates tzdata
+COPY --from=singbox /usr/local/bin/sing-box /usr/local/bin/sing-box
+RUN sing-box version
+RUN pip install --no-cache-dir "redis>=5,<7" "httpx==0.28.1" "socksio==1.0.0" "pyyaml>=6,<7"
+COPY warp_egress /app/warp_egress
+COPY vpngate_egress /app/vpngate_egress
+COPY scripts /app/scripts
+# Fail the build for basic generated-config or binary/runtime incompatibility.
+RUN python /app/scripts/diagnose_egress_sources.py --self-check
