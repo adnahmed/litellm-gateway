@@ -1,5 +1,0 @@
-FROM python:3.12-slim-bookworm
-RUN python -m pip install --no-cache-dir "PyYAML>=6,<7"
-ENV PYTHONUNBUFFERED=1 PYTHONUTF8=1
-WORKDIR /workspace
-ENTRYPOINT ["python", "/workspace/docs/guides/gateway_refresh_service.py"]

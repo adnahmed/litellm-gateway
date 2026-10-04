@@ -17,7 +17,7 @@ The existing monitoring surfaces carry the errors:
   gateway exporter. Per-provider success, retained inventories, and error
   counts remain visible even when the overall refresh continues.
 - ApplyPilot's provider/credential dashboard reads redacted refresh errors from
-  the same `docs/guides/runtime/provider-errors/provider-*.jsonl` evidence stream
+  the same `runtime/provider-errors/provider-*.jsonl` evidence stream
   as gateway API errors. Refresh events use the model label `catalog refresh`.
 - The non-secret refresh summary is stored in
   `APPLYPILOT_DIR/operations/provider_refresh_status.json`.
@@ -32,13 +32,13 @@ The `gateway-refresh` Compose service runs daily and saves its schedule in the
 `gateway-runtime` volume. To refresh immediately, run from the repository root:
 
 ```powershell
-docker compose -f docs/guides/docker-compose.litellm.yml run --rm --no-deps gateway-refresh --once
+docker compose -f compose.yaml run --rm --no-deps gateway-refresh --once
 ```
 
 To inspect refresh and application logs, run:
 
 ```powershell
-docker compose -f docs/guides/docker-compose.litellm.yml logs -f gateway-refresh litellm
+docker compose -f compose.yaml logs -f gateway-refresh litellm
 ```
 
 The workflow stages immutable pairs of `litellm.yaml` and
@@ -71,7 +71,7 @@ Installing the adapter required a one-time service recreation. Image upgrades,
 environment-variable credential changes, and changes to `general_settings` or
 `litellm_settings` still require an explicit deployment.
 
-The generated files in `docs/guides/` also update so ApplyPilot's dashboard and
+The generated files at the repository root also update so ApplyPilot's dashboard and
 selection report use the refreshed catalog. In `/gateway`, `requested.json`,
 `applied.json`, `application-failure.json`, and `refresh-schedule.json` distinguish
 requested, verified, failed, and scheduled work.
@@ -97,7 +97,7 @@ not activate the hourly workflow retry; generation/publication failures do.
 ## Add a custom provider
 
 1. Add an entry to the `providers` array in
-   `docs/providers/custom_providers.json`:
+   `providers/custom_providers.json`:
 
    ```json
    {
@@ -120,17 +120,17 @@ not activate the hourly workflow retry; generation/publication failures do.
    becomes provider `custom-my-free-api` in reports and the dashboard.
 
 2. For an authenticated API, add `MY_FREE_API_KEY=API_KEY` to
-   `docs/guides/.env`. Replace `API_KEY` with your credential. To load a newly
+   `.env`. Replace `API_KEY` with your credential. To load a newly
    saved environment variable into both containers, run:
 
    ```powershell
-   docker compose -f docs/guides/docker-compose.litellm.yml up -d --force-recreate litellm gateway-refresh
+   docker compose -f compose.yaml up -d --force-recreate litellm gateway-refresh
    ```
 
    For a public API, omit `api_key_env`; no placeholder credential is required.
 
 3. Run the immediate refresh command, then inspect the logs and
-   `docs/guides/selection-report.json` for `custom-my-free-api`. The provider joins
+   `selection-report.json` for `custom-my-free-api`. The provider joins
    the existing capability-based routing, quotas, and error reporting.
 
 ### Optional fields

@@ -7,12 +7,12 @@ the gateway does not require ApplyPilot's Python package or application database
 
 ## Start the gateway
 
-1. Create `docs/guides/.env` from `docs/guides/.env.example` and set the gateway,
+1. Create `.env` from `.env.example` and set the gateway,
    database, egress, and provider credentials.
 2. Run from this repository root:
 
    ```powershell
-   docker compose -f docs/guides/docker-compose.litellm.yml up -d
+   docker compose -f compose.yaml up -d
    ```
 
    Build the pinned images when setting up a host without the existing images.
@@ -21,12 +21,12 @@ the gateway does not require ApplyPilot's Python package or application database
 3. Inspect status:
 
    ```powershell
-   docker compose -f docs/guides/docker-compose.litellm.yml ps
+   docker compose -f compose.yaml ps
    ```
 
 ## Configure providers
 
-Edit `docs/providers/custom_providers.json` to declare an API base, optional
+Edit `providers/custom_providers.json` to declare an API base, optional
 credential environment-variable name, optional models, and optional rate limits.
 See [the refresh and provider guide](docs/GATEWAY_REFRESH.md) for the schema and
 immediate refresh command. The daily refresh retains failed providers' previous
@@ -39,10 +39,15 @@ require an explicit deployment.
 
 ## Repository layout
 
-- `docs/guides/`: Compose stack, live router adapter, routing plugins, egress,
-  pinned LiteLLM patches, and gateway monitoring.
-- `docs/providers/`: provider updaters, inventory inputs, and custom-provider JSON.
-- `docs/refresh_gateway.py`: refresh/generate/publish entry point.
+- Repository root: Compose, Dockerfiles, gateway entry points, and generated config.
+- `providers/`: provider updaters, inventories, and custom-provider JSON.
+- `plugins/`, `warp_egress/`, `vpngate_egress/`: runtime and egress packages.
+- `patches/`, `monitoring/`, `scripts/`, `workers/`: deployment support.
+- `docs/`: operator documentation only.
+- `runtime/`: ignored local evidence, controls, and accounting state.
+
+The default Compose project is `litellm-gateway`. Existing installations can set
+`GATEWAY_PROJECT_NAME=guides` in `.env` to retain their original named volumes.
 
 ApplyPilot's Temporal workers and application research services are maintained
 in the ApplyPilot repository. Existing `applypilot` request metadata names and

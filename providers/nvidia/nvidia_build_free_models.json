@@ -1,0 +1,4203 @@
+{
+  "schema_version": "1.2",
+  "verified_on": "2026-10-04",
+  "purpose": "NVIDIA Build free-endpoint inventory for LiteLLM routing",
+  "provider": {
+    "name": "NVIDIA Build / NVIDIA NIM hosted API catalog",
+    "standard_api_base": "https://integrate.api.nvidia.com/v1",
+    "litellm_provider_prefix": "nvidia_nim/",
+    "recommended_key_env": "NVIDIA_NIM_API_KEY",
+    "trial_usage": "development / research / testing / prototyping; not production SLA",
+    "rate_limit": {
+      "rpm_from_user_account": null,
+      "meaning": "requests_per_minute",
+      "tpm": null,
+      "tpm_status": "No stable public NVIDIA hosted-API TPM quota endpoint was found; keep null unless NVIDIA explicitly exposes it.",
+      "important": "NVIDIA says effective request rate varies by model and concurrent load; no universal numeric RPM is assumed unless current account/dashboard evidence provided it."
+    },
+    "litellm_support_note": "Current LiteLLM provider table advertises nvidia_nim for chat/messages/responses, but not embeddings/media endpoints. Specialized NVIDIA services need separate/custom routing.",
+    "models_endpoint": "https://integrate.api.nvidia.com/v1/models",
+    "build_catalog_url": "https://build.nvidia.com/models?pageSize=96&filters=nimType%3Anim_type_preview",
+    "accepted_key_envs_for_updater": [
+      "NVIDIA_NIM_API_KEY",
+      "NVIDIA_API_KEY",
+      "NGC_API_KEY"
+    ],
+    "updater_policy": {
+      "source_priority": [
+        "authenticated_nvidia_v1_models",
+        "official_docs_api_nvidia_com_model_reference",
+        "signed_in_build_nvidia_account_and_catalog",
+        "existing_curated_json_fallback"
+      ],
+      "model_ids": "refresh from authenticated NVIDIA /v1/models; embeddings and specialized ids are preserved in separate inventories and never emitted as standard chat routes",
+      "model_specs": "refresh from official docs.api.nvidia.com model overview and infer reference pages when --refresh-docs is used",
+      "free_endpoint_and_downloadable": "refresh from rendered build.nvidia.com catalog when --scrape-build is used",
+      "rpm": "numeric rate limits are applied only when returned by current account/dashboard evidence (--rpm manual snapshot or --scrape-account-rate); no universal hardcoded default is assumed",
+      "tpm_rpd": "do not invent; keep null unless NVIDIA explicitly returns/documents numeric limits",
+      "missing_model": "record missing/present state; do not automatically delete or mark inactive"
+    },
+    "official_docs_base": "https://docs.api.nvidia.com/nim/reference",
+    "models_api_authority": "GET /v1/models is the authoritative current Build/NIM hosted catalog; every returned id is preserved (chat-compatible ids in the curated pool when --add-discovered, embeddings/specialized always in their separate inventories) so nothing returned is dropped.",
+    "inventory_keys": {
+      "chat_pool": "models[] entries with category == chat_completion",
+      "embedding": "embedding_inventory[]",
+      "specialized": "specialized_inventory[]",
+      "pricing": "free_endpoint/downloadable describe Build trial access only; permanent_zero_price tracks a verified $0, never assumed"
+    },
+    "account_rate_limit_observation": {
+      "checked_at": "2026-09-26T20:30:06+00:00",
+      "visited_urls": [
+        "https://build.nvidia.com/settings/api-key",
+        "https://build.nvidia.com/settings/credits",
+        "https://build.nvidia.com/"
+      ],
+      "observed_rpm_values": [],
+      "matches": [],
+      "rpm": null,
+      "note": "Account UI snapshot. NVIDIA-hosted free-tier effective rate can vary by model, use case, and load; do not interpret as a guaranteed per-model sustained rate."
+    }
+  },
+  "counts": {
+    "total": 41,
+    "standard_chat_completion": 25,
+    "embedding": 1,
+    "specialized_nonstandard": 14,
+    "redirected_catalog_entry": 1,
+    "unreviewed_discovered": 0,
+    "embedding_inventory": 8,
+    "specialized_inventory": 4
+  },
+  "models": [
+    {
+      "n": 1,
+      "publisher": "Moonshot AI",
+      "display_name": "kimi-k3",
+      "catalog_slug": "moonshotai/kimi-k3",
+      "api_model_id": "moonshotai/kimi-k3",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/moonshotai/kimi-k3",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 1048576,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 2800,
+      "parameters_active_b": 104,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agentic_workflows",
+        "tool_calling",
+        "vision",
+        "long_context"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Reasoning is always enabled. NVIDIA exposes reasoning_effort values including low/high/max.",
+        "For multi-turn/tool workflows, preserve the prior assistant reasoning_content/tool_calls exactly when replaying history."
+      ],
+      "source_url": "https://build.nvidia.com/moonshotai/kimi-k3",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "moonshotai",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Moonshotai",
+          "kimi-k3"
+        ],
+        "card_text": "Moonshotai Downloadable Free Endpoint kimi-k3"
+      }
+    },
+    {
+      "n": 2,
+      "publisher": "DeepSeek AI",
+      "display_name": "deepseek-v4-pro-0813",
+      "catalog_slug": "deepseek-ai/deepseek-v4-pro-0813",
+      "api_model_id": "deepseek-ai/deepseek-v4-pro-0813",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/deepseek-ai/deepseek-v4-pro-0813",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 1048576,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 1650,
+      "parameters_active_b": 49,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "coding",
+        "reasoning",
+        "agentic_workflows",
+        "tool_use",
+        "long_context",
+        "moe"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "NVIDIA example uses temperature=1, top_p=0.95 and supports a thinking toggle via chat_template_kwargs.",
+        "Reasoning effort is exposed by the hosted model."
+      ],
+      "source_url": "https://build.nvidia.com/deepseek-ai/deepseek-v4-pro-0813",
+      "live_api": {
+        "present": false,
+        "last_seen": "2026-09-08T09:51:44+00:00",
+        "object": "model",
+        "owned_by": "deepseek-ai",
+        "created": 735790403,
+        "checked_at": "2026-10-04T21:44:13+00:00"
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": false,
+        "checked_at": "2026-09-26T20:29:46+00:00",
+        "last_seen": "2026-09-08T09:52:12+00:00",
+        "labels": [
+          "DeepSeek AI",
+          "deepseek-v4-pro-0813"
+        ],
+        "card_text": "DeepSeek AI Free Endpoint deepseek-v4-pro-0813"
+      }
+    },
+    {
+      "n": 3,
+      "publisher": "DeepSeek AI",
+      "display_name": "deepseek-v4-flash-0731",
+      "catalog_slug": "deepseek-ai/deepseek-v4-flash-0731",
+      "api_model_id": "deepseek-ai/deepseek-v4-flash-0731",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/deepseek-ai/deepseek-v4-flash-0731",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 1048576,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 284,
+      "parameters_active_b": 13,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "coding",
+        "reasoning",
+        "agentic_workflows",
+        "long_context",
+        "moe"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "NVIDIA example uses temperature=1, top_p=0.95 and can enable thinking/reasoning via chat_template_kwargs."
+      ],
+      "source_url": "https://build.nvidia.com/deepseek-ai/deepseek-v4-flash-0731",
+      "live_api": {
+        "present": false,
+        "last_seen": "2026-09-18T22:51:50+00:00",
+        "object": "model",
+        "owned_by": "deepseek-ai",
+        "created": 735790403,
+        "checked_at": "2026-10-04T21:44:13+00:00"
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": false,
+        "checked_at": "2026-09-26T20:29:46+00:00",
+        "last_seen": "2026-09-18T22:52:03+00:00",
+        "labels": [
+          "DeepSeek AI",
+          "Deprecation in 4d",
+          "deepseek-v4-flash-0731"
+        ],
+        "card_text": "DeepSeek AI Deprecation in 4d Free Endpoint deepseek-v4-flash-0731"
+      }
+    },
+    {
+      "n": 4,
+      "publisher": "NVIDIA",
+      "display_name": "nemotron-3.5-lightning-30b-a3b",
+      "catalog_slug": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "api_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/nemotron-3.5-lightning-30b-a3b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 1048576,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 30,
+      "parameters_active_b": 3,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "agentic_workflows",
+        "coding",
+        "long_context",
+        "moe"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "NVIDIA example enables thinking and exposes reasoning_budget; example reasoning_budget=16384.",
+        "Designed as a very fast agentic/sub-agent workhorse."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "nemotron-3.5-lightning-30b-a3b"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint nemotron-3.5-lightning-30b-a3b"
+      }
+    },
+    {
+      "n": 5,
+      "publisher": "Meta",
+      "display_name": "muse-glimmer-30b",
+      "catalog_slug": "meta/muse-glimmer-30b",
+      "api_model_id": "meta/muse-glimmer-30b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/meta/muse-glimmer-30b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 131072,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 8192,
+      "parameters_total_b": 30,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "vision",
+        "multimodal_reasoning",
+        "tool_calling",
+        "separate_reasoning_output"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [],
+      "source_url": "https://build.nvidia.com/meta/muse-glimmer-30b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "meta",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Meta",
+          "muse-glimmer-30b"
+        ],
+        "card_text": "Meta Downloadable Free Endpoint muse-glimmer-30b"
+      }
+    },
+    {
+      "n": 6,
+      "publisher": "NVIDIA",
+      "display_name": "riva-translate-4b-instruct-v2",
+      "catalog_slug": "nvidia/riva-translate-4b-instruct-v2",
+      "api_model_id": "nvidia/riva-translate-4b-instruct-v2",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/riva-translate-4b-instruct-v2",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 8192,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": 4096,
+      "api_example_max_tokens": 512,
+      "parameters_total_b": 4.1797,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "translation",
+        "few_shot_translation",
+        "multilingual_37_languages"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": true,
+      "notes": [
+        "Use the system message to specify translation direction, e.g. en-zh-cn.",
+        "API docs constrain max_tokens to 1..4096; default is 512."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/riva-translate-4b-instruct-v2",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "riva-translate-4b-instruct-v2"
+        ],
+        "card_text": "NVIDIA Free Endpoint riva-translate-4b-instruct-v2"
+      }
+    },
+    {
+      "n": 7,
+      "publisher": "NVIDIA",
+      "display_name": "ising-calibration-1.5-31b",
+      "catalog_slug": "nvidia/ising-calibration-1.5-31b",
+      "api_model_id": "nvidia/ising-calibration-1.5-31b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/ising-calibration-1.5-31b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 262144,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 32768,
+      "parameters_total_b": 31,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "vision",
+        "quantum_computing",
+        "calibration_plot_analysis",
+        "structured_technical_text"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Highly domain-specific VLM for quantum-computing calibration plots; do not use as a general assistant."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/ising-calibration-1.5-31b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "ising-calibration-1.5-31b"
+        ],
+        "card_text": "NVIDIA Free Endpoint ising-calibration-1.5-31b"
+      }
+    },
+    {
+      "n": 8,
+      "publisher": "NVIDIA",
+      "display_name": "nemotron-3-embed-1b",
+      "catalog_slug": "nvidia/nemotron-3-embed-1b",
+      "api_model_id": "nvidia/nemotron-3-embed-1b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "embedding",
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 32768,
+      "hosted_input_limit_tokens": 4096,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": 1.14,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "embedding_vector_2048d"
+      ],
+      "capabilities": [
+        "embeddings",
+        "semantic_search",
+        "retrieval",
+        "rag",
+        "code_retrieval",
+        "multilingual_34_languages"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": false,
+      "notes": [
+        "Hosted NVIDIA API currently limits input to 4096 tokens even though the model architecture supports a longer sequence.",
+        "input_type is REQUIRED and must be 'passage' for indexing or 'query' for retrieval queries.",
+        "Current LiteLLM provider table does not advertise /embeddings for nvidia_nim; use/test the OpenAI-like embeddings path rather than nvidia_nim chat routing."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-3-embed-1b",
+      "embedding_dimensions": 2048,
+      "required_request_fields": {
+        "input_type": [
+          "passage",
+          "query"
+        ]
+      },
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "nemotron-3-embed-1b"
+        ],
+        "card_text": "NVIDIA Free Endpoint nemotron-3-embed-1b"
+      }
+    },
+    {
+      "n": 9,
+      "publisher": "Poolside",
+      "display_name": "laguna-xs-2.1",
+      "catalog_slug": "poolside/laguna-xs-2.1",
+      "api_model_id": "poolside/laguna-xs-2.1",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/poolside/laguna-xs-2.1",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 262144,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 8192,
+      "parameters_total_b": 33,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "coding",
+        "agentic_coding",
+        "terminal_tasks",
+        "reasoning",
+        "tool_use",
+        "long_horizon_agents",
+        "moe"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [],
+      "source_url": "https://build.nvidia.com/poolside/laguna-xs-2.1",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "poolside",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Poolside",
+          "laguna-xs-2.1"
+        ],
+        "card_text": "Poolside Free Endpoint laguna-xs-2.1"
+      }
+    },
+    {
+      "n": 10,
+      "publisher": "MiniMax AI",
+      "display_name": "minimax-m3",
+      "catalog_slug": "minimaxai/minimax-m3",
+      "api_model_id": "minimaxai/minimax-m3",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/minimaxai/minimax-m3",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 1048576,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 8192,
+      "parameters_total_b": 427,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "tool_calling",
+        "vision",
+        "video_understanding",
+        "agentic_workflows",
+        "moe"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [],
+      "source_url": "https://build.nvidia.com/minimaxai/minimax-m3",
+      "live_api": {
+        "present": false,
+        "last_seen": "2026-09-08T09:51:44+00:00",
+        "object": "model",
+        "owned_by": "minimaxai",
+        "created": 735790403,
+        "checked_at": "2026-10-04T21:44:13+00:00"
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": false,
+        "checked_at": "2026-09-26T20:29:46+00:00",
+        "last_seen": "2026-09-08T09:52:12+00:00",
+        "labels": [
+          "Minimaxai",
+          "Deprecation in 1d",
+          "minimax-m3"
+        ],
+        "card_text": "Minimaxai Deprecation in 1d Free Endpoint minimax-m3"
+      }
+    },
+    {
+      "n": 11,
+      "publisher": "Google",
+      "display_name": "diffusiongemma-26b-a4b-it",
+      "catalog_slug": "google/diffusiongemma-26b-a4b-it",
+      "api_model_id": "google/diffusiongemma-26b-a4b-it",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/google/diffusiongemma-26b-a4b-it",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 262144,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 4096,
+      "parameters_total_b": 26,
+      "parameters_active_b": 4,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "vision",
+        "video_understanding",
+        "diffusion_llm",
+        "parallel_token_generation"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Diffusion-based LLM; NVIDIA example can enable thinking with chat_template_kwargs."
+      ],
+      "source_url": "https://build.nvidia.com/google/diffusiongemma-26b-a4b-it",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "google",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Google",
+          "diffusiongemma-26b-a4b-it"
+        ],
+        "card_text": "Google Downloadable Free Endpoint diffusiongemma-26b-a4b-it"
+      }
+    },
+    {
+      "n": 12,
+      "publisher": "NVIDIA",
+      "display_name": "nemotron-3-ultra-550b-a55b",
+      "catalog_slug": "nvidia/nemotron-3-ultra-550b-a55b",
+      "api_model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 1048576,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 561,
+      "parameters_active_b": 55,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "planning",
+        "agentic_workflows",
+        "tool_calling",
+        "long_context",
+        "moe",
+        "hybrid_mamba_transformer"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Catalog name says 550B-a55B while NVIDIA specs display roughly 561B total parameters."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "nemotron-3-ultra-550b-a55b"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint nemotron-3-ultra-550b-a55b"
+      }
+    },
+    {
+      "n": 13,
+      "publisher": "NVIDIA",
+      "display_name": "nemotron-3.5-content-safety",
+      "catalog_slug": "nvidia/nemotron-3.5-content-safety",
+      "api_model_id": "nvidia/nemotron-3.5-content-safety",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/nemotron-3.5-content-safety",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 131072,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 512,
+      "parameters_total_b": 4,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "safety_classification",
+        "content_moderation",
+        "multilingual_safety",
+        "multimodal_safety",
+        "custom_policy_categories"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Use as a guard/safety classifier, not as a general chat model.",
+        "Supports multilingual safety use cases (including English, Spanish, Mandarin, German, French, Hindi, Japanese, Arabic and Thai).",
+        "NVIDIA exposes request_categories/custom policy controls via chat template kwargs."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-3.5-content-safety",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "nemotron-3.5-content-safety"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint nemotron-3.5-content-safety"
+      }
+    },
+    {
+      "n": 14,
+      "publisher": "NVIDIA",
+      "display_name": "cosmos3-nano",
+      "catalog_slug": "nvidia/cosmos3-nano",
+      "api_model_id": "nvidia/cosmos3-nano",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "video_generation",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "capabilities": [
+        "text_to_video",
+        "image_to_video",
+        "physics_aware_world_generation",
+        "physical_ai",
+        "synthetic_data"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized video-generation service, not a standard OpenAI /chat/completions route.",
+        "Catalog UI accepts text prompts up to 4000 characters and image prompts."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/cosmos3-nano",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "cosmos3-nano"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint cosmos3-nano"
+      }
+    },
+    {
+      "n": 15,
+      "publisher": "NVIDIA",
+      "display_name": "cosmos3-nano-reasoner",
+      "catalog_slug": "nvidia/cosmos3-nano-reasoner",
+      "api_model_id": "nvidia/cosmos3-nano-reasoner",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "specialized_vlm",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "image_understanding",
+        "video_understanding",
+        "physical_reasoning",
+        "structured_reasoning"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": true,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized physical-world VLM; not verified as a standard LiteLLM nvidia_nim chat route.",
+        "Catalog guidance: prompt max about 1000 tokens, recommended <=400; system prompt max about 250 tokens."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/cosmos3-nano-reasoner",
+      "prompt_limit_tokens": 1000,
+      "recommended_prompt_tokens": 400,
+      "system_prompt_limit_tokens": 250,
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "cosmos3-nano-reasoner"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint cosmos3-nano-reasoner"
+      }
+    },
+    {
+      "n": 16,
+      "publisher": "StepFun AI",
+      "display_name": "step-3.7-flash",
+      "catalog_slug": "stepfun-ai/step-3.7-flash",
+      "api_model_id": "stepfun-ai/step-3.7-flash",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/stepfun-ai/step-3.7-flash",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 262144,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 201,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "coding",
+        "reasoning",
+        "vision",
+        "agentic_workflows",
+        "moe"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [],
+      "source_url": "https://build.nvidia.com/stepfun-ai/step-3.7-flash",
+      "live_api": {
+        "present": false,
+        "checked_at": "2026-10-04T21:44:13+00:00"
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": false,
+        "checked_at": "2026-09-26T20:29:46+00:00"
+      }
+    },
+    {
+      "n": 17,
+      "publisher": "NVIDIA",
+      "display_name": "nemotron-3-nano-omni-30b-a3b-reasoning",
+      "catalog_slug": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "api_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 262144,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 65536,
+      "parameters_total_b": 33,
+      "parameters_active_b": 3,
+      "input_modalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "omnimodal_reasoning",
+        "vision",
+        "video_understanding",
+        "audio_understanding",
+        "ocr",
+        "image_to_text"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "NVIDIA example uses temperature=0.6, top_p=0.95 and reasoning_budget=16384."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "nemotron-3-nano-omni-30b-a3b-reasoning"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint nemotron-3-nano-omni-30b-a3b-reasoning"
+      }
+    },
+    {
+      "n": 18,
+      "publisher": "NVIDIA",
+      "display_name": "synthetic-video-detector",
+      "catalog_slug": "nvidia/synthetic-video-detector",
+      "api_model_id": "nvidia/synthetic-video-detector",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "video_forensics",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "video"
+      ],
+      "output_modalities": [
+        "classification"
+      ],
+      "capabilities": [
+        "synthetic_video_detection",
+        "ai_generated_video_detection",
+        "media_forensics"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized media service, not a standard chat-completions model.",
+        "Catalog experience accepts MP4 uploads up to 100 MB."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/synthetic-video-detector",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "synthetic-video-detector"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint synthetic-video-detector"
+      }
+    },
+    {
+      "n": 19,
+      "publisher": "NVIDIA",
+      "display_name": "Active Speaker Detection",
+      "catalog_slug": "nvidia/active-speaker-detection",
+      "api_model_id": "nvidia/active-speaker-detection",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "video_audio_perception",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "video",
+        "audio",
+        "optional_diarization_json"
+      ],
+      "output_modalities": [
+        "speaker_tracks"
+      ],
+      "capabilities": [
+        "active_speaker_detection",
+        "speaker_identity_tracking",
+        "audio_visual_perception"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized broadcast/video API, not a standard LLM chat route."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/active-speaker-detection",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "Active Speaker Detection"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint Active Speaker Detection"
+      }
+    },
+    {
+      "n": 20,
+      "publisher": "NVIDIA",
+      "display_name": "ising-calibration-1-35b-a3b",
+      "catalog_slug": "nvidia/ising-calibration-1-35b-a3b",
+      "api_model_id": "nvidia/ising-calibration-1-35b-a3b",
+      "status": "redirected",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "redirect",
+      "litellm": {
+        "route_type": "redirect_do_not_configure",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "quantum_computing",
+        "vision"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "notes": [
+        "Current NVIDIA Build URL redirects to nvidia/ising-calibration-1.5-31b. Do not create a duplicate LiteLLM deployment for this old catalog entry."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/ising-calibration-1-35b-a3b",
+      "redirect_to": "nvidia/ising-calibration-1.5-31b",
+      "supported_endpoint_types": [],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "ising-calibration-1-35b-a3b"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint ising-calibration-1-35b-a3b"
+      }
+    },
+    {
+      "n": 21,
+      "publisher": "Google",
+      "display_name": "gemma-4-31b-it",
+      "catalog_slug": "google/gemma-4-31b-it",
+      "api_model_id": "google/gemma-4-31b-it",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/google/gemma-4-31b-it",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 262144,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 33,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agentic_workflows",
+        "vision",
+        "video_understanding"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Catalog name says 31B; NVIDIA's current specs display about 33B parameters.",
+        "NVIDIA example can enable thinking via chat_template_kwargs."
+      ],
+      "source_url": "https://build.nvidia.com/google/gemma-4-31b-it",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "google",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Google",
+          "gemma-4-31b-it"
+        ],
+        "card_text": "Google Downloadable Free Endpoint gemma-4-31b-it"
+      }
+    },
+    {
+      "n": 22,
+      "publisher": "NVIDIA",
+      "display_name": "nemotron-voicechat",
+      "catalog_slug": "nvidia/nemotron-voicechat",
+      "api_model_id": "nvidia/nemotron-voicechat",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "realtime_voice",
+      "litellm": {
+        "route_type": "specialized_realtime_audio_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "audio"
+      ],
+      "output_modalities": [
+        "audio"
+      ],
+      "capabilities": [
+        "full_duplex_voice",
+        "realtime_speech",
+        "simultaneous_listening_and_speaking"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": true,
+      "notes": [
+        "Early-access/full-duplex voice service; not a plain OpenAI chat-completions text model."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-voicechat",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "nemotron-voicechat"
+        ],
+        "card_text": "NVIDIA Free Endpoint nemotron-voicechat"
+      }
+    },
+    {
+      "n": 23,
+      "publisher": "NVIDIA",
+      "display_name": "nemotron-3-super-120b-a12b",
+      "catalog_slug": "nvidia/nemotron-3-super-120b-a12b",
+      "api_model_id": "nvidia/nemotron-3-super-120b-a12b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/nemotron-3-super-120b-a12b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 1048576,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 124,
+      "parameters_active_b": 12,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "planning",
+        "agentic_workflows",
+        "tool_calling",
+        "long_context",
+        "moe",
+        "hybrid_mamba_transformer"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "nemotron-3-super-120b-a12b"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint nemotron-3-super-120b-a12b"
+      }
+    },
+    {
+      "n": 24,
+      "publisher": "NVIDIA",
+      "display_name": "cosmos-transfer2.5-2b",
+      "catalog_slug": "nvidia/cosmos-transfer2_5-2b",
+      "api_model_id": "nvidia/cosmos-transfer2.5-2b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "video_generation",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": 2,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "video",
+        "spatial_controls"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "capabilities": [
+        "video_to_world",
+        "physics_aware_video_generation",
+        "spatial_control",
+        "physical_ai",
+        "synthetic_data"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Catalog URL uses cosmos-transfer2_5-2b while the display/model name uses cosmos-transfer2.5-2b.",
+        "Specialized video/world-generation service, not a standard chat route."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/cosmos-transfer2_5-2b",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "cosmos-transfer2.5-2b"
+        ],
+        "card_text": "NVIDIA Free Endpoint cosmos-transfer2.5-2b"
+      }
+    },
+    {
+      "n": 25,
+      "publisher": "NVIDIA",
+      "display_name": "nemotron-3-nano-30b-a3b",
+      "catalog_slug": "nvidia/nemotron-3-nano-30b-a3b",
+      "api_model_id": "nvidia/nemotron-3-nano-30b-a3b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/nemotron-3-nano-30b-a3b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 262144,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 16384,
+      "parameters_total_b": 33,
+      "parameters_active_b": 3,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "coding",
+        "reasoning",
+        "instruction_following",
+        "tool_calling",
+        "moe"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Important: current NVIDIA numeric specs show ~262K context even though some catalog copy says 1M; this file uses the numeric specs.",
+        "NVIDIA example exposes reasoning_budget (example 16384)."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-3-nano-30b-a3b",
+      "live_api": {
+        "present": false,
+        "last_seen": "2026-08-30T18:31:54+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403,
+        "checked_at": "2026-10-04T21:44:13+00:00"
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": false,
+        "checked_at": "2026-09-26T20:29:46+00:00",
+        "last_seen": "2026-08-30T18:32:31+00:00",
+        "labels": [
+          "NVIDIA",
+          "nemotron-3-nano-30b-a3b"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint nemotron-3-nano-30b-a3b"
+      }
+    },
+    {
+      "n": 26,
+      "publisher": "NVIDIA",
+      "display_name": "riva-translate-4b-instruct-v1_1",
+      "catalog_slug": "nvidia/riva-translate-4b-instruct-v1_1",
+      "api_model_id": "nvidia/riva-translate-4b-instruct-v1.1",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/riva-translate-4b-instruct-v1.1",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 8192,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": 4096,
+      "api_example_max_tokens": 512,
+      "parameters_total_b": 4,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "translation",
+        "few_shot_translation",
+        "multilingual_12_languages"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": true,
+      "notes": [
+        "Important ID correction: catalog slug uses v1_1, but NVIDIA API reference uses model id nvidia/riva-translate-4b-instruct-v1.1 (dot).",
+        "API docs constrain max_tokens to 1..4096; default is 512."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/riva-translate-4b-instruct-v1_1",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "riva-translate-4b-instruct-v1_1"
+        ],
+        "card_text": "NVIDIA Free Endpoint riva-translate-4b-instruct-v1_1"
+      }
+    },
+    {
+      "n": 27,
+      "publisher": "NVIDIA",
+      "display_name": "streampetr",
+      "catalog_slug": "nvidia/streampetr",
+      "api_model_id": "nvidia/streampetr",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "autonomous_driving_perception",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "multi_frame_camera_data"
+      ],
+      "output_modalities": [
+        "3d_object_detections"
+      ],
+      "capabilities": [
+        "3d_object_detection",
+        "temporal_perception",
+        "autonomous_driving"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized perception model, not an LLM chat endpoint."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/streampetr",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "streampetr"
+        ],
+        "card_text": "NVIDIA Free Endpoint streampetr"
+      }
+    },
+    {
+      "n": 28,
+      "publisher": "NVIDIA",
+      "display_name": "llama-3.1-nemotron-safety-guard-8b-v3",
+      "catalog_slug": "nvidia/llama-3_1-nemotron-safety-guard-8b-v3",
+      "api_model_id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 8192,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": 8.03,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "safety_classification",
+        "content_moderation",
+        "prompt_safety",
+        "response_safety",
+        "multilingual_9_languages"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": true,
+      "notes": [
+        "Safety/guard model, not a general assistant. Outputs user/response safety and violated categories.",
+        "The API model id uses a dot in 3.1; the catalog URL encodes it as 3_1."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/llama-3_1-nemotron-safety-guard-8b-v3",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "llama-3.1-nemotron-safety-guard-8b-v3"
+        ],
+        "card_text": "NVIDIA Free Endpoint llama-3.1-nemotron-safety-guard-8b-v3"
+      }
+    },
+    {
+      "n": 29,
+      "publisher": "OpenAI",
+      "display_name": "gpt-oss-20b",
+      "catalog_slug": "openai/gpt-oss-20b",
+      "api_model_id": "openai/gpt-oss-20b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/openai/gpt-oss-20b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 131072,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 4096,
+      "parameters_total_b": 21,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "math",
+        "text_generation",
+        "moe"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "NVIDIA page exposes both Chat Completions and Responses API tabs and returns reasoning content."
+      ],
+      "source_url": "https://build.nvidia.com/openai/gpt-oss-20b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "openai",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "OpenAI",
+          "gpt-oss-20b"
+        ],
+        "card_text": "OpenAI Downloadable Free Endpoint gpt-oss-20b"
+      }
+    },
+    {
+      "n": 30,
+      "publisher": "OpenAI",
+      "display_name": "gpt-oss-120b",
+      "catalog_slug": "openai/gpt-oss-120b",
+      "api_model_id": "openai/gpt-oss-120b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/openai/gpt-oss-120b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 131072,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 4096,
+      "parameters_total_b": 117,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "math",
+        "text_generation",
+        "moe"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "NVIDIA page exposes both Chat Completions and Responses API tabs and returns reasoning content."
+      ],
+      "source_url": "https://build.nvidia.com/openai/gpt-oss-120b",
+      "live_api": {
+        "present": false,
+        "last_seen": "2026-08-30T18:31:54+00:00",
+        "object": "model",
+        "owned_by": "openai",
+        "created": 735790403,
+        "checked_at": "2026-10-04T21:44:13+00:00"
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": false,
+        "checked_at": "2026-09-26T20:29:46+00:00",
+        "last_seen": "2026-08-30T18:32:31+00:00",
+        "labels": [
+          "OpenAI",
+          "gpt-oss-120b"
+        ],
+        "card_text": "OpenAI Downloadable Free Endpoint gpt-oss-120b"
+      }
+    },
+    {
+      "n": 31,
+      "publisher": "Meta",
+      "display_name": "llama-guard-4-12b",
+      "catalog_slug": "meta/llama-guard-4-12b",
+      "api_model_id": "meta/llama-guard-4-12b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/meta/llama-guard-4-12b",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": 30,
+      "api_example_max_tokens": null,
+      "parameters_total_b": 12,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "multimodal_safety",
+        "content_moderation",
+        "prompt_safety",
+        "response_safety",
+        "guardrail"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": true,
+      "notes": [
+        "Dense multimodal safety classifier. Use for classification/guardrails rather than general chat.",
+        "NVIDIA's current model card does not publish a context-window number in the fields reviewed, so context is left null instead of guessed.",
+        "NVIDIA's hosted API currently constrains max_tokens to 1..30 for this safety classifier."
+      ],
+      "source_url": "https://build.nvidia.com/meta/llama-guard-4-12b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "meta",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Meta",
+          "llama-guard-4-12b"
+        ],
+        "card_text": "Meta Free Endpoint llama-guard-4-12b"
+      }
+    },
+    {
+      "n": 32,
+      "publisher": "NVIDIA",
+      "display_name": "cosmos-transfer1-7b",
+      "catalog_slug": "nvidia/cosmos-transfer1-7b",
+      "api_model_id": "nvidia/cosmos-transfer1-7b",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "video_generation",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": 7,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "video",
+        "spatial_controls"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "capabilities": [
+        "video_to_world",
+        "physics_aware_video_generation",
+        "spatial_control",
+        "physical_ai",
+        "synthetic_data"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized world/video generation, not a standard chat route."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/cosmos-transfer1-7b",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": false,
+        "checked_at": "2026-09-26T20:29:46+00:00",
+        "last_seen": "2026-09-08T09:52:12+00:00",
+        "labels": [
+          "NVIDIA",
+          "Deprecation in 1d",
+          "cosmos-transfer1-7b"
+        ],
+        "card_text": "NVIDIA Deprecation in 1d Free Endpoint cosmos-transfer1-7b"
+      }
+    },
+    {
+      "n": 33,
+      "publisher": "NVIDIA",
+      "display_name": "Background Noise Removal",
+      "catalog_slug": "nvidia/bnr",
+      "api_model_id": "nvidia/bnr",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "audio_enhancement",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "audio"
+      ],
+      "output_modalities": [
+        "audio"
+      ],
+      "capabilities": [
+        "background_noise_removal",
+        "speech_denoising",
+        "speech_intelligibility"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized audio microservice, not an LLM chat endpoint."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/bnr",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "Background Noise Removal"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint Background Noise Removal"
+      }
+    },
+    {
+      "n": 34,
+      "publisher": "Mistral AI",
+      "display_name": "mistral-nemotron",
+      "catalog_slug": "mistralai/mistral-nemotron",
+      "api_model_id": "mistralai/mistral-nemotron",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/mistralai/mistral-nemotron",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 131072,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 4096,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "coding",
+        "instruction_following",
+        "agentic_workflows",
+        "function_calling"
+      ],
+      "supports_tool_calling": true,
+      "supports_reasoning": null,
+      "supports_streaming": true,
+      "notes": [
+        "NVIDIA example uses temperature=0.6 and top_p=0.7."
+      ],
+      "source_url": "https://build.nvidia.com/mistralai/mistral-nemotron",
+      "live_api": {
+        "present": false,
+        "last_seen": "2026-09-26T20:29:35+00:00",
+        "object": "model",
+        "owned_by": "mistralai",
+        "created": 735790403,
+        "checked_at": "2026-10-04T21:44:13+00:00"
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Mistral AI",
+          "mistral-nemotron"
+        ],
+        "card_text": "Mistral AI Free Endpoint mistral-nemotron"
+      }
+    },
+    {
+      "n": 35,
+      "publisher": "NVIDIA",
+      "display_name": "magpie-tts-zeroshot",
+      "catalog_slug": "nvidia/magpie-tts-zeroshot",
+      "api_model_id": "nvidia/magpie-tts-zeroshot",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "text_to_speech",
+      "litellm": {
+        "route_type": "specialized_speech_api_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "short_reference_audio"
+      ],
+      "output_modalities": [
+        "audio"
+      ],
+      "capabilities": [
+        "tts",
+        "zero_shot_voice_conditioning",
+        "expressive_speech"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized Speech NIM, not /chat/completions. Demo guidance requests a short, clean English reference sample (about <=5 seconds)."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/magpie-tts-zeroshot",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "magpie-tts-zeroshot"
+        ],
+        "card_text": "NVIDIA Free Endpoint magpie-tts-zeroshot"
+      }
+    },
+    {
+      "n": 36,
+      "publisher": "NVIDIA",
+      "display_name": "sparsedrive",
+      "catalog_slug": "nvidia/sparsedrive",
+      "api_model_id": "nvidia/sparsedrive",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "autonomous_driving_stack",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "sensor_scene_data"
+      ],
+      "output_modalities": [
+        "perception_prediction_planning"
+      ],
+      "capabilities": [
+        "autonomous_driving",
+        "perception",
+        "prediction",
+        "planning",
+        "sparse_scene_representation"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized autonomous-driving stack, not an LLM chat endpoint."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/sparsedrive",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "sparsedrive"
+        ],
+        "card_text": "NVIDIA Free Endpoint sparsedrive"
+      }
+    },
+    {
+      "n": 37,
+      "publisher": "NVIDIA",
+      "display_name": "bevformer",
+      "catalog_slug": "nvidia/bevformer",
+      "api_model_id": "nvidia/bevformer",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "autonomous_driving_perception",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "multi_frame_camera_data"
+      ],
+      "output_modalities": [
+        "bird_eye_view_3d_perception"
+      ],
+      "capabilities": [
+        "bev_perception",
+        "3d_perception",
+        "multi_frame_perception",
+        "autonomous_driving"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized perception model, not an LLM chat endpoint."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/bevformer",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "bevformer"
+        ],
+        "card_text": "NVIDIA Free Endpoint bevformer"
+      }
+    },
+    {
+      "n": 38,
+      "publisher": "NVIDIA",
+      "display_name": "Studio Voice",
+      "catalog_slug": "nvidia/studiovoice",
+      "api_model_id": "nvidia/studiovoice",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "audio_enhancement",
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "audio"
+      ],
+      "output_modalities": [
+        "audio"
+      ],
+      "capabilities": [
+        "speech_enhancement",
+        "denoising",
+        "dereverberation",
+        "studio_quality_voice"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": false,
+      "supports_streaming": null,
+      "notes": [
+        "Specialized audio enhancement service, not a standard LLM chat endpoint."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/studiovoice",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "NVIDIA",
+          "Studio Voice"
+        ],
+        "card_text": "NVIDIA Downloadable Free Endpoint Studio Voice"
+      }
+    },
+    {
+      "n": 39,
+      "publisher": "Meta",
+      "display_name": "llama-3.2-11b-vision-instruct",
+      "catalog_slug": "meta/llama-3.2-11b-vision-instruct",
+      "api_model_id": "meta/llama-3.2-11b-vision-instruct",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/meta/llama-3.2-11b-vision-instruct",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 131072,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": 256,
+      "parameters_total_b": 11,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "vision",
+        "visual_question_answering",
+        "image_captioning",
+        "visual_grounding",
+        "image_reasoning"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Image+text use is officially strongest/targeted in English; text-only supports multiple languages."
+      ],
+      "source_url": "https://build.nvidia.com/meta/llama-3.2-11b-vision-instruct",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "meta",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Meta",
+          "llama-3.2-11b-vision-instruct"
+        ],
+        "card_text": "Meta Downloadable Free Endpoint llama-3.2-11b-vision-instruct"
+      }
+    },
+    {
+      "n": 40,
+      "publisher": "Meta",
+      "display_name": "llama-3.2-90b-vision-instruct",
+      "catalog_slug": "meta/llama-3.2-90b-vision-instruct",
+      "api_model_id": "meta/llama-3.2-90b-vision-instruct",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": true,
+      "category": "chat_completion",
+      "litellm": {
+        "route_type": "nvidia_nim_chat",
+        "model": "nvidia_nim/meta/llama-3.2-90b-vision-instruct",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/chat/completions",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": 131072,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": 89,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "vision",
+        "visual_question_answering",
+        "image_captioning",
+        "visual_grounding",
+        "image_reasoning"
+      ],
+      "supports_tool_calling": null,
+      "supports_reasoning": true,
+      "supports_streaming": true,
+      "notes": [
+        "Image+text use is officially strongest/targeted in English; text-only supports multiple languages."
+      ],
+      "source_url": "https://build.nvidia.com/meta/llama-3.2-90b-vision-instruct",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "meta",
+        "created": 735790403
+      },
+      "supported_endpoint_types": [
+        "chat_completions"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:21:09+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Meta",
+          "llama-3.2-90b-vision-instruct"
+        ],
+        "card_text": "Meta Downloadable Free Endpoint llama-3.2-90b-vision-instruct"
+      }
+    },
+    {
+      "n": 41,
+      "publisher": "Google",
+      "display_name": "paligemma",
+      "catalog_slug": "google/google-paligemma",
+      "api_model_id": "google/paligemma",
+      "status": "active",
+      "free_endpoint": true,
+      "downloadable": false,
+      "category": "dedicated_vlm_api",
+      "litellm": {
+        "route_type": "custom_http_dedicated_vlm",
+        "model": null,
+        "api_base": "https://ai.api.nvidia.com",
+        "endpoint": "/v1/vlm/google/paligemma",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": 1024,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "vision",
+        "image_to_text",
+        "visual_question_answering",
+        "image_understanding"
+      ],
+      "supports_tool_calling": false,
+      "supports_reasoning": null,
+      "supports_streaming": true,
+      "notes": [
+        "Important: this is NOT hosted at the normal integrate.api.nvidia.com/v1/chat/completions route.",
+        "NVIDIA documents a dedicated endpoint at https://ai.api.nvidia.com/v1/vlm/google/paligemma.",
+        "Only one user message and one image are supported by the documented API; max_tokens is 1..1024."
+      ],
+      "source_url": "https://build.nvidia.com/google/google-paligemma",
+      "direct_api_url": "https://ai.api.nvidia.com/v1/vlm/google/paligemma",
+      "supported_endpoint_types": [
+        "dedicated_vlm_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": true,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "build_catalog": {
+        "present": true,
+        "checked_at": "2026-08-30T18:26:33+00:00",
+        "last_seen": "2026-09-26T20:29:46+00:00",
+        "labels": [
+          "Google",
+          "paligemma"
+        ],
+        "card_text": "Google Free Endpoint paligemma"
+      }
+    }
+  ],
+  "update_state": {
+    "models_api": {
+      "url": "https://integrate.api.nvidia.com/v1/models",
+      "checked_at": "2026-10-04T21:44:13+00:00",
+      "returned_model_count": 81,
+      "returned_model_ids": [
+        "01-ai/yi-large",
+        "adept/fuyu-8b",
+        "ai21labs/jamba-1.5-large-instruct",
+        "aisingapore/sea-lion-7b-instruct",
+        "bigcode/starcoder2-15b",
+        "databricks/dbrx-instruct",
+        "deepseek-ai/deepseek-coder-6.7b-instruct",
+        "deepseek-ai/deepseek-v4.1-flash",
+        "google/codegemma-1.1-7b",
+        "google/codegemma-7b",
+        "google/deplot",
+        "google/diffusiongemma-26b-a4b-it",
+        "google/gemma-2b",
+        "google/gemma-3-12b-it",
+        "google/gemma-3-4b-it",
+        "google/gemma-4-31b-it",
+        "google/recurrentgemma-2b",
+        "ibm/granite-3.0-3b-a800m-instruct",
+        "ibm/granite-3.0-8b-instruct",
+        "ibm/granite-34b-code-instruct",
+        "ibm/granite-8b-code-instruct",
+        "meta/codellama-70b",
+        "meta/llama-3.2-11b-vision-instruct",
+        "meta/llama-3.2-90b-vision-instruct",
+        "meta/llama-guard-4-12b",
+        "meta/llama2-70b",
+        "meta/muse-glimmer-30b",
+        "microsoft/kosmos-2",
+        "microsoft/phi-3-vision-128k-instruct",
+        "microsoft/phi-3.5-moe-instruct",
+        "mistralai/codestral-22b-instruct-v0.1",
+        "mistralai/mistral-7b-instruct-v0.3",
+        "mistralai/mistral-large",
+        "mistralai/mistral-large-2-instruct",
+        "mistralai/mixtral-8x22b-v0.1",
+        "moonshotai/kimi-k2.6",
+        "moonshotai/kimi-k3",
+        "nv-mistralai/mistral-nemo-12b-instruct",
+        "nvidia/ai-synthetic-video-detector",
+        "nvidia/cosmos-reason2-8b",
+        "nvidia/embed-qa-4",
+        "nvidia/ising-calibration-1.5-31b",
+        "nvidia/llama-3.1-nemoguard-8b-content-safety",
+        "nvidia/llama-3.1-nemoguard-8b-topic-control",
+        "nvidia/llama-3.1-nemotron-51b-instruct",
+        "nvidia/llama-3.1-nemotron-70b-instruct",
+        "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+        "nvidia/llama-3.1-nemotron-ultra-253b-v1",
+        "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+        "nvidia/llama-3.2-nv-embedqa-1b-v1",
+        "nvidia/llama-nemotron-embed-vl-1b-v2",
+        "nvidia/llama3-chatqa-1.5-70b",
+        "nvidia/mistral-nemo-minitron-8b-8k-instruct",
+        "nvidia/nemotron-3-embed-1b",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "nvidia/nemotron-3-super-120b-a12b",
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia/nemotron-3.5-content-safety",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-4-340b-instruct",
+        "nvidia/nemotron-4-340b-reward",
+        "nvidia/nemotron-nano-3-30b-a3b",
+        "nvidia/nemotron-parse",
+        "nvidia/nemotron-parse-2.0",
+        "nvidia/neva-22b",
+        "nvidia/nv-embedqa-mistral-7b-v2",
+        "nvidia/nvclip",
+        "nvidia/riva-translate-4b-instruct",
+        "nvidia/riva-translate-4b-instruct-v1.1",
+        "nvidia/riva-translate-4b-instruct-v2",
+        "nvidia/vila",
+        "openai/gpt-oss-20b",
+        "poolside/laguna-xs-2.1",
+        "snowflake/arctic-embed-l",
+        "writer/palmyra-creative-122b",
+        "writer/palmyra-fin-70b-32k",
+        "writer/palmyra-med-70b",
+        "writer/palmyra-med-70b-32k",
+        "z-ai/glm-5.3",
+        "z-ai/glm-5.3-flash",
+        "zyphra/zamba2-7b-instruct"
+      ],
+      "chat_compatible_returned": 69,
+      "embedding_returned": 8,
+      "specialized_returned": 4,
+      "embedding_inventory_count": 8,
+      "specialized_inventory_count": 4,
+      "added_unreviewed_count": 0,
+      "rate_limit_headers": {},
+      "endpoint_classification": "/v1/models is authoritative; chat models enter the curated pool only with --add-discovered, embeddings/specialized are always preserved in separate inventories and never routed as standard chat"
+    },
+    "build_catalog": {
+      "url": "https://build.nvidia.com/models?pageSize=96&filters=nimType%3Anim_type_preview",
+      "checked_at": "2026-09-26T20:29:46+00:00",
+      "free_endpoint_cards_found": 39,
+      "added_unreviewed_count": 0
+    },
+    "last_local_update": "2026-10-04T21:44:13+00:00",
+    "seed_note": "Seeded from the supplied 41-model research JSON; run update_nvidia_build_models.py with your API key to reconcile live IDs.",
+    "account_rate_limit": {
+      "checked_at": "2026-09-26T20:30:06+00:00",
+      "visited_urls": [
+        "https://build.nvidia.com/settings/api-key",
+        "https://build.nvidia.com/settings/credits",
+        "https://build.nvidia.com/"
+      ],
+      "observed_rpm_values": [],
+      "matches": [],
+      "rpm": null,
+      "note": "Account UI snapshot. NVIDIA-hosted free-tier effective rate can vary by model, use case, and load; do not interpret as a guaranteed per-model sustained rate."
+    }
+  },
+  "limit_semantics": {
+    "throughput": {
+      "rpm": "observed_account_ui_only",
+      "rps": null,
+      "tpm": null
+    },
+    "hard_usage_windows": {
+      "rpd": null,
+      "requests_per_month": null,
+      "reset": {
+        "type": null,
+        "timezone": null,
+        "next_reset_at": null,
+        "rule": "No published daily/monthly reset window for the free tier."
+      }
+    },
+    "credit_allowance": {
+      "usd": null,
+      "window": null,
+      "reset_policy": "One-time trial credits on Build, then pay-as-you-go; no recurring included credit documented."
+    },
+    "capacity_estimates": null,
+    "notes": [
+      "NVIDIA does not publish stable free-tier RPM/TPM/RPD numbers; rpm may appear from a signed-in account UI snapshot (non-guaranteed).",
+      "RPD/TPD are never invented (updater policy: tpm_rpd do not invent).",
+      "Build trial/free-endpoint access (free_endpoint/downloadable) is tracked separately from a permanent zero-price; a free trial endpoint is not a verified permanent $0 price."
+    ]
+  },
+  "raw_source_responses": {
+    "models": {
+      "url": "https://integrate.api.nvidia.com/v1/models",
+      "fetched_at": "2026-10-04T21:44:13+00:00",
+      "body": {
+        "object": "list",
+        "data": [
+          {
+            "id": "01-ai/yi-large",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "01-ai"
+          },
+          {
+            "id": "adept/fuyu-8b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "adept"
+          },
+          {
+            "id": "ai21labs/jamba-1.5-large-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "ai21labs"
+          },
+          {
+            "id": "aisingapore/sea-lion-7b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "aisingapore"
+          },
+          {
+            "id": "bigcode/starcoder2-15b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "bigcode"
+          },
+          {
+            "id": "databricks/dbrx-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "databricks"
+          },
+          {
+            "id": "deepseek-ai/deepseek-coder-6.7b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "deepseek-ai"
+          },
+          {
+            "id": "deepseek-ai/deepseek-v4.1-flash",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "deepseek-ai"
+          },
+          {
+            "id": "google/codegemma-1.1-7b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "google/codegemma-7b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "google/deplot",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "google/diffusiongemma-26b-a4b-it",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "google/gemma-2b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "google/gemma-3-12b-it",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "google/recurrentgemma-2b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "google"
+          },
+          {
+            "id": "ibm/granite-3.0-3b-a800m-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "ibm"
+          },
+          {
+            "id": "ibm/granite-3.0-8b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "ibm"
+          },
+          {
+            "id": "ibm/granite-34b-code-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "ibm"
+          },
+          {
+            "id": "ibm/granite-8b-code-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "ibm"
+          },
+          {
+            "id": "meta/codellama-70b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "meta"
+          },
+          {
+            "id": "meta/llama-3.2-11b-vision-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "meta"
+          },
+          {
+            "id": "meta/llama-3.2-90b-vision-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "meta"
+          },
+          {
+            "id": "meta/llama-guard-4-12b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "meta"
+          },
+          {
+            "id": "meta/llama2-70b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "meta"
+          },
+          {
+            "id": "meta/muse-glimmer-30b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "meta"
+          },
+          {
+            "id": "microsoft/kosmos-2",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "microsoft"
+          },
+          {
+            "id": "microsoft/phi-3-vision-128k-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "microsoft"
+          },
+          {
+            "id": "microsoft/phi-3.5-moe-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "microsoft"
+          },
+          {
+            "id": "mistralai/codestral-22b-instruct-v0.1",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "mistralai"
+          },
+          {
+            "id": "mistralai/mistral-7b-instruct-v0.3",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "mistralai"
+          },
+          {
+            "id": "mistralai/mistral-large",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "mistralai"
+          },
+          {
+            "id": "mistralai/mistral-large-2-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "mistralai"
+          },
+          {
+            "id": "mistralai/mixtral-8x22b-v0.1",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "mistralai"
+          },
+          {
+            "id": "moonshotai/kimi-k2.6",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "moonshotai"
+          },
+          {
+            "id": "moonshotai/kimi-k3",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "moonshotai"
+          },
+          {
+            "id": "nv-mistralai/mistral-nemo-12b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nv-mistralai"
+          },
+          {
+            "id": "nvidia/ai-synthetic-video-detector",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/cosmos-reason2-8b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/embed-qa-4",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/ising-calibration-1.5-31b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-3.1-nemoguard-8b-content-safety",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-3.1-nemoguard-8b-topic-control",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-3.1-nemotron-51b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-3.1-nemotron-70b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-3.1-nemotron-ultra-253b-v1",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama-nemotron-embed-vl-1b-v2",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/llama3-chatqa-1.5-70b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/mistral-nemo-minitron-8b-8k-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-3-embed-1b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-3-super-120b-a12b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-3-ultra-550b-a55b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-3.5-content-safety",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-4-340b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-4-340b-reward",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-nano-3-30b-a3b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-parse",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nemotron-parse-2.0",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/neva-22b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nv-embedqa-mistral-7b-v2",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/nvclip",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/riva-translate-4b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/riva-translate-4b-instruct-v1.1",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/riva-translate-4b-instruct-v2",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "nvidia/vila",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
+            "id": "openai/gpt-oss-20b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "openai"
+          },
+          {
+            "id": "poolside/laguna-xs-2.1",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "poolside"
+          },
+          {
+            "id": "snowflake/arctic-embed-l",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "snowflake"
+          },
+          {
+            "id": "writer/palmyra-creative-122b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "writer"
+          },
+          {
+            "id": "writer/palmyra-fin-70b-32k",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "writer"
+          },
+          {
+            "id": "writer/palmyra-med-70b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "writer"
+          },
+          {
+            "id": "writer/palmyra-med-70b-32k",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "writer"
+          },
+          {
+            "id": "z-ai/glm-5.3",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "z-ai"
+          },
+          {
+            "id": "z-ai/glm-5.3-flash",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "z-ai"
+          },
+          {
+            "id": "zyphra/zamba2-7b-instruct",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "zyphra"
+          }
+        ]
+      }
+    }
+  },
+  "embedding_inventory": [
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "embed-qa-4",
+      "catalog_slug": "nvidia/embed-qa-4",
+      "api_model_id": "nvidia/embed-qa-4",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "embedding",
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/embed-qa-4",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "llama-3.2-nemoretriever-1b-vlm-embed-v1",
+      "catalog_slug": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+      "api_model_id": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "embedding",
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "llama-3.2-nv-embedqa-1b-v1",
+      "catalog_slug": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+      "api_model_id": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "embedding",
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/llama-3.2-nv-embedqa-1b-v1",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "llama-nemotron-embed-vl-1b-v2",
+      "catalog_slug": "nvidia/llama-nemotron-embed-vl-1b-v2",
+      "api_model_id": "nvidia/llama-nemotron-embed-vl-1b-v2",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "embedding",
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/llama-nemotron-embed-vl-1b-v2",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "nemotron-3-embed-1b",
+      "catalog_slug": "nvidia/nemotron-3-embed-1b",
+      "api_model_id": "nvidia/nemotron-3-embed-1b",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "embedding",
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nemotron-3-embed-1b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "nv-embedqa-mistral-7b-v2",
+      "catalog_slug": "nvidia/nv-embedqa-mistral-7b-v2",
+      "api_model_id": "nvidia/nv-embedqa-mistral-7b-v2",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "embedding",
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nv-embedqa-mistral-7b-v2",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "nvclip",
+      "catalog_slug": "nvidia/nvclip",
+      "api_model_id": "nvidia/nvclip",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "embedding",
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/nvclip",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "snowflake",
+      "display_name": "arctic-embed-l",
+      "catalog_slug": "snowflake/arctic-embed-l",
+      "api_model_id": "snowflake/arctic-embed-l",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "embedding",
+      "supported_endpoint_types": [
+        "embeddings"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "openai_like_embedding",
+        "model": null,
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "/embeddings",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/snowflake/arctic-embed-l",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "snowflake",
+        "created": 735790403
+      }
+    }
+  ],
+  "specialized_inventory": [
+    {
+      "n": null,
+      "publisher": "google",
+      "display_name": "deplot",
+      "catalog_slug": "google/deplot",
+      "api_model_id": "google/deplot",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "dedicated_vlm_api",
+      "supported_endpoint_types": [
+        "dedicated_vlm_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "custom_http_dedicated_vlm",
+        "model": null,
+        "api_base": "https://ai.api.nvidia.com",
+        "endpoint": "/v1/vlm/google/deplot",
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": "https://ai.api.nvidia.com/v1/vlm/google/deplot",
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/google/deplot",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "google",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "ai-synthetic-video-detector",
+      "catalog_slug": "nvidia/ai-synthetic-video-detector",
+      "api_model_id": "nvidia/ai-synthetic-video-detector",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "video_forensics",
+      "supported_endpoint_types": [
+        "media_forensics"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": null,
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/ai-synthetic-video-detector",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "cosmos-reason2-8b",
+      "catalog_slug": "nvidia/cosmos-reason2-8b",
+      "api_model_id": "nvidia/cosmos-reason2-8b",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "video_generation",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": null,
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/cosmos-reason2-8b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    },
+    {
+      "n": null,
+      "publisher": "nvidia",
+      "display_name": "ising-calibration-1.5-31b",
+      "catalog_slug": "nvidia/ising-calibration-1.5-31b",
+      "api_model_id": "nvidia/ising-calibration-1.5-31b",
+      "status": "discovered_via_models_api",
+      "free_endpoint": null,
+      "downloadable": null,
+      "category": "specialized_vlm",
+      "supported_endpoint_types": [
+        "specialized_dedicated_endpoint"
+      ],
+      "pricing": {
+        "build_trial_free_endpoint": null,
+        "permanent_zero_price": null,
+        "price_per_million_input_tokens": null,
+        "price_per_million_output_tokens": null
+      },
+      "litellm": {
+        "route_type": "specialized_nim_not_standard_chat",
+        "model": null,
+        "api_base": null,
+        "endpoint": null,
+        "rpm": null,
+        "tpm": null
+      },
+      "context_window_tokens": null,
+      "hosted_input_limit_tokens": null,
+      "max_output_tokens_hard": null,
+      "api_example_max_tokens": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "input_modalities": [],
+      "output_modalities": [],
+      "capabilities": [],
+      "supports_tool_calling": null,
+      "supports_reasoning": null,
+      "supports_streaming": null,
+      "direct_api_url": null,
+      "notes": [
+        "Discovered from NVIDIA /v1/models. Route/capabilities remain unverified until official NVIDIA docs are parsed."
+      ],
+      "source_url": "https://build.nvidia.com/nvidia/ising-calibration-1.5-31b",
+      "live_api": {
+        "present": true,
+        "last_seen": "2026-10-04T21:44:13+00:00",
+        "object": "model",
+        "owned_by": "nvidia",
+        "created": 735790403
+      }
+    }
+  ]
+}
