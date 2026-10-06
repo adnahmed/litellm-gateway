@@ -294,12 +294,8 @@ class QuotaBackend:
             self.families: dict[str, list[str]] = {
                 str(k): [str(x) for x in v] for k, v in (self.config.get("families") or {}).items()
             }
-            self.family_priorities: dict[str, int] = {
-                str(k): int(v) for k, v in (self.config.get("family_priorities") or {}).items()
-            }
         else:
             self.families = {lane: [lane] for lane in self.lane_credentials}
-            self.family_priorities = dict(self.lane_priorities)
         self.model_pools: dict[str, list[str]] = self.config.get("model_pools", {})
         self.pools: dict[str, dict[str, Any]] = self.config.get("pools", {})
         self.model_pricing: dict[str, dict[str, Any]] = self.config.get("model_pricing", {})
@@ -327,23 +323,6 @@ class QuotaBackend:
         """Map a candidate model name to its per-credential deployment lanes."""
         return self.families.get(candidate) or [candidate]
 
-    def candidate_priority(self, candidate: str) -> int:
-        if candidate in self.family_priorities:
-            return self.family_priorities[candidate]
-        lanes = self.resolve_deployments(candidate)
-        if lanes:
-            return min(self.lane_priorities.get(x, 1_000_000_000) for x in lanes)
-        return 1_000_000_000
-
-    def candidate_failure_domains(self, candidate: str) -> set[str]:
-        """Behavior failure domains covered by a candidate's deployments."""
-        domains: set[str] = set()
-        for lane in self.resolve_deployments(candidate):
-            profile = self.lane_profiles.get(lane) or {}
-            domain = profile.get("failure_domain_id")
-            if domain:
-                domains.add(str(domain))
-        return domains
 
     def _validate_credential_independence(self) -> None:
         """Fail startup if any quota/cooldown pool crosses API credentials."""
@@ -397,56 +376,6 @@ class QuotaBackend:
             socket_timeout=5,
         )
 
-    def priority_frontier(self, candidates: Iterable[str]) -> tuple[list[str], int | None, list[str]]:
-        """Keep the best priority window with independent failure-domain diversity.
-
-        Replaces the exact-best-priority monoculture: instead of letting a
-        one-point static score monopolize all traffic, every candidate within
-        ``prio_window`` of the best band is eligible, then we trim to a
-        failure-domain-diverse frontier so one broken model/gateway cannot take
-        down the whole hot pool.
-
-        Window and diversity bounds are operator policy, not quota evidence.
-        """
-        items = list(candidates)
-        if not items:
-            return [], None, []
-        window = int(os.getenv("QUOTA_PRIORITY_WINDOW", "2"))
-        minimum_domains = max(1, int(os.getenv("QUOTA_MIN_FAMILIES", "2")))
-        maximum_domains = max(minimum_domains, int(os.getenv("QUOTA_MAX_FAMILIES", "4")))
-
-        prioritized = sorted(
-            ((self.candidate_priority(c), c) for c in items),
-            key=lambda pc: (pc[0], pc[1]),
-        )
-        if not prioritized:
-            return [], None, []
-        best = prioritized[0][0]
-        frontier = [c for p, c in prioritized if p <= best + window]
-        if not frontier:
-            frontier = [prioritized[0][1]]
-        deferred = [c for p, c in prioritized if p > best + window]
-
-        # Diversity trim: keep independent behavior failure domains, smallest
-        # priority first, honoring the configured [minimum, maximum] bounds.
-        chosen: list[str] = []
-        seen_domains: set[str] = set()
-        for c in frontier:
-            domains = self.candidate_failure_domains(c)
-            if domains & seen_domains:
-                continue
-            chosen.append(c)
-            seen_domains |= domains
-            if len(chosen) >= maximum_domains:
-                break
-        # Minimum bound: a fully exhausted hot band with < minimum domains falls
-        # back to the next priorities within the window (capacity over diversity).
-        for c in frontier:
-            if len(chosen) >= minimum_domains:
-                break
-            if c not in chosen:
-                chosen.append(c)
-        return chosen, best, deferred
 
     def static_available(self, candidate: str) -> tuple[bool, str | None]:
         profile = self.lane_profiles.get(candidate) or {}
@@ -903,38 +832,21 @@ class ProviderQuotaGuard:
                 c: outcome[c]["reasons"] for c in outcome if not outcome[c].get("available", False)
             }
 
-            # Auto Router list pools are random pools. Enforce the intended burn order here:
-            # first remove exhausted credentials, then expose only the best priority window
-            # that still has capacity, with failure-domain diversity. Lower capability tiers
-            # are already present in the candidate list as higher-numbered degradation bands.
-            allowed, selected_priority, deferred = backend().priority_frontier(quota_available)
-            context.candidate_models = allowed
+            context.candidate_models = quota_available
             context.signals["provider-quota-guard"] = {
-                "allowed": allowed,
-                "selected_priority": selected_priority,
-                "priority_window": int(os.getenv("QUOTA_PRIORITY_WINDOW", "2")),
-                "quota_available": quota_available,
+                "allowed": quota_available,
                 "removed_quota": removed_quota,
-                "deferred_priority": deferred,
             }
             context.signals["quota"] = backend().headroom_signals(outcome)
             return context
         except Exception as exc:
-            # Fail-open is classified (7.4): only Redis/telemetry unavailability may
-            # fail open — and only when the operator configured fail_open. A contract,
-            # privacy, policy, or evaluation bug must fail closed and surface. The
-            # static priority frontier is still enforced without Redis so an outage
-            # does not randomize across expensive/last-resort bands.
             if not (backend().fail_open and _is_connection_error(exc)):
                 raise
-            allowed, selected_priority, deferred = backend().priority_frontier(original)
-            context.candidate_models = allowed
+            context.candidate_models = original
             context.signals["provider-quota-guard"] = {
                 "fail_open": True,
-                "error": f"{type(exc).__name__}: {exc}",
-                "allowed": allowed,
-                "selected_priority": selected_priority,
-                "deferred_priority": deferred,
+                "error": type(exc).__name__,
+                "allowed": original,
             }
             return context
 

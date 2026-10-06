@@ -928,99 +928,10 @@ def eligible_for_group(p: ModelProfile, group: str) -> bool:
 
 
 def select_profiles(profiles: list[ModelProfile], group: str) -> list[ModelProfile]:
-    # Pick the best source-supported route per provider. Gemini deliberately contributes both
-    # operator-configured lanes because its quota is per-model/per-project and the lane config
-    # explicitly asks for both. This exploits independent model quota without inventing it.
     candidates = [p for p in profiles if eligible_for_group(p, group)]
-    if group in {"agent-local-json-fast", "agent-local-json"}:
-        # Keep every configured compatible model. Per-request physical admission
-        # deduplicates aliases and charges their shared account/model pools.
-        unique = {(p.provider, p.model_id, p.route): p for p in candidates}
-        return sorted(unique.values(), key=lambda p: (suitability_score(p, "agent-fast" if group.endswith("fast") else "agent-general"), p.context_tokens or 0), reverse=True)
-    by_provider: dict[str, list[ModelProfile]] = {}
-    for p in candidates:
-        by_provider.setdefault(p.provider, []).append(p)
-    selected: list[ModelProfile] = []
-    for provider, items in sorted(by_provider.items()):
-        ranked = sorted(items, key=lambda p: (suitability_score(p, group), p.context_tokens or 0), reverse=True)
-        if provider == "gemini" and group != "agent-opportunistic":
-            take = 2
-        elif provider == "nvidia" and group == "agent-opportunistic":
-            take = 5
-        else:
-            take = 1
-        selected.extend(ranked[:take])
-    return sorted(selected, key=lambda p: (suitability_score(p, group), p.context_tokens or 0), reverse=True)
-
-
-def capacity_hint(provider: str, model_id: str, group: str, data: dict[str, dict[str, Any]]) -> tuple[float | None, str]:
-    """Return a routing-only approximate requests/day capacity hint.
-
-    This NEVER becomes a hard quota. It only helps preserve scarcer free pools.
-    """
-    if provider == "openrouter":
-        vals = [((a.get("free_model_limits") or {}).get("rpd")) for a in data[provider].get("key_accounts", [])]
-        vals = [float(v) for v in vals if v]
-        return (min(vals), "hard RPD routing hint") if vals else (None, "unknown")
-    if provider == "requesty":
-        v = ((data[provider].get("limit_semantics") or {}).get("hard_usage_windows") or {}).get("rpd")
-        return (float(v), "hard RPD routing hint") if v else (None, "unknown")
-    if provider == "gemini":
-        v = (data[provider].get("limits", {}).get(model_id) or {}).get("rpd")
-        return (float(v), "hard per-model RPD routing hint") if v else (None, "unknown")
-    if provider == "groq":
-        m = next((x for x in data[provider].get("models", []) if x.get("id") == model_id), {})
-        v = (m.get("free_plan_limits") or {}).get("rpd")
-        return (float(v), "hard model RPD routing hint") if v else (None, "unknown")
-    if provider == "kilo":
-        v = ((data[provider].get("gateway_free_quota") or {}).get("derived_capacity") or {}).get("requests_per_day_if_every_hour_is_fully_used")
-        return (float(v), "derived hourly-window capacity hint") if v else (None, "unknown")
-    if provider == "sensenova":
-        m = next((x for x in data[provider].get("models", []) if x.get("id") == model_id), {})
-        v = (((m.get("quota") or {}).get("derived_call_capacity") or {}).get("theoretical_calls_per_day_if_continuously_utilized"))
-        return (float(v), "derived 5h-window capacity hint") if v else (None, "unknown")
-    if provider == "agnes":
-        v = (((data[provider].get("free_default") or {}).get("derived_capacity") or {}).get("text_requests_per_day_if_20_actual_rpm_sustained"))
-        return (float(v), "derived RPM capacity hint") if v else (None, "unknown")
-    if provider == "openxlab":
-        v = (((data[provider].get("public_quota") or {}).get("derived_capacity") or {}).get("requests_per_day_if_30rpm_sustained"))
-        return (float(v), "derived RPM capacity hint") if v else (None, "unknown")
-    if provider == "cloudflare":
-        m = next((x for x in data[provider].get("models", []) if x.get("id") == model_id), {})
-        prof_name = "agentic_coding" if group in {"agent-code", "browser"} else "normal_chat"
-        v = ((((m.get("capacity_estimates") or {}).get("profiles") or {}).get(prof_name) or {}).get("estimated_requests_per_day_from_neuron_budget"))
-        return (float(v), f"derived Neuron/{prof_name} capacity hint") if v else (None, "unknown")
-    return None, "unknown/unpublished capacity"
-
-
-def scarcity_penalty(hint: float | None) -> int:
-    if hint is None: return 2
-    if hint <= 75: return 5
-    if hint <= 250: return 4
-    if hint <= 750: return 3
-    if hint <= 2500: return 2
-    if hint <= 7500: return 1
-    return 0
-
-
-def within_group_priority(p: ModelProfile, group: str, data: dict[str, dict[str, Any]]) -> tuple[int, float | None, str]:
-    hint, basis = capacity_hint(p.provider, p.model_id, group, data)
-    value = 1 + ACCESS_PENALTY.get(p.access_class, 8) + scarcity_penalty(hint)
-    # Explicitly unknown tool support is a last-resort agent lane, never co-equal with verified tools.
-    if p.tools is None and group not in {"agent-opportunistic"}:
-        value += 4
-    # agent-structured-fast must favor low-thought, non-reasoning lanes: it serves
-    # tiny schema-constrained judges. A large priority penalty for reasoning-
-    # capable models pushes Kilo dots-3-note-preview and other thinking models
-    # well behind Gemini Flash/Lite, so the fast structured alias only spends
-    # reasoning tokens as a genuine last resort. Higher value = lower priority
-    # (this is used as a positive penalty below).
-    if group == "agent-structured-fast" and not reasoning_fast_safe(p):
-        value += 35
-    # Gemini operator lane priority is a real human choice, not a guessed model rank.
-    if p.operator_priority is not None:
-        value += max(0, p.operator_priority - 1)
-    return value, hint, basis
+    unique = {(p.provider, p.model_id, p.route): p for p in candidates}
+    scoring_group = "agent-fast" if group == "agent-local-json-fast" else "agent-general" if group == "agent-local-json" else group
+    return sorted(unique.values(), key=lambda p: (suitability_score(p, scoring_group), p.context_tokens or 0), reverse=True)
 
 
 def slug(value: str) -> str:
@@ -1514,7 +1425,7 @@ def _compute_timeout(p: ModelProfile, group: str) -> int:
 
 
 def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priority: int,
-                            hint: float | None, hint_basis: str, data: dict[str, dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+                            data: dict[str, dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     """Emit every credential deployment of one behavioral family.
 
     One family ``model_name`` per (surface, provider, canonical model) is emitted
@@ -1598,8 +1509,6 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
             "reasoning_transform": reasoning_transform,
             "expiration_date": p.expiration_date, "source_verified_on": p.source_verified_on,
             "source_last_refresh_utc": p.source_last_refresh_utc,
-            "routing_capacity_hint_requests_per_day": hint,
-            "routing_capacity_hint_basis": hint_basis,
         }
         for cost_field in ("cache_creation_input_token_cost", "cache_read_input_token_cost"):
             # Some inventories store LiteLLM-shaped prices directly or in model_info.
@@ -1613,7 +1522,7 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
 def auto_router_entry(name: str, tiers: dict[str,list[str]], default: str, *, smart: bool=True,
                       drop_params: bool = True) -> dict[str,Any]:
     c: dict[str,Any]={"tiers":tiers,"classifier_type":"heuristic","session_affinity":False,
-                     "plugins":["plugins.request_profile_router.request_profile_router","plugins.provider_quota_guard.provider_quota_guard","plugins.performance_frontier.performance_frontier"]}
+                     "plugins":["plugins.request_profile_router.request_profile_router","plugins.provider_quota_guard.provider_quota_guard"]}
     if smart:
         c.update({
             "custom_technical_keywords":["python","typescript","rust","docker","kubernetes","postgres","redis","concurrency","deadlock","race-condition","refactor","compiler","debugger","stack trace","unit test"],
@@ -1634,12 +1543,12 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
 
     for group, plist in tier_profiles.items():
         for p in plist:
-            within,hint,basis=within_group_priority(p,group,data); priority=GROUP_BASE_PRIORITY[group]+within
+            priority = GROUP_BASE_PRIORITY[group] + ACCESS_PENALTY.get(p.access_class, 8) + (p.operator_priority or 1)
             envs=credentials_for(p.provider,root,data,base_envs)
             family=family_name(group,p)
             if family in family_groups_seen.get(group, set()):
                 continue
-            deployments_for_family=make_family_deployments(group,p,envs,priority,hint,basis,data)
+            deployments_for_family=make_family_deployments(group,p,envs,priority,data)
             if not deployments_for_family:
                 # No admitted physical protocol for this profile on this surface
                 # (e.g. a custom-openai provider with no Responses/Anthropic
@@ -1653,7 +1562,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
                 selected.append({"group":group,"provider":p.provider,"model_id":p.model_id,"family":family,
                                  "lane":lane,"route":p.route,"physical_protocol":info["physical_protocol"],
                                  "key_env":info["credential_slot"],"fabric_priority":priority,"access_class":p.access_class,
-                                 "score":round(suitability_score(p,group),3),"capacity_hint":hint,"capacity_hint_basis":basis})
+                                 "score":round(suitability_score(p,group),3)})
             tier_lanes[group].append(family)
 
     for g in tier_lanes:
@@ -1784,7 +1693,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
         "litellm_settings":{
             "drop_params":True,"set_verbose":False,"disable_retry_on_max_parallel_request_limit_error":True,
             "enable_json_schema_validation":True,
-            "callbacks":["plugins.output_contract_validator.output_contract_validator","plugins.request_profile_router.request_profile_callback","plugins.runtime_resilience.runtime_resilience_callback","plugins.egress.egress_callback","plugins.provider_quota_guard.provider_quota_callback","plugins.performance_frontier.performance_frontier_callback"],
+            "callbacks":["plugins.output_contract_validator.output_contract_validator","plugins.request_profile_router.request_profile_callback","plugins.runtime_resilience.runtime_resilience_callback","plugins.egress.egress_callback","plugins.provider_quota_guard.provider_quota_callback"],
             "cache":True,"cache_params":{"type":"redis","host":"os.environ/REDIS_HOST","port":"os.environ/REDIS_PORT",
                 "password":"os.environ/REDIS_PASSWORD","namespace":"agentic","mode":"default_off","ttl":120,"supported_call_types":["acompletion"]},
         },
@@ -1819,8 +1728,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
             "opencode_session_scope":"persistent_per_actual_credential",
             "gemini_quota_topology":"one independent project per configured credential; aliases share the same pool"},
         "credential_topology":{p:credentials_for(p,root,data,base_envs) for p in sorted({x["provider"] for x in selected})},
-        "tier_models":{g:[asdict(p) | {"score":round(suitability_score(p,g),3),
-            "capacity_hint":capacity_hint(p.provider,p.model_id,g,data)[0],"capacity_hint_basis":capacity_hint(p.provider,p.model_id,g,data)[1]}
+        "tier_models":{g:[asdict(p) | {"score":round(suitability_score(p,g),3)}
             for p in tier_profiles[g]] for g in PUBLIC_GROUPS},
         "deployments":selected,
         "text_task_exclusions":[{"provider":p.provider,"model_id":p.model_id,"reason":p.text_exclusion_reason}

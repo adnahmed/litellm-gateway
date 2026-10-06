@@ -163,7 +163,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
       custom_technical_keywords:
       - python
       - typescript
@@ -225,7 +224,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-fast-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -276,7 +274,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-general-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -340,7 +337,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-code-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -416,7 +412,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-reasoning-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -492,7 +487,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-long-context-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -550,7 +544,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-vision-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -625,7 +618,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-browser-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -651,7 +643,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-opportunistic-nvidia-moonshotai-kimi-k3
   model_info:
     managed_by: applypilot-refresh
@@ -678,7 +669,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-structured-fast-gemini-gemini-3-1-flash-lite
   model_info:
     managed_by: applypilot-refresh
@@ -705,7 +695,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-structured-groq-openai-gpt-oss-120b
   model_info:
     managed_by: applypilot-refresh
@@ -735,7 +724,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-structured-reasoning-groq-openai-gpt-oss-120b
   model_info:
     managed_by: applypilot-refresh
@@ -879,7 +867,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-local-json-fast-agnes-agnes-2-0-flash
   model_info:
     managed_by: applypilot-refresh
@@ -1023,7 +1010,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-local-json-agnes-agnes-2-0-flash
   model_info:
     managed_by: applypilot-refresh
@@ -1104,7 +1090,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-fast-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -1345,7 +1330,6 @@ model_list:
       plugins:
       - plugins.request_profile_router.request_profile_router
       - plugins.provider_quota_guard.provider_quota_guard
-      - plugins.performance_frontier.performance_frontier
     complexity_router_default_model: family-reasoning-agnes-agnes-2-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -179311,7 +179295,6 @@ litellm_settings:
   - plugins.runtime_resilience.runtime_resilience_callback
   - plugins.egress.egress_callback
   - plugins.provider_quota_guard.provider_quota_callback
-  - plugins.performance_frontier.performance_frontier_callback
   - prometheus
   - plugins.provider_change_detector.provider_change_detector
   cache: true
