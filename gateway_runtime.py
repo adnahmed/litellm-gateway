@@ -128,14 +128,27 @@ def activate(root: Path, revision: str) -> None:
         link.unlink(missing_ok=True)
 
 
-def bootstrap(source: Path, root: Path) -> None:
+def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
     root.mkdir(parents=True, exist_ok=True)
     applied = read_json(root / "applied.json")
     requested = read_json(root / "requested.json")
     revision = applied["revision"] if applied else requested["revision"] if requested else stage_revision(source, root)
-    revision_path(root, revision)
-    if not (root / "current").exists():
+    path = revision_path(root, revision)
+    if deployment:
+        config, quotas = documents(path)
+        source_config, source_quotas = documents(source)
+        changed = [section for section in ("general_settings", "litellm_settings")
+                   if config.get(section) != source_config.get(section)]
+        if quotas.get("redis_prefix") != source_quotas.get("redis_prefix"):
+            changed.append("quota storage namespace")
+        if changed:
+            previous = revision
+            revision = stage_revision(source, root)
+            print(f"Gateway startup replacing revision {previous} with {revision}: "
+                  + ", ".join(changed), flush=True)
+    if deployment or not (root / "current").exists():
         activate(root, revision)
+    return revision
 
 
 def health(root: Path) -> int:

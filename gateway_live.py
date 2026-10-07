@@ -212,8 +212,7 @@ def install():
     async def lifespan(app):
         async with original(app) as state:
             from plugins.provider_quota_guard import _initial_backend
-            applied = read_json(ROOT / 'applied.json') or read_json(ROOT / 'requested.json')
-            revision = applied['revision']
+            revision = os.environ['GATEWAY_STARTUP_REVISION']
             config, quotas = documents(revision_path(ROOT, revision))
             if proxy.store_model_in_db:
                 raise ValueError('This file-owned atomic adapter cannot coexist with DB-owned model reconciliation')
