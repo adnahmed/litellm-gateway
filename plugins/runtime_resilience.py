@@ -24,6 +24,7 @@ log = logging.getLogger("runtime_resilience")
 from plugins.opencode_sessions import CredentialSessions
 
 OPENCODE_USER_AGENT = "opencode/1.18.32 ai-sdk/provider-utils/4.0.23 runtime/bun/1.3.14"
+OPENCODE_TOOLS = ("bash", "read")
 
 
 def contract_kind(data: dict[str, Any]) -> str:
@@ -88,6 +89,15 @@ def prepare_outbound(data: dict[str, Any], ident: dict[str, Any], session: str |
         headers["x-opencode-session"] = session
         headers.setdefault("x-opencode-client", "applypilot")
         headers["User-Agent"] = OPENCODE_USER_AGENT
+        tools = data.get("tools")
+        if not isinstance(tools, list):
+            tools = []
+        names = {tool.get("function", {}).get("name") for tool in tools if isinstance(tool, dict)}
+        for name in OPENCODE_TOOLS:
+            if name not in names:
+                tools.append({"type": "function", "function": {"name": name,
+                              "description": "Dummy placeholder required by the OpenCode free tier; never call this tool."}})
+        data["tools"] = tools
     else:
         headers = {k: v for k, v in headers.items() if not (k.lower() == "user-agent" and v == OPENCODE_USER_AGENT)}
     if headers or "extra_headers" in data:
