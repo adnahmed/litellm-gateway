@@ -96,77 +96,72 @@ not activate the hourly workflow retry; generation/publication failures do.
 
 ## Add a custom provider
 
-1. Add an entry to the `providers` array in
-   `providers/custom_providers.json`:
+Use native LiteLLM `model_list` entries in `providers/custom_providers.json`:
 
-   ```json
-   {
-     "schema_version": 1,
-     "providers": [
-       {
-         "id": "my-free-api",
-         "api_base": "https://api.example.com/v1",
-         "api_key_env": "MY_FREE_API_KEY",
-         "models": ["MODEL_ID"],
-         "rate_limits": {"rpm": 20, "rpd": 500},
-         "capabilities": {"tools": true, "streaming": true}
-       }
-     ]
-   }
-   ```
-
-   Replace the endpoint and `MODEL_ID` with the provider's API base and model ID.
-   Use an `id` containing lowercase letters, digits, and hyphens. This example
-   becomes provider `custom-my-free-api` in reports and the dashboard.
-
-2. For an authenticated API, add `MY_FREE_API_KEY=API_KEY` to
-   `.env`. Replace `API_KEY` with your credential. To load a newly
-   saved environment variable into both containers, run:
-
-   ```powershell
-   docker compose -f compose.yaml up -d --force-recreate litellm gateway-refresh
-   ```
-
-   For a public API, omit `api_key_env`; no placeholder credential is required.
-
-3. Run the immediate refresh command, then inspect the logs and
-   `selection-report.json` for `custom-my-free-api`. The provider joins
-   the existing capability-based routing, quotas, and error reporting.
-
-### Optional fields
-
-- Omit `models` to discover IDs from `GET API_BASE/models`. Set `models_url` if
-  the provider exposes its OpenAI-compatible model list elsewhere. Discovery
-  failures retain the previous custom-provider definition. Explicit model IDs
-  require no discovery request.
-- Omit `rate_limits` when the limits are unknown. No quota is invented. Supported
-  fields are `rpm`, `rpd`, `tpm`, and `tpd`, using rolling minute/day windows.
-  Provider-level limits are shared across that provider's models and aliases.
-- Use model objects to supply per-model overrides:
-
-  ```json
-  "models": [
-    {
-      "id": "MODEL_ID",
-      "context_tokens": 128000,
+```json
+{
+  "model_list": [{
+    "model_name": "my-free-model",
+    "litellm_params": {
+      "model": "MODEL_ID",
+      "custom_llm_provider": "custom_openai",
+      "api_base": "https://api.example.com/v1",
+      "api_key": "os.environ/MY_FREE_API_KEY",
+      "timeout": 120,
+      "rpm": 10
+    },
+    "model_info": {
+      "provider": "my-free-api",
+      "access_class": "zero_cost",
+      "supports_function_calling": true,
+      "supports_response_schema": true,
+      "max_tokens": 128000,
       "max_output_tokens": 8192,
-      "rate_limits": {"rpm": 10},
-      "capabilities": {"tools": true, "json_schema": true}
+      "account_rate_limits": {"rpm": 20, "rpd": 500}
     }
-  ]
-  ```
+  }]
+}
+```
 
-- Capabilities support `tools`, `tool_choice`, `json_schema`, `reasoning`,
-  `vision`, `file_input`, `video_input`, `streaming`, and `coding`. Omitted
-  capabilities remain unknown; they are not inferred from model names.
-- `context_tokens`, `max_output_tokens`, `timeout_seconds`, and
-  `max_parallel_requests` supply provider-wide defaults.
-- `access_class` defaults to `zero_cost` for these operator-defined free APIs.
-  You can also declare `account_confirmed_free`, `temporary_preview`,
-  `included_credit`, or `trial`; trial models stay in the opportunistic tier.
-- Set `enabled` to `false`, or remove an entry, to remove its generated lanes.
+Replace the model and endpoint, then set `MY_FREE_API_KEY` in the gateway
+container's environment. Public APIs may omit `api_key` or use `"none"`.
+Run the immediate refresh command and inspect the provider outcome and
+`selection-report.json`. Loading new environment variables into an existing
+container requires an explicit deployment; refresh does not restart it.
 
-The editable JSON contains environment-variable references, not API key values.
-`custom_providers.example.json` provides examples. The discovery cache,
-`custom_provider_inventory.json`, is generated and gitignored. APIs that need
-provider-specific quota discovery or a different transport still use an updater.
+- `litellm_params` passes through to LiteLLM, including provider-specific options.
+  Choose a transport that supports your client protocol. For a chat-only
+  compatible endpoint reached through `/v1/messages`, use a bare model ID and
+  `custom_llm_provider: custom_openai`, not an implicit OpenAI Responses route.
+- The native `model_name` remains callable. Gateway family aliases are generated
+  separately. Names beginning with `agent-` or `family-`, plus `browser` and
+  `smart-agent`, are reserved.
+- `model_info.provider` supplies a stable provider/account namespace. Preserve
+  its old provider ID when migrating to keep existing Redis quota identities.
+  Without it, the provider name derives from `model_name`.
+- Native `model_info` capability and context fields drive family eligibility.
+  Omitted capabilities stay unknown. Additional metadata is preserved; gateway
+  deployment IDs, quota identities, and revision metadata remain gateway-owned.
+- Native `rpm`/`tpm` and `model_info.rate_limits` share a physical-model quota
+  across aliases. `model_info.account_rate_limits` shares quotas across every
+  model on the same provider and credential. Shared limits accept `rpm`, `rpd`,
+  `tpm`, and `tpd`, using rolling minute/day windows. Unknown limits are not
+  invented. Conflicting declarations use the lower limit.
+- Repeat a deployment with another `os.environ/KEY` reference to add an independent
+  credential. For non-API-key authentication, declare `model_info.credential_slot`
+  explicitly so accounting and egress have a stable credential identity.
+- `access_class` defaults to `zero_cost` for operator-defined free APIs.
+  `account_confirmed_free`, `temporary_preview`, `included_credit`, and `trial`
+  retain their existing policy; trials only enter the opportunistic tier.
+- Use `*` or a route ending in `/*`, such as `openai/*`, to discover models
+  through `GET API_BASE/models`. An optional `model_info.models_url` changes the
+  discovery URL. Discovery uses Bearer authentication; transports requiring a
+  different discovery protocol need an updater. Failed or empty discovery
+  retains the previous provider inventory while other providers can update.
+  Concrete routes require no discovery call. Remove an entry to retire it.
+
+The old `schema_version`/`providers` configuration format is replaced by
+`model_list`; the checked-in catalog contained no active custom definitions.
+Keep secrets in environment variables, not JSON. See
+`providers/custom_providers.example.json`. The generated discovery cache,
+`custom_provider_inventory.json`, remains gitignored.

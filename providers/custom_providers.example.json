@@ -1,17 +1,35 @@
 {
-  "schema_version": 1,
-  "providers": [
+  "model_list": [
     {
-      "id": "my-free-api",
-      "api_base": "https://api.example.com/v1",
-      "api_key_env": "MY_FREE_API_KEY",
-      "models": ["MODEL_ID"],
-      "rate_limits": {"rpm": 20, "rpd": 500},
-      "capabilities": {"tools": true, "streaming": true}
+      "model_name": "my-free-model",
+      "litellm_params": {
+        "model": "MODEL_ID",
+        "custom_llm_provider": "custom_openai",
+        "api_base": "https://api.example.com/v1",
+        "api_key": "os.environ/MY_FREE_API_KEY",
+        "timeout": 120,
+        "rpm": 10
+      },
+      "model_info": {
+        "provider": "my-free-api",
+        "access_class": "zero_cost",
+        "max_tokens": 128000,
+        "max_output_tokens": 8192,
+        "supports_function_calling": true,
+        "supports_response_schema": true,
+        "supports_streaming": true,
+        "account_rate_limits": {"rpm": 20, "rpd": 500}
+      }
     },
     {
-      "id": "public-api",
-      "api_base": "https://public.example.com/v1"
+      "model_name": "public-api",
+      "litellm_params": {
+        "model": "*",
+        "custom_llm_provider": "custom_openai",
+        "api_base": "https://public.example.com/v1",
+        "api_key": "none"
+      },
+      "model_info": {"provider": "public-api", "access_class": "zero_cost"}
     }
   ]
 }

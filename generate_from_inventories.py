@@ -171,6 +171,7 @@ class ModelProfile:
     route_contract: dict[str, Any] | None = None
     general_text_eligible: bool = True
     text_exclusion_reason: str | None = None
+    native_deployment: dict[str, Any] | None = None
 
 
 def text_task_exclusion(model_id: str, raw: dict[str, Any]) -> str | None:
@@ -710,20 +711,19 @@ def normalize_profiles(root: Path, data: dict[str, dict[str, Any]]) -> list[Mode
         if not definition.get('_custom'):
             continue
         for model in definition.get('models', []):
-            caps = {**definition.get('capabilities', {}), **model.get('capabilities', {})}
-            route = 'openai/' + model['id']
+            params, info = model['litellm_params'], model.get('model_info', {})
+            route, base = params['model'], params.get('api_base')
             out.append(ModelProfile(
-                provider=provider, model_id=model['id'], route=route, api_base=definition['api_base'],
-                api_key_env_hint=definition.get('api_key_env'), access_class=definition['access_class'],
-                chat=True, tools=_bool(caps.get('tools')), tool_choice=_bool(caps.get('tool_choice')),
-                structured=_bool(caps.get('json_schema')), reasoning=_bool(caps.get('reasoning')),
-                vision=_bool(caps.get('vision')), file_input=_bool(caps.get('file_input')),
-                video_input=_bool(caps.get('video_input')), streaming=_bool(caps.get('streaming')),
-                coding=caps.get('coding', False), context_tokens=model.get('context_tokens', definition.get('context_tokens')),
-                max_output_tokens=model.get('max_output_tokens', definition.get('max_output_tokens')),
-                active=True, available=True, operator_timeout=definition.get('timeout_seconds'),
-                operator_max_parallel_requests=definition.get('max_parallel_requests'),
-                **declare_protocols(route, definition['api_base']),
+                provider=provider, model_id=model['id'], route=route, api_base=base,
+                api_key_env_hint=model['credential_slot'], access_class=info.get('access_class', 'zero_cost'),
+                chat=info.get('mode', 'chat') == 'chat', tools=_bool(info.get('supports_function_calling')),
+                tool_choice=_bool(info.get('supports_tool_choice')), structured=_bool(info.get('supports_response_schema')),
+                reasoning=_bool(info.get('supports_reasoning')), vision=_bool(info.get('supports_vision')),
+                file_input=_bool(info.get('supports_pdf_input')), video_input=_bool(info.get('supports_video_input')),
+                streaming=_bool(info.get('supports_streaming')), coding=info.get('coding', False),
+                context_tokens=_int(info.get('max_tokens')), max_output_tokens=_int(info.get('max_output_tokens')),
+                active=True, available=True, route_contract=info.get('route_contract'), native_deployment=model,
+                **declare_protocols(route, base, protocol=info.get('physical_protocol')),
             ))
 
     for p in out:
@@ -762,7 +762,7 @@ SLOT_POOLS: dict[str, tuple[str, int]] = {
 
 def credentials_for(provider: str, root: Path, data: dict[str, dict[str, Any]], base_envs: set[str]) -> list[str]:
     if data[provider].get('_custom'):
-        return [data[provider].get('api_key_env') or 'public:' + provider]
+        return list(dict.fromkeys(model['credential_slot'] for model in data[provider].get('models', [])))
     # OpenRouter is the one inventory that contains observed per-key state. Derive usable slots from it.
     if provider == "openrouter":
         envs: list[str] = []
@@ -929,7 +929,8 @@ def eligible_for_group(p: ModelProfile, group: str) -> bool:
 
 def select_profiles(profiles: list[ModelProfile], group: str) -> list[ModelProfile]:
     candidates = [p for p in profiles if eligible_for_group(p, group)]
-    unique = {(p.provider, p.model_id, p.route): p for p in candidates}
+    unique = {(p.provider, p.model_id, p.route,
+               (p.native_deployment or {}).get('model_name'), p.api_key_env_hint): p for p in candidates}
     scoring_group = "agent-fast" if group == "agent-local-json-fast" else "agent-general" if group == "agent-local-json" else group
     return sorted(unique.values(), key=lambda p: (suitability_score(p, scoring_group), p.context_tokens or 0), reverse=True)
 
@@ -959,7 +960,8 @@ def family_name(group: str, p: ModelProfile) -> str:
     credential-count probability bias where 7 keys for one model multiplied that
     model's cross-model selection odds.
     """
-    return f"family-{slug(group.removeprefix('agent-'))}-{p.provider}-{slug(p.model_id)}"
+    name = f"family-{slug(group.removeprefix('agent-'))}-{p.provider}-{slug(p.model_id)}"
+    return name + '-' + slug(p.native_deployment['model_name']) if p.native_deployment else name
 
 
 def deployment_lane(family: str, key_env: str) -> str:
@@ -1175,6 +1177,16 @@ def compute_physical_protocol(group: str, p: ModelProfile) -> str:
     This is NOT inferred from absence of custom_llm_provider; it reflects the
     profile's declared capabilities (see select_route).
     """
+    if p.native_deployment:
+        params, info = p.native_deployment['litellm_params'], p.native_deployment.get('model_info', {})
+        declared = info.get('physical_protocol')
+        if declared in {'anthropic_messages', 'openai_responses', 'openai_chat_completions', 'litellm_native'}:
+            return declared
+        provider = params.get('custom_llm_provider')
+        if provider == 'anthropic':
+            return 'anthropic_messages'
+        if provider == 'custom_openai':
+            return 'openai_chat_completions'
     if group == "browser":
         if p.anthropic_messages_available and p.anthropic_messages_api_base:
             return "anthropic_messages"
@@ -1340,17 +1352,26 @@ def build_quota_config(data: dict[str, dict[str, Any]], selected: list[dict[str,
         if not definition.get('_custom'):
             continue
         for key, items in by_cred(provider).items():
-            for model_id, limits, scope in [
-                (None, definition.get('rate_limits', {}), 'credential_account'),
-                *((model['id'], model.get('rate_limits', {}), 'credential_model') for model in definition.get('models', [])),
-            ]:
-                rules = [pool_rule('requests' if name.startswith('rp') else 'tokens', amount,
-                                   seconds=60 if name.endswith('m') else 86400)
-                         for name, amount in limits.items()]
+            configured = [model for model in definition.get('models', []) if model['credential_slot'] == key]
+            limits_by_model: dict[str | None, dict[str, float]] = {}
+            for model in configured:
+                info = model.get('model_info', {})
+                model_limits = {metric: model['litellm_params'][metric] for metric in ('rpm', 'tpm') if model['litellm_params'].get(metric) is not None}
+                for metric, amount in info.get('rate_limits', {}).items():
+                    model_limits[metric] = min(model_limits.get(metric, amount), amount)
+                for model_id, limits in ((None, info.get('account_rate_limits', {})), (model['id'], model_limits)):
+                    combined = limits_by_model.setdefault(model_id, {})
+                    for metric, amount in limits.items():
+                        combined[metric] = min(combined.get(metric, amount), amount)
+            for model_id, limits in limits_by_model.items():
+                rules = [pool_rule('requests' if metric.startswith('rp') else 'tokens', amount,
+                                   seconds=60 if metric.endswith('m') else 86400)
+                         for metric, amount in limits.items()]
                 if not rules:
                     continue
                 pid = f'{provider}:{key}:' + ('model:' + model_id if model_id is not None else 'account')
-                pools[pid] = {'scope': scope, 'credential': key, 'limits': rules, 'share_429': True}
+                pools[pid] = {'scope': 'credential_model' if model_id is not None else 'credential_account',
+                              'credential': key, 'limits': rules, 'share_429': True}
                 attach(pid, [x['lane'] for x in items if model_id is None or x['model_id'] == model_id])
 
     # Hard invariant: no pool can contain more than one credential.
@@ -1425,7 +1446,7 @@ def _compute_timeout(p: ModelProfile, group: str) -> int:
 
 
 def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priority: int,
-                            data: dict[str, dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+                            data: dict[str, dict[str, Any]], *, family: str | None = None) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     """Emit every credential deployment of one behavioral family.
 
     One family ``model_name`` per (surface, provider, canonical model) is emitted
@@ -1433,9 +1454,10 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
     Auto Router and quota/policy plugins see the family once while LiteLLM load
     balances across its keys (simple-shuffle). Quota accounting stays per-key.
     """
-    family = family_name(group, p)
-    raw = find_raw_model(p.provider, p.model_id, data)
-    route_extra = select_route(group, p)
+    direct = family is not None
+    family = family or family_name(group, p)
+    raw = p.native_deployment or find_raw_model(p.provider, p.model_id, data)
+    route_extra = dict(raw['litellm_params']) if p.native_deployment else select_route(group, p)
     if route_extra is None:
         # No physical protocol this surface can speak (e.g. a custom `openai/...`
         # provider with no declared Responses or Anthropic surface asked to serve
@@ -1452,7 +1474,7 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
     reasoning: dict[str, Any] = {}
     reasoning_transform: dict[str, Any] | None = None
     propose_reasoning_off = (
-        rc_reasoning.get("can_disable") is True
+        not p.native_deployment and rc_reasoning.get("can_disable") is True
         and rc_reasoning.get("default") not in {"none", "minimal", "disabled"}
     )
     if propose_reasoning_off:
@@ -1477,7 +1499,8 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
                 reasoning = reasoning_params
     deployments: list[tuple[dict[str, Any], dict[str, Any]]] = []
     for key_env in envs:
-        lane = deployment_lane(family, key_env)
+        lane_family = family + ':' + p.provider + ':' + p.model_id if direct else family
+        lane = deployment_lane(lane_family, key_env)
         params: dict[str, Any] = {
             "model": route_extra["model"], "api_key": "none" if key_env.startswith('public:') else f"os.environ/{key_env}",
             "timeout": p.operator_timeout or _compute_timeout(p, group),
@@ -1485,7 +1508,10 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
             "metadata": {"quota_lane": lane, "quota_provider": p.provider, "quota_credential": key_env,
                         "fabric_priority": priority, "access_class": p.access_class},
         }
-        params.update(route_extra)
+        params['metadata'] = {**(route_extra.get('metadata') or {}), **params['metadata']}
+        params.update({k: v for k, v in route_extra.items() if k != 'metadata'})
+        if p.native_deployment and 'api_key' not in route_extra:
+            params.pop('api_key', None)
         params.update(rate_params)
         if reasoning:
             params.update(reasoning)
@@ -1510,12 +1536,18 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
             "expiration_date": p.expiration_date, "source_verified_on": p.source_verified_on,
             "source_last_refresh_utc": p.source_last_refresh_utc,
         }
+        if p.native_deployment:
+            model_info = {**raw.get('model_info', {}), **model_info}
+            if raw.get('model_info', {}).get('max_input_tokens') is not None:
+                model_info['max_input_tokens'] = raw['model_info']['max_input_tokens']
         for cost_field in ("cache_creation_input_token_cost", "cache_read_input_token_cost"):
             # Some inventories store LiteLLM-shaped prices directly or in model_info.
             value = (raw.get("model_info") or {}).get(cost_field, raw.get(cost_field))
             if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0:
                 model_info[cost_field] = value
-        deployments.append(({"model_name": family, "litellm_params": params, "model_info": model_info}, model_info))
+        deployment = {k: v for k, v in raw.items() if k not in {'id', 'credential_slot', '_discovery_route'}} if p.native_deployment else {}
+        deployment.update(model_name=family, litellm_params=params, model_info=model_info)
+        deployments.append((deployment, model_info))
     return deployments
 
 
@@ -1541,30 +1573,37 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
     profiles_by_id: dict[str, ModelProfile] = {}
     family_groups_seen: dict[str, set[str]] = {}
 
-    for group, plist in tier_profiles.items():
-        for p in plist:
-            priority = GROUP_BASE_PRIORITY[group] + ACCESS_PENALTY.get(p.access_class, 8) + (p.operator_priority or 1)
-            envs=credentials_for(p.provider,root,data,base_envs)
-            family=family_name(group,p)
-            if family in family_groups_seen.get(group, set()):
-                continue
-            deployments_for_family=make_family_deployments(group,p,envs,priority,data)
-            if not deployments_for_family:
-                # No admitted physical protocol for this profile on this surface
-                # (e.g. a custom-openai provider with no Responses/Anthropic
-                # surface on the browser lane). Skip rather than misroute.
-                continue
-            family_groups_seen.setdefault(group,set()).add(family)
-            for dep,info in deployments_for_family:
-                lane=info["quota_lane"]
-                deployments.append(dep); lane_profiles[lane]=info
-                profiles_by_id[lane] = p
-                selected.append({"group":group,"provider":p.provider,"model_id":p.model_id,"family":family,
-                                 "lane":lane,"route":p.route,"physical_protocol":info["physical_protocol"],
-                                 "key_env":info["credential_slot"],"fabric_priority":priority,"access_class":p.access_class,
-                                 "score":round(suitability_score(p,group),3)})
+    def add_deployments(group: str, p: ModelProfile, *, direct=False) -> None:
+        priority = GROUP_BASE_PRIORITY[group] + ACCESS_PENALTY.get(p.access_class, 8) + (p.operator_priority or 1)
+        envs = [p.api_key_env_hint] if p.native_deployment else credentials_for(p.provider, root, data, base_envs)
+        family = p.native_deployment['model_name'] if direct else family_name(group, p)
+        if not p.native_deployment and family in family_groups_seen.get(group, set()):
+            return
+        rows = make_family_deployments(group, p, envs, priority, data, family=family if direct else None)
+        if not rows:
+            return
+        family_groups_seen.setdefault(group, set()).add(family)
+        for dep, info in rows:
+            lane = info['quota_lane']
+            if lane in lane_profiles:
+                raise ValueError(f'duplicate deployment identity {lane!r}')
+            deployments.append(dep); lane_profiles[lane] = info
+            profiles_by_id[lane] = p
+            selected.append({'group': group, 'provider': p.provider, 'model_id': p.model_id, 'family': family,
+                             'lane': lane, 'route': p.route, 'physical_protocol': info['physical_protocol'],
+                             'key_env': info['credential_slot'], 'fabric_priority': priority, 'access_class': p.access_class,
+                             'score': round(suitability_score(p, group), 3)})
+        if not direct and family not in tier_lanes[group]:
             tier_lanes[group].append(family)
 
+    for group, plist in tier_profiles.items():
+        for p in plist:
+            add_deployments(group, p)
+    for p in profiles:
+        if p.native_deployment:
+            group = 'agent-opportunistic' if p.access_class == 'trial' else 'agent-local-json'
+            if eligible_for_group(p, group):
+                add_deployments(group, p, direct=True)
     for g in tier_lanes:
         # tier_lanes holds family names; sort by the family's best fabric priority.
         fam_prio = {f: min(int(lp["fabric_priority"]) for lp in lane_profiles.values() if lp["family_model_name"] == f)
