@@ -12,10 +12,27 @@ import hashlib
 import os
 import re
 import secrets
-import string
+import time
 from typing import Any
 
 SESSION_RE = re.compile(r"ses_[A-Za-z0-9]{26}\Z")
+_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+_last_timestamp = 0
+_counter = 0
+
+
+def _new_session() -> str:
+    """OpenCode's SessionID.descending(): ses_ + 12 inverted-time hex + 14 random base62."""
+    global _last_timestamp, _counter
+    timestamp = int(time.time() * 1000)
+    if timestamp != _last_timestamp:
+        _last_timestamp = timestamp
+        _counter = 0
+    _counter += 1
+    value = ~(timestamp * 0x1000 + _counter)
+    time_part = "".join(f"{(value >> (40 - 8 * index)) & 0xFF:02x}" for index in range(6))
+    random_part = "".join(_CHARS[byte % 62] for byte in secrets.token_bytes(14))
+    return "ses_" + time_part + random_part
 
 
 def _secret(value: Any) -> str:
@@ -48,7 +65,7 @@ class CredentialSessions:
             return cached
         redis_key = self.prefix + ":" + fingerprint
         # No TTL: quota resets and restarts must not rotate the session.
-        candidate = "ses_" + "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(26))
+        candidate = _new_session()
         await self.redis.set(redis_key, candidate, nx=True)
         session = await self.redis.get(redis_key)
         if isinstance(session, bytes):
