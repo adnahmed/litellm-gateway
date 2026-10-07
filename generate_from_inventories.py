@@ -1754,7 +1754,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
     selected_providers = sorted({x["provider"] for x in selected})
     for provider, definition in data.items():
         if definition.get('_custom'):
-            source_manifest[provider] = {'file': 'custom_providers.json', 'schema_version': 1,
+            source_manifest[provider] = {'file': 'custom_providers.json', 'format': 'litellm-model-list',
                                          'definition_sha256': hashlib.sha256(json.dumps(definition, sort_keys=True).encode()).hexdigest()}
     all_inventory_providers = sorted(data)
     report={

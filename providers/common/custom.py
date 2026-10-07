@@ -107,7 +107,7 @@ def resolve(root: Path, *, refresh=False, filters=(), environment=None):
     for name, rows in groups.items():
         if filters and not any(part in name for part in filters):
             continue
-        models, seen, entry = [], set(), None
+        models, entry = [], None
         try:
             for raw in rows:
                 entry = normalize(raw, name)
@@ -140,10 +140,6 @@ def resolve(root: Path, *, refresh=False, filters=(), environment=None):
                         raise ValueError('Discovery returned no models; retaining the previous inventory')
                     models.extend(discovered)
                 else:
-                    identity = (entry['model_name'], params['model'], entry['credential_slot'])
-                    if identity in seen:
-                        raise ValueError('Duplicate native deployment for one credential')
-                    seen.add(identity)
                     models.append(entry)
             identities = [(m['model_name'], m['litellm_params']['model'], m['credential_slot']) for m in models]
             if len(identities) != len(set(identities)):
