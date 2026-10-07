@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
   "verified_on": "2026-08-28",
-  "last_refresh_utc": "2026-10-04T21:44:13+00:00",
+  "last_refresh_utc": "2026-10-06T23:05:02+00:00",
   "purpose": "Mistral Free-mode model inventory + organization-specific completion limits for LiteLLM",
   "provider": {
     "name": "Mistral AI",
@@ -5387,14 +5387,14 @@
   "raw_source_responses": {
     "models": {
       "url": "https://api.mistral.ai/v1/models",
-      "fetched_at": "2026-10-04T21:44:13+00:00",
+      "fetched_at": "2026-10-06T23:05:02+00:00",
       "body": {
         "object": "list",
         "data": [
           {
             "id": "codestral-2508",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5429,7 +5429,7 @@
           {
             "id": "codestral-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5464,7 +5464,7 @@
           {
             "id": "mistral-code-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5499,7 +5499,7 @@
           {
             "id": "mistral-code-fim-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5534,7 +5534,7 @@
           {
             "id": "mistral-small-2603",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5569,7 +5569,7 @@
           {
             "id": "mistral-small-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5604,7 +5604,7 @@
           {
             "id": "mistral-vibe-cli-fast",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5639,7 +5639,7 @@
           {
             "id": "magistral-small-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5674,7 +5674,7 @@
           {
             "id": "voxtral-small-2507",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5707,7 +5707,7 @@
           {
             "id": "voxtral-small-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5740,7 +5740,7 @@
           {
             "id": "labs-leanstral-1-5-1",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5773,7 +5773,7 @@
           {
             "id": "labs-leanstral-1-5",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5806,7 +5806,7 @@
           {
             "id": "ministral-3b-2512",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5839,7 +5839,7 @@
           {
             "id": "ministral-3b-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5872,7 +5872,7 @@
           {
             "id": "ministral-8b-2512",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5905,7 +5905,7 @@
           {
             "id": "ministral-8b-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5938,7 +5938,7 @@
           {
             "id": "ministral-14b-2512",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5971,7 +5971,7 @@
           {
             "id": "ministral-14b-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6004,7 +6004,7 @@
           {
             "id": "mistral-medium-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6044,7 +6044,7 @@
           {
             "id": "mistral-medium",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6084,7 +6084,7 @@
           {
             "id": "mistral-medium-3-5",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6124,7 +6124,7 @@
           {
             "id": "mistral-medium-3.5",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6164,7 +6164,7 @@
           {
             "id": "mistral-medium-3",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6204,7 +6204,7 @@
           {
             "id": "mistral-medium-2604",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6244,7 +6244,7 @@
           {
             "id": "mistral-vibe-cli-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6284,7 +6284,7 @@
           {
             "id": "mistral-vibe-cli-with-tools",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6324,7 +6324,7 @@
           {
             "id": "magistral-medium-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6364,7 +6364,7 @@
           {
             "id": "mistral-embed-2312",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6397,7 +6397,7 @@
           {
             "id": "mistral-embed",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6430,7 +6430,7 @@
           {
             "id": "codestral-embed",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6463,7 +6463,7 @@
           {
             "id": "codestral-embed-2505",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6496,7 +6496,7 @@
           {
             "id": "mistral-moderation-2603",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6527,7 +6527,7 @@
           {
             "id": "mistral-ocr-2512",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6561,7 +6561,7 @@
           {
             "id": "mistral-ocr-3-0",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6595,7 +6595,7 @@
           {
             "id": "mistral-ocr-3",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6629,7 +6629,7 @@
           {
             "id": "mistral-ocr-4-0",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6660,7 +6660,7 @@
           {
             "id": "mistral-ocr-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6694,7 +6694,7 @@
           {
             "id": "mistral-ocr-4",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6728,7 +6728,7 @@
           {
             "id": "mistral-ocr-4-1",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6762,7 +6762,7 @@
           {
             "id": "voxtral-mini-2602",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6795,7 +6795,7 @@
           {
             "id": "voxtral-mini-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6828,7 +6828,7 @@
           {
             "id": "voxtral-mini-transcribe-realtime-2602",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6862,7 +6862,7 @@
           {
             "id": "voxtral-mini-realtime-2602",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6896,7 +6896,7 @@
           {
             "id": "voxtral-mini-realtime-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6930,7 +6930,7 @@
           {
             "id": "voxtral-mini-tts-2603",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6963,7 +6963,7 @@
           {
             "id": "voxtral-mini-tts-latest",
             "object": "model",
-            "created": 1791150253,
+            "created": 1791327902,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
