@@ -79,7 +79,7 @@ def _write_loop():
             root.mkdir(mode=0o700,parents=True,exist_ok=True)
             # Routing decisions are not physical provider observations. Keep
             # them out of the health dashboard's provider-event input stream.
-            kind='routing' if event.get('outcome') == 'routing' else 'provider'
+            kind='routing' if event.get('outcome') in {'routing', 'selected', 'blocked'} else 'provider'
             segment=segments.get(kind)
             if segment is None or not segment.exists() or segment.stat().st_size>=8*1024**2:
                 segment=root/f'{kind}-{os.getpid()}-{time.time_ns()}.jsonl'
@@ -153,7 +153,8 @@ def capture_observation(data, identity, outcome, **details):
                  **request_attribution(data),
                  'controls_revision': settings().get('revision'),
                  **{key: value for key, value in details.items() if key in {
-                     'classification', 'hold_until', 'scope', 'original_evidence_id', 'duration_ms'}}}
+                     'classification', 'hold_until', 'scope', 'original_evidence_id', 'duration_ms',
+                     'call_type', 'contract', 'streaming', 'reason_code', 'tools', 'vision', 'files'}}}
         with _lock:
             if not _started:
                 threading.Thread(target=_write_loop, name='provider-evidence', daemon=True).start()

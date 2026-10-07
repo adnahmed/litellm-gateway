@@ -4,6 +4,7 @@ Does not rotate credentials/IPs to evade quota, billing or location restrictions
 Does not enlarge output budgets or turn invalid output into success.
 The Redis holds are temporary operational exclusions, NOT inventory edits.
 """
+
 import hashlib
 import json
 import logging
@@ -16,7 +17,8 @@ from typing import Any
 import litellm
 from litellm.integrations.custom_logger import CustomLogger
 from redis.asyncio import Redis
-from plugins.runtime_policy import failure_class, identity, primary_error_text, retry_after_seconds, status_code
+
+from plugins.runtime_policy import failure_class, identity, status_code
 
 log = logging.getLogger("runtime_resilience")
 from plugins.opencode_sessions import CredentialSessions
@@ -26,6 +28,7 @@ OPENCODE_USER_AGENT = "opencode/1.18.32 ai-sdk/provider-utils/4.0.23 runtime/bun
 
 def contract_kind(data: dict[str, Any]) -> str:
     from plugins.request_contract import output_format
+
     rf = output_format(data)
     if isinstance(rf, dict) and rf.get("type") in {"json_schema", "json_object"}:
         return str(rf["type"])
@@ -38,24 +41,41 @@ def contract_kind(data: dict[str, Any]) -> str:
 
 def prepare_outbound(data: dict[str, Any], ident: dict[str, Any], session: str | None = None) -> None:
     """Modify only the exact provider's outgoing options; preserve unrelated headers."""
-    from plugins.request_contract import signature_origins, signature_compatible, InputContractError
+    from plugins.request_contract import InputContractError, signature_compatible, signature_origins
+
     origins = signature_origins(data)
     if not signature_compatible(ident.get("profile") or {}, origins):
-        raise InputContractError("reasoning_signature_provider_mismatch", "Signed reasoning is incompatible with this deployment")
+        raise InputContractError(
+            "reasoning_signature_provider_mismatch", "Signed reasoning is incompatible with this deployment"
+        )
     profile = ident.get("profile") or {}
-    unsigned = any(bool((data.get(name, {}).get("request_profile") or {}).get("requires_unsigned_reasoning"))
-                   for name in ("metadata", "litellm_metadata") if isinstance(data.get(name), dict))
+    unsigned = any(
+        bool((data.get(name, {}).get("request_profile") or {}).get("requires_unsigned_reasoning"))
+        for name in ("metadata", "litellm_metadata")
+        if isinstance(data.get(name), dict)
+    )
     if unsigned and signature_compatible(profile, ("gemini",)):
-        raise InputContractError("reasoning_signature_unsigned_history_requires_non_google_route", "Recovered unsigned history requires a non-Google deployment")
+        raise InputContractError(
+            "reasoning_signature_unsigned_history_requires_non_google_route",
+            "Recovered unsigned history requires a non-Google deployment",
+        )
     thinking = data.get("thinking")
-    if thinking is not None and (unsigned or profile.get("physical_protocol") != "anthropic_messages" or (profile.get("capabilities") or {}).get("reasoning") is False):
+    if thinking is not None and (unsigned or profile.get("physical_protocol") != "anthropic_messages"):
         if isinstance(thinking, dict) and thinking.get("required") is True:
-            raise InputContractError("thinking_control_unsupported", "Required thinking control is unsupported by this physical route")
+            raise InputContractError(
+                "thinking_control_unsupported", "Required thinking control is unsupported by this physical route"
+            )
         data.pop("thinking", None)
     body = data.get("extra_body")
-    if isinstance(body, dict) and "thinking" in body and (unsigned or profile.get("physical_protocol") != "anthropic_messages" or (profile.get("capabilities") or {}).get("reasoning") is False):
+    if (
+        isinstance(body, dict)
+        and "thinking" in body
+        and (unsigned or profile.get("physical_protocol") != "anthropic_messages")
+    ):
         if isinstance(body["thinking"], dict) and body["thinking"].get("required") is True:
-            raise InputContractError("thinking_control_unsupported", "Required thinking control is unsupported by this physical route")
+            raise InputContractError(
+                "thinking_control_unsupported", "Required thinking control is unsupported by this physical route"
+            )
         data["extra_body"] = {key: value for key, value in body.items() if key != "thinking"}
     provider, model = ident["provider"], ident["model"]
     # Pass the session only to OpenCode, not other providers in the fallback chain.
@@ -69,8 +89,7 @@ def prepare_outbound(data: dict[str, Any], ident: dict[str, Any], session: str |
         headers.setdefault("x-opencode-client", "applypilot")
         headers["User-Agent"] = OPENCODE_USER_AGENT
     else:
-        headers = {k: v for k, v in headers.items()
-                   if not (k.lower() == "user-agent" and v == OPENCODE_USER_AGENT)}
+        headers = {k: v for k, v in headers.items() if not (k.lower() == "user-agent" and v == OPENCODE_USER_AGENT)}
     if headers or "extra_headers" in data:
         data["extra_headers"] = headers
 
@@ -94,8 +113,11 @@ def prepare_outbound(data: dict[str, Any], ident: dict[str, Any], session: str |
         effort = data.get("reasoning_effort")
         reasoning = (profile.get("route_contract") or {}).get("reasoning") or {}
         minimum = reasoning.get("minimum")
-        if (reasoning.get("can_disable") is False and minimum in {"low", "medium", "high"}
-                and effort in {"none", "minimal", "default"}):
+        if (
+            reasoning.get("can_disable") is False
+            and minimum in {"low", "medium", "high"}
+            and effort in {"none", "minimal", "default"}
+        ):
             data["reasoning_effort"] = minimum
         if reasoning.get("format_supported") is False:
             data.pop("reasoning_format", None)
@@ -113,7 +135,8 @@ def prepare_outbound(data: dict[str, Any], ident: dict[str, Any], session: str |
 
 def _metric(kind: str, name: str, description: str, labels: list[str]):
     try:
-        from prometheus_client import Counter, Gauge, REGISTRY
+        from prometheus_client import REGISTRY, Counter, Gauge
+
         existing = getattr(REGISTRY, "_names_to_collectors", {}).get(name)
         if existing is not None:
             return existing
@@ -124,8 +147,18 @@ def _metric(kind: str, name: str, description: str, labels: list[str]):
         return getattr(REGISTRY, "_names_to_collectors", {}).get(name)
 
 
-_EVENTS = _metric("counter", "litellm_runtime_failure_events", "Classified physical deployment failures, not logical request count.", ["provider", "classification", "status"])
-_HOLDS = _metric("gauge", "litellm_runtime_blocked_until_seconds", "Evidence-scoped hold expiry. Filter values greater than time() for active holds.", ["provider", "model", "credential", "classification", "scope"])
+_EVENTS = _metric(
+    "counter",
+    "litellm_runtime_failure_events",
+    "Classified physical deployment failures, not logical request count.",
+    ["provider", "classification", "status"],
+)
+_HOLDS = _metric(
+    "gauge",
+    "litellm_runtime_blocked_until_seconds",
+    "Evidence-scoped hold expiry. Filter values greater than time() for active holds.",
+    ["provider", "model", "credential", "classification", "scope"],
+)
 # Store max expiry atomically, so a later transient error cannot shorten a hold.
 _HOLD_LUA = """
 local old = redis.call('get', KEYS[1])
@@ -141,13 +174,23 @@ return ARGV[2]
 class RuntimeResilience(CustomLogger):
     def __init__(self):
         super().__init__()
-        p = Path(os.getenv("PROVIDER_QUOTA_CONFIG") or Path(__file__).resolve().parents[1] / "provider_quotas.generated.json")
+        p = Path(
+            os.getenv("PROVIDER_QUOTA_CONFIG") or Path(__file__).resolve().parents[1] / "provider_quotas.generated.json"
+        )
         self._initial_config = json.loads(p.read_text(encoding="utf-8"))
         self.prefix = os.getenv("PROVIDER_RUNTIME_PREFIX", "litellm:runtime:v1")
         self.redis = Redis.from_url(
-            os.getenv("REDIS_URL") or "redis://%s:%s/%s" % (os.getenv("REDIS_HOST", "localhost"), os.getenv("REDIS_PORT", "6379"), os.getenv("REDIS_DB", "0")),
-            decode_responses=True, socket_connect_timeout=2, socket_timeout=2,
-            **({"password": os.environ["REDIS_PASSWORD"]} if os.getenv("REDIS_PASSWORD") and not os.getenv("REDIS_URL") else {}),
+            os.getenv("REDIS_URL")
+            or "redis://%s:%s/%s"
+            % (os.getenv("REDIS_HOST", "localhost"), os.getenv("REDIS_PORT", "6379"), os.getenv("REDIS_DB", "0")),
+            decode_responses=True,
+            socket_connect_timeout=2,
+            socket_timeout=2,
+            **(
+                {"password": os.environ["REDIS_PASSWORD"]}
+                if os.getenv("REDIS_PASSWORD") and not os.getenv("REDIS_URL")
+                else {}
+            ),
         )
         self.sessions = CredentialSessions(self.redis, self.prefix + ":opencode-session")
         self._last_redis_warning = 0.0
@@ -156,6 +199,7 @@ class RuntimeResilience(CustomLogger):
     @property
     def config(self):
         from plugins.gateway_revision import current
+
         snapshot = current()
         return snapshot.quotas if snapshot else self._initial_config
 
@@ -165,7 +209,11 @@ class RuntimeResilience(CustomLogger):
         if not hasattr(self, "_held_labels"):
             self._held_labels = {}
         previous = self._held_labels.get(key)
-        labels = tuple(str(state.get(f, "unknown")) for f in ("provider", "model", "credential", "classification", "scope")) if state else None
+        labels = (
+            tuple(str(state.get(f, "unknown")) for f in ("provider", "model", "credential", "classification", "scope"))
+            if state
+            else None
+        )
         if previous and previous != labels:
             _HOLDS.remove(*previous)
             self._held_labels.pop(key, None)
@@ -190,30 +238,40 @@ class RuntimeResilience(CustomLogger):
         kind = contract_kind(data)
         scopes = ["account", "route"]
         if kind != "text":
-            scopes += [kind, "%s:budget:%s" % (kind, data.get("max_completion_tokens", data.get("max_tokens", "default")))]
+            scopes += [
+                kind,
+                "%s:budget:%s" % (kind, data.get("max_completion_tokens", data.get("max_tokens", "default"))),
+            ]
         return scopes
 
     @staticmethod
     def _block(ident: dict[str, Any], reason: str, retry_after: float | None = None):
         error_type = litellm.RateLimitError if retry_after is not None else litellm.BadRequestError
         code = "runtime_admission_hold" if retry_after is not None else "runtime_contract_unavailable"
-        exc = error_type(message="Runtime admission blocked: " + reason + " [" + code + "]", model=ident["model"], llm_provider="runtime_resilience")
-        setattr(exc, "_applypilot_error_code", code)
+        exc = error_type(
+            message="Runtime admission blocked: " + reason + " [" + code + "]",
+            model=ident["model"],
+            llm_provider="runtime_resilience",
+        )
+        exc._applypilot_error_code = code
         if retry_after is not None:
             import math
+
             delay = max(1, math.ceil(retry_after))
-            setattr(exc, "retry_after", delay)
+            exc.retry_after = delay
             headers = dict(getattr(exc, "headers", {}) or {})
             headers["Retry-After"] = str(delay)
-            setattr(exc, "headers", headers)
+            exc.headers = headers
             response = getattr(exc, "response", None)
             if response is not None and hasattr(response, "headers"):
                 response.headers["Retry-After"] = str(delay)
-        setattr(exc, "_runtime_guard_local", True)
-        setattr(exc, "_applypilot_pre_transmission", True)
+        exc._runtime_guard_local = True
+        exc._applypilot_pre_transmission = True
         raise exc
 
-    async def async_pre_call_hook(self, user_api_key_dict: Any, cache: Any, data: dict[str, Any], call_type: str, **kwargs: Any) -> dict[str, Any]:
+    async def async_pre_call_hook(
+        self, user_api_key_dict: Any, cache: Any, data: dict[str, Any], call_type: str, **kwargs: Any
+    ) -> dict[str, Any]:
         # The credential is not known at ingress. Resolve the persistent session
         # only after LiteLLM selects a physical deployment.
         return data
@@ -221,48 +279,56 @@ class RuntimeResilience(CustomLogger):
     async def async_pre_call_deployment_hook(self, kwargs: dict[str, Any], call_type: str) -> None:
         ident = identity(kwargs, self.config)
         from plugins.provider_controls import exclusion
-        if reason := exclusion(ident['profile']):
+
+        if reason := exclusion(ident["profile"]):
             self._block(ident, reason)
-        expected = (kwargs.get('metadata') or {}).get('applypilot_expected_credential_fingerprint')
+        expected = (kwargs.get("metadata") or {}).get("applypilot_expected_credential_fingerprint")
         if expected is not None:
-            from plugins.provider_evidence import credential_fingerprint
             import hmac
-            loaded = credential_fingerprint(ident['credential'])
+
+            from plugins.provider_evidence import credential_fingerprint
+
+            loaded = credential_fingerprint(ident["credential"])
             if not isinstance(expected, str) or not loaded or not hmac.compare_digest(expected, loaded):
-                self._block(ident, 'saved credential is not loaded; recreate the gateway before checking it')
-        kind = contract_kind(kwargs)
-        if ident["provider"] in {"vercel", "vercel_ai_gateway"} or str(kwargs.get("model", "")).startswith("vercel_ai_gateway/"):
+                self._block(ident, "saved credential is not loaded; recreate the gateway before checking it")
+        if ident["provider"] in {"vercel", "vercel_ai_gateway"} or str(kwargs.get("model", "")).startswith(
+            "vercel_ai_gateway/"
+        ):
             self._block(ident, "Vercel is disabled by the no-payment-method policy")
-        if kind in {"json_schema", "json_object"}:
-            if ident["provider"] == "groq" and kind == "json_schema" and (kwargs.get("stream") is True or kwargs.get("tools")):
-                self._block(ident, "Groq JSON Schema does not currently support combined streaming/tool use")
-        # Text, tool and native structured calls share the same physical check.
+        from plugins.request_contract import InputContractError, normalize_input_contract
         from plugins.request_profile_router import _classify_body, family_satisfies
-        from plugins.request_contract import normalize_input_contract, InputContractError
+
         try:
             normalize_input_contract(kwargs)
             profile = _classify_body(kwargs)
         except InputContractError as error:
-            exc = litellm.BadRequestError(message=str(error) + " [" + error.code + "]", model=ident["model"], llm_provider="runtime_resilience")
-            setattr(exc, "_applypilot_error_code", error.code)
-            setattr(exc, "_applypilot_pre_transmission", True)
+            exc = litellm.BadRequestError(
+                message=str(error) + " [" + error.code + "]", model=ident["model"], llm_provider="runtime_resilience"
+            )
+            exc._applypilot_error_code = error.code
+            exc._applypilot_pre_transmission = True
             raise exc from error
         ok, reasons = family_satisfies(self.config, ident["lane"], profile)
         if not ok:
             self._block(ident, "; ".join(reasons))
         metadata = kwargs.get("metadata") or {}
-        if (metadata.get("output_enforcement") == "local_validate"
-                and metadata.get("output_budget_policy") == "route_capacity"):
+        if (
+            metadata.get("output_enforcement") == "local_validate"
+            and metadata.get("output_budget_policy") == "route_capacity"
+        ):
             lane_profile = ident.get("profile") or {}
             capacity = lane_profile.get("max_output_tokens")
             if type(capacity) is int and capacity > 0:
                 context = lane_profile.get("context_window_tokens")
                 if type(context) is int and context > 0:
                     from plugins.request_tokens import input_tokens
+
                     capacity = min(capacity, max(0, context - input_tokens(kwargs)))
                 requested = kwargs.get("max_completion_tokens", kwargs.get("max_tokens", 4096)) or 4096
                 if capacity > requested:
-                    for field in [key for key in ("max_tokens", "max_completion_tokens", "max_output_tokens") if key in kwargs] or ["max_tokens"]:
+                    for field in [
+                        key for key in ("max_tokens", "max_completion_tokens", "max_output_tokens") if key in kwargs
+                    ] or ["max_tokens"]:
                         kwargs[field] = capacity
                     metadata["resolved_max_output_tokens"] = capacity
         session = None
@@ -274,10 +340,25 @@ class RuntimeResilience(CustomLogger):
         try:
             prepare_outbound(kwargs, ident, session)
         except InputContractError as error:
-            exc = litellm.BadRequestError(message=str(error) + " [" + error.code + "]", model=ident["model"], llm_provider="runtime_resilience")
-            setattr(exc, "_applypilot_error_code", error.code)
-            setattr(exc, "_applypilot_pre_transmission", True)
+            exc = litellm.BadRequestError(
+                message=str(error) + " [" + error.code + "]", model=ident["model"], llm_provider="runtime_resilience"
+            )
+            exc._applypilot_error_code = error.code
+            exc._applypilot_pre_transmission = True
             raise exc from error
+        from plugins.provider_evidence import capture_observation
+
+        capture_observation(
+            kwargs,
+            ident,
+            "selected",
+            call_type=call_type,
+            contract=contract_kind(kwargs),
+            streaming=profile.requires_streaming,
+            tools=profile.requires_tools,
+            vision=profile.requires_vision,
+            files=profile.requires_files,
+        )
         if ident["credential"] == "unknown" or ident["provider"] == "unknown":
             return  # Never attribute a hold to every unidentifiable route.
         try:
@@ -298,28 +379,69 @@ class RuntimeResilience(CustomLogger):
                 continue
             if until > time.time():
                 self._publish_hold(key, state)
-                self._block(ident, "%s hold remains for %ds; inspect account/route before retrying" % (category, until - time.time()), retry_after=until - time.time())
+                self._block(
+                    ident,
+                    "%s hold remains for %ds; inspect account/route before retrying" % (category, until - time.time()),
+                    retry_after=until - time.time(),
+                )
+
+    async def async_log_success_event(self, kwargs, response_obj, start_time, end_time):
+        if (
+            kwargs.get("stream")
+            and kwargs.get("async_complete_streaming_response") is None
+            and kwargs.get("complete_streaming_response") is None
+        ):
+            return
+        from plugins.provider_evidence import capture_observation
+
+        capture_observation(
+            kwargs,
+            identity(kwargs, self.config),
+            "succeeded",
+            call_type=kwargs.get("call_type"),
+            contract=contract_kind(kwargs),
+            streaming=bool(kwargs.get("stream")),
+        )
 
     async def async_log_failure_event(self, kwargs, response_obj, start_time, end_time):
         error = kwargs.get("exception")
         if isinstance(error, BaseException):
-            await self.async_post_call_failure_deployment_hook(
-                kwargs, error, kwargs.get("call_type", "acompletion"))
+            await self.async_post_call_failure_deployment_hook(kwargs, error, kwargs.get("call_type", "acompletion"))
 
-    async def async_post_call_failure_deployment_hook(self, request_data: dict[str, Any], exception: BaseException, call_type: str, fallback_depth: int | None = None) -> None:
+    async def async_post_call_failure_deployment_hook(
+        self, request_data: dict[str, Any], exception: BaseException, call_type: str, fallback_depth: int | None = None
+    ) -> None:
         category = failure_class(exception)
-        if category == "local_admission":
-            return
         ident = identity(request_data, self.config)
+        if category == "local_admission":
+            from plugins.provider_evidence import capture_observation
+
+            capture_observation(
+                request_data,
+                ident,
+                "blocked",
+                classification=category,
+                reason_code=getattr(exception, "_applypilot_error_code", None),
+                call_type=call_type,
+            )
+            return
         from plugins.provider_evidence import capture_failure
+
         evidence_id = capture_failure(request_data, exception, ident, category)
         if _EVENTS is not None:
             _EVENTS.labels(ident["provider"], category, str(status_code(exception) or "unknown")).inc()
         # No prompt, response, error body, authorization header, proxy URL, or key value is logged.
-        log.warning("deployment_failure provider=%s model=%s lane=%s credential=%s class=%s status=%s fallback_depth=%s evidence_id=%s",
-                    ident["provider"], ident["model"], ident["lane"], ident["credential"], category,
-                    status_code(exception), fallback_depth, evidence_id)
-        kind = contract_kind(request_data)
+        log.warning(
+            "deployment_failure provider=%s model=%s lane=%s credential=%s class=%s status=%s fallback_depth=%s evidence_id=%s",
+            ident["provider"],
+            ident["model"],
+            ident["lane"],
+            ident["credential"],
+            category,
+            status_code(exception),
+            fallback_depth,
+            evidence_id,
+        )
         scope, seconds = "route", 0
         if category in {"credential_auth", "billing_required"}:
             scope, seconds = "account", 3600
@@ -339,15 +461,30 @@ class RuntimeResilience(CustomLogger):
         if not seconds or ident["credential"] == "unknown" or ident["provider"] == "unknown":
             return
         until = time.time() + seconds
-        state = {"provider": ident["provider"], "model": ident["model"], "credential": ident["credential"],
-                 "classification": category, "scope": scope, "until": until, "evidence_id": evidence_id}
+        state = {
+            "provider": ident["provider"],
+            "model": ident["model"],
+            "credential": ident["credential"],
+            "classification": category,
+            "scope": scope,
+            "until": until,
+            "evidence_id": evidence_id,
+        }
         try:
             key = self.hold_key(ident, scope)
             saved = await self.redis.eval(_HOLD_LUA, 1, key, str(until), json.dumps(state), str(seconds + 5))
             self._publish_hold(key, json.loads(saved))
             from plugins.provider_evidence import capture_observation
-            capture_observation(request_data, ident, 'held', classification=category,
-                                hold_until=until, scope=scope, original_evidence_id=evidence_id)
+
+            capture_observation(
+                request_data,
+                ident,
+                "held",
+                classification=category,
+                hold_until=until,
+                scope=scope,
+                original_evidence_id=evidence_id,
+            )
         except Exception:
             self._warn_redis()
 

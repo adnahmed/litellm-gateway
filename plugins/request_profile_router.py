@@ -26,23 +26,16 @@ The request hook maps structured public requests to structured aliases; it never
 # make dataclasses look up that missing module during class creation.
 
 import dataclasses
-from functools import lru_cache
 import json
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from litellm.integrations.custom_logger import CustomLogger
 
-GOOD_SUPPORT = frozenset({"verified", "documented"})
-STRICT_ENFORCEMENT = frozenset({
-    "strict", "constrained", "best_effort", "native_constrained",
-    "provider_validated", "gateway_validated", "forced_tool_validated",
-})
-
-
-from plugins.gateway_revision import current as current_revision, revision_cached
+from plugins.gateway_revision import current as current_revision
+from plugins.gateway_revision import revision_cached
 
 
 @revision_cached
@@ -55,15 +48,10 @@ def _load_config() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _bool(value: Any, default: bool | None = None) -> bool | None:
-    if value is None:
-        return default
-    return bool(value)
-
-
 @dataclass(frozen=True)
 class RequestProfile:
     """Hard request classification (blueprint §6)."""
+
     task: str = "general"
     protocol: str = "chat"
     expected_input_tokens: int | None = None
@@ -89,144 +77,29 @@ class RequestProfile:
         return d
 
 
-def _contract(profile: dict[str, Any], capability: str) -> dict[str, Any]:
-    rc = profile.get("route_contract") or {}
-    section = (rc.get("structured_output") or {}).get(capability)
-    if not isinstance(section, dict):
-        section = rc.get(capability)
-    return section or {}
-
-
-def _schema_capable(profile: dict[str, Any]) -> bool:
-    """Proven json_schema capability (verified/documented + real enforcement)."""
-    js = _contract(profile, "json_schema")
-    return js.get("support") in GOOD_SUPPORT and js.get("enforcement") in STRICT_ENFORCEMENT
-
-
-def _json_object_capable(profile: dict[str, Any]) -> bool:
-    jo = _contract(profile, "json_object")
-    return jo.get("support") in GOOD_SUPPORT
-
-
-def _tools_capable(profile: dict[str, Any]) -> bool:
-    t = _contract(profile, "tools")
-    if t.get("support") == "unsupported":
-        return False
-    caps = profile.get("capabilities") or {}
-    cap = caps.get("tools")
-    if cap is False:
-        return False
-    return cap is True or t.get("support") in GOOD_SUPPORT
-
-
-def _files_capable(profile: dict[str, Any]) -> bool:
-    caps = profile.get("capabilities") or {}
-    claim = _contract(profile, "file_input")
-    if caps.get("file_input") is not True or claim.get("support") == "unsupported":
-        return False
-    # Vision does not establish a file API. Generic ChatCompletions relays need
-    # a positive route-level file claim, not only a model modality flag.
-    protocol = profile.get("physical_protocol")
-    return protocol in {"anthropic_messages", "openai_responses", "litellm_native"} or claim.get("support") in GOOD_SUPPORT
-
-
-def _tool_choice_supported(profile: dict[str, Any], choice: str) -> bool:
-    forced = _contract(profile, "forced_tool_schema")
-    if choice in ("auto", "none"):
-        if not _tools_capable(profile):
-            return False
-        return True
-    # named/forced tool choice needs a forced_tool_schema claim or tools support.
-    if forced.get("support") in GOOD_SUPPORT:
-        return True
-    tools = _contract(profile, "tools")
-    marker = "tool_choice_required" if choice == "required" else "tool_choice_named"
-    return _tools_capable(profile) and (tools.get(marker) is True or
-                                      (profile.get("capabilities") or {}).get("tool_choice") is True)
-
-
-def _family_profiles(config: dict[str, Any], family: str) -> list[dict[str, Any]]:
-    members = list((config.get("families") or {}).get(family, [family]))
-    lane_profiles = config.get("lane_profiles") or {}
-    return [lane_profiles.get(lane, {}) for lane in members]
-
-
 def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfile) -> tuple[bool, list[str]]:
-    members = list((config.get("families") or {}).get(family, [family]))
+    from plugins.request_contract import signature_compatible
+
+    members = (config.get("families") or {}).get(family, [family])
+    lanes = config.get("lane_profiles") or {}
     reasons: list[str] = []
-    single = {"lane_profiles": config.get("lane_profiles") or {}}
     for member in members:
-        ok, rejected = _members_satisfy(single, member, profile)
-        if ok:
+        lane = lanes.get(member) or {}
+        rejected = []
+        if profile.requires_unsigned_reasoning and signature_compatible(lane, ("gemini",)):
+            rejected.append("reasoning_signature_unsigned_history_requires_non_google_route")
+        if profile.signature_origins and not signature_compatible(lane, profile.signature_origins):
+            rejected.append("reasoning_signature_provider_mismatch")
+        if (
+            profile.allowed_regions
+            and lane.get("regions")
+            and not set(profile.allowed_regions).intersection(lane["regions"])
+        ):
+            rejected.append("no allowed region")
+        if not rejected:
             return True, []
-        reasons.extend(r for r in rejected if r not in reasons)
+        reasons.extend(reason for reason in rejected if reason not in reasons)
     return False, reasons or ["no eligible deployment"]
-
-
-def _members_satisfy(config: dict[str, Any], family: str, profile: RequestProfile) -> tuple[bool, list[str]]:
-    """Narrowing predicate: exclude only on PROVEN inability (blueprint §6)."""
-    members = _family_profiles(config, family) or [{}]
-    reasons: list[str] = []
-
-    def any_member(predicate: Any) -> bool:
-        return any(predicate(m) for m in members)
-
-    if profile.requires_json_schema or profile.requires_json_object:
-        # family_satisfies invokes this for one concrete lane at a time.
-        from plugins.runtime_policy import identity
-        ident = identity({"model": family, "model_info": {"id": family}}, config)
-        if ident["provider"] == "groq" and profile.requires_json_schema and (profile.requires_streaming or profile.requires_tools):
-            reasons.append("Groq json_schema with streaming/tools unsupported")
-    if profile.requires_json_schema and not any_member(_schema_capable):
-        reasons.append("no proven json_schema capability")
-    if profile.requires_json_object and not any_member(_json_object_capable):
-        reasons.append("no proven json_object capability")
-    if (profile.requires_tools or profile.required_tool_choice) and not any_member(_tools_capable):
-        reasons.append("no proven tools capability")
-    if profile.requires_tool_schema_unions and not any_member(
-        lambda member: str(member.get("provider") or "").lower() != "openxlab"
-    ):
-        reasons.append("OpenXLab tool schemas do not support JSON Schema type arrays")
-    if profile.required_tool_choice and not any_member(lambda m: _tool_choice_supported(m, profile.required_tool_choice)):
-        reasons.append(f"tool_choice {profile.required_tool_choice!r} unsupported")
-    if profile.requires_vision and not any_member(lambda m: _bool((m.get("capabilities") or {}).get("vision")) is not False):
-        reasons.append("no vision support")
-    if profile.requires_streaming:
-        if not any_member(lambda m: (m.get("capabilities") or {}).get("streaming") is not False):
-            reasons.append("no streaming support")
-        for capability, required in (("tools", profile.requires_tools or profile.required_tool_choice),
-                                     ("json_schema", profile.requires_json_schema),
-                                     ("json_object", profile.requires_json_object)):
-            if required and not any_member(lambda m: _contract(m, capability).get("streaming") is not False):
-                reasons.append(f"no streaming {capability} support")
-    if profile.requires_files and not any_member(_files_capable):
-        reasons.append("input_file_capability_unproven: no proven file API support")
-    if profile.requires_unsigned_reasoning:
-        from plugins.request_contract import signature_compatible
-        if not any_member(lambda member: not signature_compatible(member, ("gemini",))):
-            reasons.append("reasoning_signature_unsigned_history_requires_non_google_route")
-    if profile.signature_origins:
-        from plugins.request_contract import signature_compatible
-        if not any_member(lambda member: signature_compatible(member, profile.signature_origins)):
-            reasons.append("reasoning_signature_provider_mismatch")
-
-    if profile.expected_input_tokens:
-        known = [m.get("context_window_tokens") for m in members if m.get("context_window_tokens")]
-        required_context = profile.expected_input_tokens + (profile.requested_max_output_tokens or 0)
-        if known and not any(int(w) >= required_context for w in known):
-            reasons.append(f"context window below {profile.expected_input_tokens}")
-
-    if profile.requested_max_output_tokens:
-        known = [m.get("max_output_tokens") for m in members if m.get("max_output_tokens")]
-        if known and not any(int(o) >= profile.requested_max_output_tokens for o in known):
-            reasons.append(f"max_output below {profile.requested_max_output_tokens}")
-
-    if profile.allowed_regions:
-        known = [(m.get("regions") or []) for m in members if m.get("regions")]
-        if known and not any(bool(set(profile.allowed_regions) & set(r)) for r in known):
-            reasons.append("no allowed region")
-
-    return not reasons, reasons
 
 
 class RequestProfileRouter:
@@ -266,11 +139,24 @@ class RequestProfileRouter:
             else:
                 excluded[candidate] = reasons
 
-        if not eligible and (profile.requires_files or profile.signature_origins or profile.requires_unsigned_reasoning):
+        from plugins.provider_evidence import capture_routing
+
+        capture_routing(
+            {"metadata": context.metadata or {}},
+            profile,
+            eligible,
+            [{"scope": family, "reason": reason} for family, reasons in excluded.items() for reason in reasons],
+        )
+        if not eligible and (profile.signature_origins or profile.requires_unsigned_reasoning):
             from litellm.exceptions import BadRequestError
-            code = "reasoning_signature_provider_mismatch" if profile.signature_origins or profile.requires_unsigned_reasoning else "input_file_capability_unavailable"
-            exc = BadRequestError(message="No configured candidate supports this input contract [" + code + "]", model="auto_router", llm_provider="applypilot")
-            setattr(exc, "_applypilot_error_code", code)
+
+            code = "reasoning_signature_provider_mismatch"
+            exc = BadRequestError(
+                message="No configured candidate supports this input contract [" + code + "]",
+                model="auto_router",
+                llm_provider="applypilot",
+            )
+            exc._applypilot_error_code = code
             raise exc
         context.candidate_models = eligible
         context.signals["request_profile"] = profile.to_dict()
@@ -323,25 +209,33 @@ class RequestProfileCallback(CustomLogger):
         """
         try:
             from plugins.request_contract import normalize_input_contract
+
             normalize_input_contract(data)
             requested_model = data.get("model")
             if requested_model not in _configured_model_names():
                 from plugins.request_contract import InputContractError
-                raise InputContractError("request_model_unconfigured", "Requested model or alias is not configured on this gateway")
+
+                raise InputContractError(
+                    "request_model_unconfigured", "Requested model or alias is not configured on this gateway"
+                )
             profile_data = _classify_body(data).to_dict()
             metadata = data.get("metadata")
             if not isinstance(metadata, dict):
                 metadata = {}
-            import uuid
             import re
+            import uuid
+
             logical_id = metadata.get("logical_task_id")
-            if logical_id is not None and (not isinstance(logical_id, str) or not re.fullmatch(r"[a-f0-9]{32}", logical_id)):
+            if logical_id is not None and (
+                not isinstance(logical_id, str) or not re.fullmatch(r"[a-f0-9]{32}", logical_id)
+            ):
                 raise ValueError("Invalid logical task identity")
             metadata["_applypilot_request_id"] = logical_id or uuid.uuid4().hex
             metadata["logical_task_id"] = metadata["_applypilot_request_id"]
             metadata["applypilot_requested_alias"] = requested_model
             if metadata.get("output_enforcement") == "local_validate":
                 from plugins.request_contract import output_format
+
                 task_kind = metadata.get("task_kind")
                 if not isinstance(task_kind, str) or not task_kind.strip():
                     raise ValueError("Local JSON validation requires a task kind")
@@ -351,6 +245,7 @@ class RequestProfileCallback(CustomLogger):
                 if not isinstance(schema, dict):
                     raise ValueError("Local JSON validation requires a schema")
                 from jsonschema import Draft202012Validator
+
                 Draft202012Validator.check_schema(schema)
                 track = metadata.get("local_json_track", requested_model)
                 if track != requested_model:
@@ -362,14 +257,21 @@ class RequestProfileCallback(CustomLogger):
                 metadata["local_json_track"] = track
             request = data.get("proxy_server_request") or {}
             headers = request.get("headers") or {} if isinstance(request, dict) else {}
-            headers = {str(k).lower(): str(v) for k,v in headers.items()} if isinstance(headers, dict) else {}
+            headers = {str(k).lower(): str(v) for k, v in headers.items()} if isinstance(headers, dict) else {}
             application_id = headers.get("x-applypilot-application-id")
             if application_id and re.fullmatch(r"[a-f0-9]{32}", application_id):
                 metadata["application_id"] = application_id
             requested = headers.get("x-applypilot-workload", metadata.get("applypilot_workload", "background"))
-            metadata["applypilot_workload"] = "apply" if requested in {"apply", "referral", "referrals"} else "finish" if requested == "finish" else "background"
+            metadata["applypilot_workload"] = (
+                "apply"
+                if requested in {"apply", "referral", "referrals"}
+                else "finish"
+                if requested == "finish"
+                else "background"
+            )
             metadata["request_profile"] = profile_data
             from plugins.request_contract import output_format
+
             contract = output_format(data)
             if contract:
                 metadata["_applypilot_output_contract"] = contract
@@ -380,23 +282,26 @@ class RequestProfileCallback(CustomLogger):
             # turns a valid HTTP 200 into unusable prose.  Let an incompatible
             # physical route fail explicitly so LiteLLM can try the next
             # eligible route using its native fallback policy.
-            if profile_data.get("required_tool_choice") not in (None, "none"):
-                data["drop_params"] = False
-            if profile_data["requires_json_schema"] or profile_data["requires_json_object"]:
-                original = data.get("model")
-                aliases = {"agent-fast": "agent-structured-fast", "fast": "agent-structured-fast",
-                           "agent-reasoning": "agent-structured-reasoning", "agent-general": "agent-structured",
-                           "agent-code": "agent-structured", "quality": "agent-structured",
-                           "agent-long-context": "agent-structured", "agent-vision": "agent-structured",
-                           "smart-agent": "agent-structured"}
-                if original in aliases:
-                    metadata["original_requested_alias"] = original
-                    data["model"] = aliases[original]
+            if (
+                profile_data["requires_tools"]
+                or profile_data.get("required_tool_choice") not in (None, "none")
+                or profile_data["requires_json_schema"]
+                or profile_data["requires_json_object"]
+            ):
                 data["drop_params"] = False
             # Cache is module-owned (see helper), not recreated per request.
             configured = _configured_fallbacks()
             model = str(data.get("model"))
             public = _configured_public_pools()
+            explicit_family = any(
+                lane.get("family_model_name") == requested_model
+                for lane in (_load_config().get("lane_profiles") or {}).values()
+            )
+            if explicit_family:
+                data["disable_fallbacks"] = True
+                data["fallbacks"] = []
+                data["context_window_fallbacks"] = []
+                data["content_policy_fallbacks"] = []
             if data.get("fallbacks") is not None or (configured and (model in configured or model in public)):
                 # Auto Router resolves a public alias to a family only later.
                 # Filter the whole per-request map, not configured[public_alias]
@@ -409,20 +314,29 @@ class RequestProfileCallback(CustomLogger):
                 if allowed_families is None and model in configured:
                     allowed_families = frozenset([model, *configured[model]])
                 data["fallbacks"] = compatible_fallbacks(
-                    source, _load_config(), _classify_body(data), allowed_families=allowed_families)
+                    source, _load_config(), _classify_body(data), allowed_families=allowed_families
+                )
             litellm_metadata = data.get("litellm_metadata")
             if isinstance(litellm_metadata, dict):
-                for name in ("_applypilot_request_id", "logical_task_id", "application_id",
-                             "applypilot_requested_alias", "applypilot_workload"):
+                for name in (
+                    "_applypilot_request_id",
+                    "logical_task_id",
+                    "application_id",
+                    "applypilot_requested_alias",
+                    "applypilot_workload",
+                ):
                     if name in metadata:
                         litellm_metadata[name] = metadata[name]
                 litellm_metadata["request_profile"] = dict(profile_data)
                 if contract:
                     from copy import deepcopy
+
                     litellm_metadata["_applypilot_output_contract"] = deepcopy(contract)
         except Exception as exc:
             from litellm.exceptions import BadRequestError
+
             from plugins.provider_evidence import _redact
+
             # Schema errors often include the submitted schema/values in str().
             # Report the failing constraint path without echoing those values.
             if hasattr(exc, "schema_path"):
@@ -434,26 +348,37 @@ class RequestProfileCallback(CustomLogger):
             else:
                 detail = _redact(str(exc).splitlines()[0] if str(exc) else "No exception detail")[:240]
             code = getattr(exc, "code", "request_configuration_invalid")
-            payload = {"origin": "configuration_admission", "exception_type": type(exc).__name__, "reason": detail, "reason_code": code}
-            failure = BadRequestError(message="Request admission metadata/configuration is invalid: " + json.dumps(payload),
-                                      model=str(data.get("model", "")), llm_provider="applypilot")
-            setattr(failure, "_applypilot_error_code", code)
-            setattr(failure, "_applypilot_pre_transmission", True)
+            payload = {
+                "origin": "configuration_admission",
+                "exception_type": type(exc).__name__,
+                "reason": detail,
+                "reason_code": code,
+            }
+            failure = BadRequestError(
+                message="Request admission metadata/configuration is invalid: " + json.dumps(payload),
+                model=str(data.get("model", "")),
+                llm_provider="applypilot",
+            )
+            failure._applypilot_error_code = code
+            failure._applypilot_pre_transmission = True
             raise failure from exc
         return data
-
-
-from functools import lru_cache
 
 
 @revision_cached
 def _configured_fallbacks() -> dict:
     import yaml
+
     default = Path("/app/config.yaml")
-    path = Path(os.getenv("LITELLM_CONFIG_PATH") or (default if default.exists() else
-                Path(__file__).resolve().parents[1] / "litellm.yaml"))
-    config = current_revision().config if current_revision() else (
-        yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {})
+    path = Path(
+        os.getenv("LITELLM_CONFIG_PATH")
+        or (default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml")
+    )
+    config = (
+        current_revision().config
+        if current_revision()
+        else (yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {})
+    )
     result = {}
     for row in config.get("router_settings", {}).get("fallbacks", []):
         if isinstance(row, dict):
@@ -466,12 +391,22 @@ def _configured_fallbacks() -> dict:
 @revision_cached
 def _configured_model_names() -> frozenset[str]:
     import yaml
+
     default = Path("/app/config.yaml")
-    path = Path(os.getenv("LITELLM_CONFIG_PATH") or (default if default.exists() else
-                Path(__file__).resolve().parents[1] / "litellm.yaml"))
-    configuration = current_revision().config if current_revision() else (
-        yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {})
-    names = {row["model_name"] for row in configuration.get("model_list", []) if isinstance(row, dict) and isinstance(row.get("model_name"), str)}
+    path = Path(
+        os.getenv("LITELLM_CONFIG_PATH")
+        or (default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml")
+    )
+    configuration = (
+        current_revision().config
+        if current_revision()
+        else (yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {})
+    )
+    names = {
+        row["model_name"]
+        for row in configuration.get("model_list", [])
+        if isinstance(row, dict) and isinstance(row.get("model_name"), str)
+    }
     aliases = configuration.get("router_settings", {}).get("model_group_alias") or {}
     names.update(aliases)
     return frozenset(names)
@@ -480,11 +415,17 @@ def _configured_model_names() -> frozenset[str]:
 @revision_cached
 def _configured_public_pools() -> dict[str, frozenset[str]]:
     import yaml
+
     default = Path("/app/config.yaml")
-    path = Path(os.getenv("LITELLM_CONFIG_PATH") or (default if default.exists() else
-                Path(__file__).resolve().parents[1] / "litellm.yaml"))
-    configuration = current_revision().config if current_revision() else (
-        yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {})
+    path = Path(
+        os.getenv("LITELLM_CONFIG_PATH")
+        or (default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml")
+    )
+    configuration = (
+        current_revision().config
+        if current_revision()
+        else (yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {})
+    )
     pools = {}
     for row in configuration.get("model_list", []):
         tiers = (row.get("litellm_params", {}).get("complexity_router_config") or {}).get("tiers")
@@ -503,15 +444,19 @@ def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None):
     if not isinstance(fallbacks, list):
         raise ValueError("fallbacks must be a list")
     eligibility = {}
+
     def eligible(family):
         if family not in eligibility:
-            eligibility[family] = ((allowed_families is None or family in allowed_families)
-                                   and family_satisfies(config, family, profile)[0])
+            eligibility[family] = (allowed_families is None or family in allowed_families) and family_satisfies(
+                config, family, profile
+            )[0]
         return eligibility[family]
+
     def targets(values):
         if not isinstance(values, list) or any(not isinstance(v, str) for v in values):
             raise ValueError("fallback targets must be family names")
         return list(dict.fromkeys(v for v in values if eligible(v)))
+
     if all(isinstance(value, str) for value in fallbacks):
         return targets(fallbacks)
     result = []
@@ -525,6 +470,7 @@ def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None):
 def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
     request_data = kwargs.get("request_data") or kwargs
     from plugins.request_contract import recover_invalid_signatures
+
     recover_invalid_signatures(request_data)
     messages = request_data.get("messages") or []
     metadata = request_data.get("metadata") or {}
@@ -536,15 +482,27 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
     explicit = explicit if isinstance(explicit, dict) else {}
     override = explicit.get("request_profile") or {}
     override = override if isinstance(override, dict) else {}
-    inherited = metadata.get("request_profile") or (request_data.get("litellm_metadata") or {}).get("request_profile") or {}
+    inherited = (
+        metadata.get("request_profile") or (request_data.get("litellm_metadata") or {}).get("request_profile") or {}
+    )
     if isinstance(inherited, dict):
         override = {**inherited, **override}
-        for name in ("requires_json_schema", "requires_json_object", "requires_tools", "requires_tool_schema_unions", "requires_vision", "requires_files", "requires_streaming", "requires_unsigned_reasoning"):
+        for name in (
+            "requires_json_schema",
+            "requires_json_object",
+            "requires_tools",
+            "requires_tool_schema_unions",
+            "requires_vision",
+            "requires_files",
+            "requires_streaming",
+            "requires_unsigned_reasoning",
+        ):
             override[name] = inherited.get(name) is True or override.get(name) is True
         for name in ("required_file_mimes", "signature_origins"):
             override[name] = tuple(sorted(set(inherited.get(name) or []) | set(override.get(name) or [])))
 
     from plugins.request_contract import output_format
+
     response_format = output_format(request_data)
     requires_json_schema = isinstance(response_format, dict) and response_format.get("type") == "json_schema"
     requires_json_object = isinstance(response_format, dict) and response_format.get("type") == "json_object"
@@ -552,6 +510,7 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
     tools = request_data.get("tools") or request_data.get("functions")
     requires_tools = bool(tools)
     from plugins.request_contract import tool_schema_uses_union_types
+
     requires_tool_schema_unions = tool_schema_uses_union_types(request_data)
     tool_choice = request_data.get("tool_choice")
     required_tool_choice: str | None = None
@@ -568,6 +527,7 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
         required_tool_choice = tool_choice
 
     from plugins.request_contract import media_requirements, signature_origins
+
     requires_vision, requires_files, required_file_mimes = media_requirements(request_data)
     signed_origins = signature_origins(request_data)
 
@@ -577,8 +537,10 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
     max_output = request_data.get("max_tokens")
     if max_output is None:
         max_output = request_data.get("max_completion_tokens", request_data.get("max_output_tokens"))
-    requested_max_output_tokens = int(max_output) if isinstance(max_output, int) and max_output > 0 else (
-        int(max_output) if isinstance(max_output, float) and max_output > 0 else None
+    requested_max_output_tokens = (
+        int(max_output)
+        if isinstance(max_output, int) and max_output > 0
+        else (int(max_output) if isinstance(max_output, float) and max_output > 0 else None)
     )
 
     footprint = list(messages)
@@ -619,17 +581,32 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
         latency_slo_ms=latency_slo_ms,
     )
     additions = {k: v for k, v in override.items() if k in RequestProfile.__dataclass_fields__}
-    for field_name in ("requires_json_schema", "requires_json_object", "requires_tools", "requires_tool_schema_unions", "requires_vision", "requires_files", "requires_streaming", "requires_unsigned_reasoning"):
+    for field_name in (
+        "requires_json_schema",
+        "requires_json_object",
+        "requires_tools",
+        "requires_tool_schema_unions",
+        "requires_vision",
+        "requires_files",
+        "requires_streaming",
+        "requires_unsigned_reasoning",
+    ):
         additions[field_name] = getattr(result, field_name) or additions.get(field_name) is True
-    additions["required_file_mimes"] = tuple(sorted(set(result.required_file_mimes) | set(additions.get("required_file_mimes") or [])))
-    additions["signature_origins"] = tuple(sorted(set(result.signature_origins) | set(additions.get("signature_origins") or [])))
+    additions["required_file_mimes"] = tuple(
+        sorted(set(result.required_file_mimes) | set(additions.get("required_file_mimes") or []))
+    )
+    additions["signature_origins"] = tuple(
+        sorted(set(result.signature_origins) | set(additions.get("signature_origins") or []))
+    )
     if result.required_tool_choice:
         additions["required_tool_choice"] = result.required_tool_choice
     if result.requested_max_output_tokens:
         additions["requested_max_output_tokens"] = result.requested_max_output_tokens
     if result.expected_input_tokens:
         estimated = additions.get("expected_input_tokens")
-        additions["expected_input_tokens"] = max(result.expected_input_tokens, estimated if isinstance(estimated, int) else 0)
+        additions["expected_input_tokens"] = max(
+            result.expected_input_tokens, estimated if isinstance(estimated, int) else 0
+        )
     return dataclasses.replace(result, **additions)
 
 
@@ -637,9 +614,11 @@ def _has_media(messages: list[Any], kinds: str | tuple[str, ...]) -> bool:
     if isinstance(kinds, str):
         kinds = (kinds,)
     from plugins.request_contract import media_requirements
+
     vision, files, _ = media_requirements({"messages": messages})
     return (vision and bool(set(kinds) & {"image_url", "image", "input_image"})) or (
-        files and bool(set(kinds) & {"file", "document", "input_file", "file_path", "notebook"}))
+        files and bool(set(kinds) & {"file", "document", "input_file", "file_path", "notebook"})
+    )
 
 
 request_profile_router = RequestProfileRouter()
