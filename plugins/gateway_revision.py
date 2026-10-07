@@ -43,11 +43,40 @@ class RevisionMiddleware:
         if snapshot:
             snapshot.inflight += 1
 
+        catalog = bool(snapshot and scope['type'] == 'http' and scope.get('method') == 'GET'
+                       and scope.get('path') in {'/models', '/v1/models'})
+        response_start = None
+        body_parts = []
+
         async def send_revision(message):
+            nonlocal response_start, catalog
             if snapshot and message['type'] == 'http.response.start':
                 message = dict(message)
                 message['headers'] = [*message.get('headers', []),
                                       (b'x-applypilot-gateway-revision', snapshot.revision.encode())]
+                content_type = dict(message['headers']).get(b'content-type', b'')
+                catalog = catalog and message['status'] == 200 and b'application/json' in content_type
+                if catalog:
+                    response_start = message
+                    return
+            if catalog and message['type'] == 'http.response.body':
+                body_parts.append(message.get('body', b''))
+                if message.get('more_body'):
+                    return
+                import json
+                from plugins.model_catalog import enrich_models
+                body = b''.join(body_parts)
+                try:
+                    payload = enrich_models(json.loads(body), snapshot.config)
+                    body = json.dumps(payload, separators=(',', ':')).encode('utf-8')
+                except (ValueError, TypeError):
+                    pass
+                response_start['headers'] = [(key, value) for key, value in response_start['headers']
+                                             if key.lower() not in {b'content-length', b'etag'}]
+                response_start['headers'].append((b'content-length', str(len(body)).encode()))
+                await send(response_start)
+                await send({**message, 'body': body})
+                return
             await send(message)
 
         try:

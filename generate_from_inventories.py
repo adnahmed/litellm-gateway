@@ -171,6 +171,7 @@ class ModelProfile:
     route_contract: dict[str, Any] | None = None
     general_text_eligible: bool = True
     text_exclusion_reason: str | None = None
+    max_input_tokens: int | None = None
     native_deployment: dict[str, Any] | None = None
 
 
@@ -567,6 +568,7 @@ def normalize_profiles(root: Path, data: dict[str, dict[str, Any]]) -> list[Mode
             _int(md.get("context_window_tokens")), _int(md.get("max_output_tokens")), True,
             m.get("free") is True and m.get("available_in_live_models") is not False and route is not None,
             source_verified_on=verified, source_last_refresh_utc=refreshed,
+            max_input_tokens=_int(md.get("max_input_tokens")),
             route_contract=m.get("route_contract"),
             **declare_protocols(route, base, protocol=proto),
         ))
@@ -1528,6 +1530,7 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
             "failure_domain_id": behavior_domain,
             "transport_domain_id": transport_failure_domain_id(p, key_env),
             "context_window_tokens": p.context_tokens, "max_output_tokens": p.max_output_tokens,
+            "max_tokens": p.context_tokens, "max_input_tokens": p.max_input_tokens,
             "capabilities": {"tools": p.tools, "tool_choice": p.tool_choice, "structured": p.structured,
                             "reasoning": p.reasoning, "vision": p.vision, "file_input": p.file_input,
                             "video_input": p.video_input, "streaming": p.streaming, "coding": p.coding},
@@ -1739,6 +1742,16 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
         "general_settings":{"master_key":"os.environ/LITELLM_MASTER_KEY","database_url":"os.environ/DATABASE_URL",
                             "max_parallel_requests":128,"global_max_parallel_requests":256},
     }
+    from plugins.model_catalog import model_cards
+    cards = model_cards(config)
+    for row in public:
+        card = cards[row["model_name"]]
+        row["model_info"].update({
+            "max_tokens": card.get("context_window"),
+            "max_input_tokens": card.get("max_input_tokens"),
+            "max_output_tokens": card.get("max_tokens"),
+            "capabilities": card["capabilities"],
+        })
     quotas=build_quota_config(data,selected,lane_profiles)
     source_manifest = {}
     for provider, filename in INVENTORY_FILES.items():

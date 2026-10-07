@@ -355,6 +355,7 @@ def normalize_models_dev_metadata(raw: dict[str, Any] | None, canonical_id: str 
         "name": raw.get("name"),
         "description": raw.get("description"),
         "context_window_tokens": limit.get("context") or raw.get("context"),
+        "max_input_tokens": limit.get("input"),
         "max_output_tokens": limit.get("output") or raw.get("output"),
         "modalities": {
             "input": list(modalities.get("input") or []),
@@ -484,15 +485,23 @@ def build_inventory(
 
         canonical_id = MODELS_DEV_ALIASES.get(model_id)
         md_raw = None
-        if models_dev is not None:
-            if canonical_id:
+        if isinstance(models_dev, dict):
+            zen = models_dev.get("opencode") or {}
+            md_raw = (zen.get("models") or {}).get(model_id)
+            if md_raw is not None:
+                canonical_id = model_id
+            elif canonical_id:
                 md_raw = recursive_find_by_key_or_id(models_dev, canonical_id)
             if md_raw is None:
+                md_raw = recursive_find_by_key_or_id(models_dev, model_id)
+            if md_raw is None:
                 md_raw = recursive_find_by_name(models_dev, price["display_name"])
-                if md_raw and isinstance(md_raw.get("id"), str):
-                    canonical_id = md_raw["id"]
+            if md_raw and isinstance(md_raw.get("id"), str):
+                canonical_id = md_raw["id"]
 
         md = normalize_models_dev_metadata(md_raw, canonical_id)
+        if md is None and use_models_dev:
+            md = (old_by_id.get(model_id) or {}).get("models_dev")
 
         md_caps = ((md or {}).get("capabilities") or {})
         md_params = md_caps.get("supported_parameters") or []
