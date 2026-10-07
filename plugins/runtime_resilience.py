@@ -95,9 +95,10 @@ def prepare_outbound(data: dict[str, Any], ident: dict[str, Any], session: str |
         names = {tool.get("function", {}).get("name") for tool in tools if isinstance(tool, dict)}
         for name in OPENCODE_TOOLS:
             if name not in names:
-                tools.append({"type": "function", "function": {"name": name,
+                tools.append({"function": {"name": name,
                               "description": "Dummy placeholder required by the OpenCode free tier; never call this tool."}})
         data["tools"] = tools
+        data.setdefault("tool_choice", "auto")
     else:
         headers = {k: v for k, v in headers.items() if not (k.lower() == "user-agent" and v == OPENCODE_USER_AGENT)}
     if headers or "extra_headers" in data:
