@@ -152,7 +152,7 @@ def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
         # Keep every other setting and stage a new immutable revision; never
         # rewrite an old snapshot or change inventory, quota or proxy identities.
         path = revision_path(root, revision)
-        config, _ = documents(path)
+        config, quotas = documents(path)
         retired_fields = (
             "enable_context_window_escalation",
             "context_window_escalation_buffer",
@@ -175,16 +175,19 @@ def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
         # not the potentially older checked-in catalog. No provider refresh.
         from generate_from_inventories import configure_context_window_fallbacks
 
+        from gateway_safety_config import configure_request_safety, configure_optional_compression
+        safety_changed = configure_request_safety(config, quotas)
+        compression_changed = configure_optional_compression(config)
         recovery_changed = configure_context_window_fallbacks(config)
-        if removed or recovery_changed:
+        if removed or recovery_changed or safety_changed or compression_changed:
             with tempfile.TemporaryDirectory(prefix=".context-cleanup-", dir=root) as name:
                 stage = Path(name)
                 (stage / RUNTIME_FILES[0]).write_text(
                     yaml.dump(config, Dumper=getattr(yaml, "CSafeDumper", yaml.SafeDumper),
                               sort_keys=False, width=140), encoding="utf-8")
-                shutil.copy2(path / RUNTIME_FILES[1], stage / RUNTIME_FILES[1])
+                write_json(stage / RUNTIME_FILES[1], quotas)
                 revision = stage_revision(stage, root)
-            print(f"Gateway startup configured native context-window fallbacks "
+            print(f"Gateway startup configured bounded request safety and native context-window fallbacks "
                   f"(removed {removed} retired context-policy settings); "
                   "existing model deployments and quota state retained", flush=True)
     if deployment or not (root / "current").exists():

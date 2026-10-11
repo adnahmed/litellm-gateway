@@ -34,6 +34,12 @@ live revision adapter remain gateway integrations, not upstream source forks.
 names; the default stack uses generic sing-box/proxy egress, not Cloudflare WARP.
 Do not rename state keys or fingerprint secrets as part of this upgrade.
 
+## Compaction and stalled-request recovery
+
+See [gateway-only compaction recovery](docs/COMPACTION_RECOVERY.md) for the native
+retry/capacity changes, request deadlines, optional Headroom sidecar, deployment
+steps and validation limitations. Default operation does not compress history.
+
 ## Configure providers
 
 Edit `providers/custom_providers.json` to declare an API base, optional

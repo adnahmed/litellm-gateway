@@ -33,7 +33,8 @@ def revision_cached(function):
 
 class RevisionMiddleware:
     def __init__(self, app):
-        self.app = app
+        from plugins.request_lifecycle import RequestLifecycleMiddleware
+        self.app = RequestLifecycleMiddleware(app)
 
     async def __call__(self, scope, receive, send):
         if scope['type'] not in {'http', 'websocket'}:

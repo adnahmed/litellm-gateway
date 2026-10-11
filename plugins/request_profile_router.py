@@ -85,7 +85,8 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
     reasons: list[str] = []
     for member in members:
         lane = lanes.get(member) or {}
-        rejected = []
+        from plugins.request_limits import capacity_reasons
+        rejected = capacity_reasons(lane, profile.expected_input_tokens, profile.requested_max_output_tokens)
         if profile.requires_unsigned_reasoning and signature_compatible(lane, ("gemini",)):
             rejected.append("reasoning_signature_unsigned_history_requires_non_google_route")
         if profile.signature_origins and not signature_compatible(lane, profile.signature_origins):
@@ -100,6 +101,16 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
             return True, []
         reasons.extend(reason for reason in rejected if reason not in reasons)
     return False, reasons or ["no eligible deployment"]
+
+
+def _routing_capacity_profile(profile):
+    # Headroom is a native pre-call guardrail. Callback ordering differs across
+    # LiteLLM images, so an ingress size annotation may precede compression.
+    # Defer INPUT-size rejection to native/physical predeployment admission in
+    # this explicit mode. Never defer output, region or signature constraints.
+    if os.getenv("GATEWAY_HEADROOM_ENABLED", "false").lower() in {"true", "1", "yes", "on"}:
+        return dataclasses.replace(profile, expected_input_tokens=None)
+    return profile
 
 
 class RequestProfileRouter:
@@ -129,11 +140,12 @@ class RequestProfileRouter:
             input_tokens = _estimate_input_tokens(context.structured_messages)
             profile = RequestProfile(expected_input_tokens=input_tokens)
 
+        routing_profile = _routing_capacity_profile(profile)
         current = list(context.candidate_models)
         eligible: list[str] = []
         excluded: dict[str, list[str]] = {}
         for candidate in current:
-            ok, reasons = family_satisfies(self.config, candidate, profile)
+            ok, reasons = family_satisfies(self.config, candidate, routing_profile)
             if ok:
                 eligible.append(candidate)
             else:
@@ -147,6 +159,14 @@ class RequestProfileRouter:
             eligible,
             [{"scope": family, "reason": reason} for family, reasons in excluded.items() for reason in reasons],
         )
+        if not eligible and excluded and all(
+            any(reason.startswith(("input_limit:", "output_limit:")) for reason in reasons)
+            for reasons in excluded.values()
+        ):
+            from plugins.request_limits import capacity_error
+            limits = list(dict.fromkeys(reason for reasons in excluded.values() for reason in reasons
+                                        if reason.startswith(("input_limit:", "output_limit:"))))
+            raise capacity_error("auto_router", limits)
         if not eligible and (profile.signature_origins or profile.requires_unsigned_reasoning):
             from litellm.exceptions import BadRequestError
 
@@ -218,7 +238,14 @@ class RequestProfileCallback(CustomLogger):
                 raise InputContractError(
                     "request_model_unconfigured", "Requested model or alias is not configured on this gateway"
                 )
-            profile_data = _classify_body(data).to_dict()
+            # Tokenization of a large coding session must not block the one
+            # serving event loop. The request-scoped cache also avoids doing it
+            # again for every fallback credential. No tokenizer is downloaded.
+            import asyncio
+            from plugins.request_tokens import input_tokens
+            await asyncio.to_thread(input_tokens, data)
+            profile = _classify_body(data)
+            profile_data = profile.to_dict()
             metadata = data.get("metadata")
             if not isinstance(metadata, dict):
                 metadata = {}
@@ -317,7 +344,7 @@ class RequestProfileCallback(CustomLogger):
                 if allowed_families is None and model in configured:
                     allowed_families = frozenset([model, *configured[model]])
                 data["fallbacks"] = compatible_fallbacks(
-                    source, _load_config(), _classify_body(data), allowed_families=allowed_families
+                    source, _load_config(), profile, allowed_families=allowed_families
                 )
             # Apply the same region/signature and public-pool restrictions to
             # native context fallbacks. Do not implement another dispatch loop.
@@ -328,7 +355,7 @@ class RequestProfileCallback(CustomLogger):
             if allowed_context is None and model in configured:
                 allowed_context = frozenset([model, *configured[model]])
             data["context_window_fallbacks"] = compatible_fallbacks(
-                context_source, _load_config(), _classify_body(data),
+                context_source, _load_config(), profile,
                 allowed_families=allowed_context,
             )
             litellm_metadata = data.get("litellm_metadata")
@@ -476,6 +503,7 @@ def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None):
     if not isinstance(fallbacks, list):
         raise ValueError("fallbacks must be a list")
     eligibility = {}
+    profile = _routing_capacity_profile(profile)
 
     def eligible(family):
         if family not in eligibility:
@@ -566,19 +594,13 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
     stream = request_data.get("stream")
     requires_streaming = stream is True or (isinstance(stream, str) and stream.lower() == "true")
 
-    max_output = request_data.get("max_tokens")
-    if max_output is None:
-        max_output = request_data.get("max_completion_tokens", request_data.get("max_output_tokens"))
-    requested_max_output_tokens = (
-        int(max_output)
-        if isinstance(max_output, int) and max_output > 0
-        else (int(max_output) if isinstance(max_output, float) and max_output > 0 else None)
-    )
+    from plugins.request_limits import requested_output_tokens
+    from plugins.request_tokens import input_tokens as estimate_tokens
 
-    footprint = list(messages)
-    if request_data.get("system"):
-        footprint.insert(0, {"role": "system", "content": request_data["system"]})
-    input_tokens = _estimate_input_tokens(footprint)
+    requested_max_output_tokens = requested_output_tokens(request_data)
+    # Count the actual envelope: system/instructions, tools, tool results and
+    # schemas matter even when the latest user message is only "continue".
+    input_tokens = estimate_tokens(request_data)
     data_class = str(metadata.get("data_class") or explicit.get("data_class") or "unknown")
     allowed_regions_raw = metadata.get("allowed_regions") or explicit.get("allowed_regions")
     allowed_regions: tuple[str, ...] = ()
@@ -635,9 +657,13 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
     if result.requested_max_output_tokens:
         additions["requested_max_output_tokens"] = result.requested_max_output_tokens
     if result.expected_input_tokens:
-        estimated = additions.get("expected_input_tokens")
+        # A native compression guardrail may run after the ingress annotation.
+        # Recount the current payload; an inherited pre-compression estimate is
+        # not a user constraint. Only an explicit reroute override may add one.
+        explicit_profile = explicit.get("request_profile") or {}
+        estimated = explicit_profile.get("expected_input_tokens") if isinstance(explicit_profile, dict) else None
         additions["expected_input_tokens"] = max(
-            result.expected_input_tokens, estimated if isinstance(estimated, int) else 0
+            result.expected_input_tokens, estimated if type(estimated) is int else 0
         )
     return dataclasses.replace(result, **additions)
 

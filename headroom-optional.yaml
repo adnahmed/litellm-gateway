@@ -1,11 +1,10 @@
-# Optional LiteLLM Headroom prompt-compression guardrail.
-# Merge this top-level block only after a Headroom sidecar is reachable.
-# It is intentionally opt-in during rollout.
+# Reference only. compose.headroom.yaml plus the bootstrap/generator feature flag
+# installs the same native guardrail without hand-editing generated litellm.yaml.
+# This is intentionally opt-in; it rewrites request messages.
 guardrails:
-  - guardrail_name: headroom-compression
+  - guardrail_name: gateway-headroom-compaction
     litellm_params:
       guardrail: headroom
       mode: pre_call
       api_base: os.environ/HEADROOM_API_BASE
-      # api_key: os.environ/HEADROOM_API_KEY
-      # default_on: true  # deliberately disabled initially
+      default_on: true

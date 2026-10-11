@@ -311,6 +311,9 @@ class RuntimeResilience(CustomLogger):
 
         try:
             normalize_input_contract(kwargs)
+            import asyncio
+            from plugins.request_tokens import input_tokens
+            await asyncio.to_thread(input_tokens, kwargs)
             profile = _classify_body(kwargs)
         except InputContractError as error:
             exc = litellm.BadRequestError(
@@ -321,6 +324,9 @@ class RuntimeResilience(CustomLogger):
             raise exc from error
         ok, reasons = family_satisfies(self.config, ident["lane"], profile)
         if not ok:
+            if any(reason.startswith(("input_limit:", "output_limit:")) for reason in reasons):
+                from plugins.request_limits import capacity_error
+                raise capacity_error(ident["model"], reasons)
             self._block(ident, "; ".join(reasons))
         metadata = kwargs.get("metadata") or {}
         if (

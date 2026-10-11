@@ -18,6 +18,22 @@ class MissingEgressContext(RuntimeError):
 def _direct_request_guard(request) -> None:
     enabled = os.getenv("EGRESS_ENABLED", os.getenv("WARP_EGRESS_ENABLED", "false")).lower() in {"true", "1", "yes", "on"}
     if enabled:
+        # The optional compressor is an internal, fixed-origin sidecar, not a
+        # provider route. Do not broaden this to arbitrary operator URLs, private
+        # networks or redirect targets; model egress still requires a lease.
+        headroom = os.getenv("GATEWAY_HEADROOM_ENABLED", "false").lower() in {"true", "1", "yes", "on"}
+        if (headroom and request.url.scheme == "http"
+                and request.url.host == "headroom" and request.url.port == 8787):
+            if request.method == "POST" and request.url.path == "/v1/compress":
+                return
+            # Native Headroom releases can retrieve originals by an issued
+            # content hash. Permit only this fixed-origin read endpoint; the
+            # upstream guardrail validates the hash against the current call.
+            prefix = "/v1/retrieve/"
+            digest = request.url.path[len(prefix):] if request.url.path.startswith(prefix) else ""
+            if (request.method == "GET" and 12 <= len(digest) <= 24
+                    and all(char in "0123456789abcdef" for char in digest)):
+                return
         # The standard (non-proxied) client must NEVER contact public providers,
         # even if a request ContextVar happened to survive a retry. Local health
         # calls are the only exception. Docker isolation independently enforces

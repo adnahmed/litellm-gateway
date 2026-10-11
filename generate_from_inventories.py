@@ -1418,8 +1418,9 @@ def _compute_timeout(p: ModelProfile, group: str) -> int:
     The public tier (fast/general/code/reasoning/long-context) selects the base
     latency budget; model capabilities then scale it proportionally so a slow
     reasoning model garners more headroom within its tier instead of flattening
-    tiers together. The global litellm_settings.request_timeout acts as the hard
-    fallback cap for anything that slips through.
+    tiers together. Native timeouts are deployment defaults, not the outer
+    deadline for retries and stream consumption. The gateway ASGI lifecycle
+    enforces GATEWAY_REQUEST_DEADLINE_SECONDS across the entire request.
     """
     base = {
         "agent-fast": 60,
@@ -1625,10 +1626,8 @@ def configure_context_window_fallbacks(config: dict[str, Any]) -> bool:
         fallbacks.append({source: candidates})
     changed = settings.get("context_window_fallbacks") != fallbacks
     settings["context_window_fallbacks"] = fallbacks
-    required = max((len(targets) for row in fallbacks for targets in row.values()), default=0)
-    if settings.get("max_fallbacks", 0) < required:
-        settings["max_fallbacks"] = required
-        changed = True
+    # Catalog breadth is not a retry budget. Keep full candidate lists, but
+    # never enlarge the native max_fallbacks limit to enumerate the catalog.
     return changed
 
 
@@ -1781,7 +1780,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
     for family in tier_lanes["agent-opportunistic"]:
         fallbacks.append({family: ordered_fallbacks(family, tier_lanes["agent-opportunistic"])})
         seen_fallback_families.add(family)
-    max_fallbacks = max((len(pool(group)) - 1 for group in PUBLIC_GROUPS), default=0)
+    max_fallbacks = 3  # bounded native failover, independent of catalog size
 
     config={
         "model_list":[*public,*deployments],
@@ -1854,6 +1853,10 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
                             "not_selected_or_no_eligible_chat":sorted(set(all_inventory_providers)-set(selected_providers))},
     }
     apply_monitoring_policy(config, quotas, report)
+    from gateway_safety_config import configure_request_safety, configure_optional_compression
+    configure_request_safety(config, quotas)
+    configure_optional_compression(config)
+    configure_context_window_fallbacks(config)
     return config,quotas,report
 
 
@@ -2031,6 +2034,12 @@ def env_example(config: dict[str,Any]) -> str:
         if e=="CLOUDFLARE_WORKERS_AI_OPENAI_BASE": lines.append(f"{e}=https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1")
         else: lines.append(f"{e}=")
     extras.extend([
+        "# Interactive request/stream safety; includes routing, retries and stream consumption.",
+        "GATEWAY_REQUEST_DEADLINE_SECONDS=180",
+        "GATEWAY_STREAM_IDLE_SECONDS=60",
+        "# Optional official Headroom integration; see docs/COMPACTION_RECOVERY.md.",
+        "GATEWAY_HEADROOM_ENABLED=false",
+        "HEADROOM_API_BASE=http://headroom:8787",
         "# Unified monitoring automatically uses LITELLM_MASTER_KEY from this file.",
         "# Optional dedicated token (must be accepted by LiteLLM /metrics):",
         "# LITELLM_METRICS_TOKEN=",

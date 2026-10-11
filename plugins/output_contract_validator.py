@@ -536,12 +536,14 @@ class OutputContractValidator(CustomLogger):
         constrained = (_required_tool_name(request_data) is not None or output_format(request_data)
                        or _output_policy(request_data, "local_validate") is not None
                        or _output_policy(request_data, "visible_text") is not None)
-        if not constrained:
-            async for chunk in response:
-                yield chunk
-            return
+        from plugins.request_lifecycle import guarded_stream, close_stream
+        response = guarded_stream(response)
         chunks = []
         try:
+            if not constrained:
+                async for chunk in response:
+                    yield chunk
+                return
             async for chunk in response:
                 chunks.append(chunk)
             from litellm.proxy.guardrails.anthropic_sse import assemble_anthropic_sse_stream, is_raw_sse_stream
@@ -559,9 +561,7 @@ class OutputContractValidator(CustomLogger):
             for chunk in chunks:
                 yield chunk
         finally:
-            close = getattr(response, "aclose", None)
-            if close is not None:
-                await close()
+            await close_stream(response)
 
     async def async_post_call_success_deployment_hook(
         self,

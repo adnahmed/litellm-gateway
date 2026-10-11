@@ -1,0 +1,38 @@
+# Explicit opt-in. Merge with compose.yaml; do not run this file alone.
+# No public port, provider API keys, or host filesystem mounts on the sidecar.
+services:
+  headroom:
+    build:
+      context: .
+      dockerfile: Dockerfile.headroom
+    image: litellm-gateway-headroom:0.27.0
+    init: true
+    restart: unless-stopped
+    environment:
+      HEADROOM_TELEMETRY: "off"
+      # The gateway connects from another container, not the sidecar loopback.
+      HEADROOM_COMPRESS_ALLOW_REMOTE: "1"
+      # User/system messages remain protected by default. Opting into their
+      # compression can lose exact paths/IDs/instructions; evaluate separately.
+      HEADROOM_COMPRESS_USER_MESSAGES: "${HEADROOM_COMPRESS_USER_MESSAGES:-0}"
+    expose: ["8787"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',8787),3); s.close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    security_opt: ["no-new-privileges:true"]
+
+  litellm:
+    environment:
+      GATEWAY_HEADROOM_ENABLED: "true"
+      HEADROOM_API_BASE: "http://headroom:8787"
+    depends_on:
+      headroom:
+        condition: service_healthy
+
+  gateway-refresh:
+    environment:
+      GATEWAY_HEADROOM_ENABLED: "true"
+      HEADROOM_API_BASE: "http://headroom:8787"

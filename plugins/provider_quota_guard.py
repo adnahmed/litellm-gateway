@@ -1326,7 +1326,9 @@ class ProviderQuotaCallback(CustomLogger):
             llp_meta = (kwargs.get("litellm_params") or {}).get("metadata") or {}
             from plugins.quota_admission import admit, estimates
             workload = metadata.get("applypilot_workload", llp_meta.get("applypilot_workload", "background"))
-            ok, reason, receipt = await admit(backend(), keys, estimates(kwargs), workload=workload)
+            import asyncio
+            amounts = await asyncio.to_thread(estimates, kwargs)
+            ok, reason, receipt = await admit(backend(), keys, amounts, workload=workload)
             if receipt:
                 metadata["_provider_admission"] = receipt
                 # LiteLLM adapters vary in which metadata envelope they retain.
@@ -1336,12 +1338,21 @@ class ProviderQuotaCallback(CustomLogger):
                 if isinstance(kwargs.get("litellm_metadata"), dict):
                     kwargs["litellm_metadata"]["_provider_admission"] = receipt
             if not ok:
-                exc = RateLimitError(
+                # Waiting cannot make a single request smaller than an entire
+                # quota window. Keep temporary depletion/cooldowns as 429, but
+                # expose this deterministic size rejection as a non-retryable 400.
+                from litellm import BadRequestError
+                impossible = reason == "request exceeds quota window"
+                error_type = BadRequestError if impossible else RateLimitError
+                exc = error_type(
                     message=f"provider quota guard blocked admission: {reason}",
                     model=keys[0] if keys else "quota-guard",
                     llm_provider="provider_quota_guard",
                 )
                 setattr(exc, "_provider_quota_guard_local", True)
+                setattr(exc, "_applypilot_pre_transmission", True)
+                if impossible:
+                    setattr(exc, "_applypilot_error_code", "request_exceeds_quota_window")
                 raise exc
         except RateLimitError:
             raise

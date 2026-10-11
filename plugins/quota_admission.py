@@ -162,10 +162,8 @@ def estimates(kwargs):
     """
     from plugins.request_tokens import input_tokens
     prompt = input_tokens(kwargs)
-    output = kwargs.get('max_completion_tokens', kwargs.get('max_tokens', 4096))
-    if output is None:
-        output = 4096
-    output = max(0, int(output))
+    from plugins.request_limits import requested_output_tokens
+    output = requested_output_tokens(kwargs) or 4096
     return {'requests': 1.0, 'input_tokens': float(prompt), 'output_tokens': float(output),
             'tokens': float(prompt + output)}
 

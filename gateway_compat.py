@@ -29,6 +29,10 @@ def check_gateway_interfaces() -> None:
     from litellm.types.router import RouterGeneralSettings
     from litellm.router_strategy.complexity_router.config import ComplexityRouterConfig
 
+    from litellm.integrations.custom_logger import CustomLogger
+    for name in ("async_pre_call_deployment_hook", "async_post_call_streaming_iterator_hook"):
+        _require(callable(getattr(CustomLogger, name, None)), "CustomLogger." + name)
+
     # Check basic routing only. Do not require optional context features that
     # may be absent from the image currently published as :latest.
     ComplexityRouterConfig(
@@ -81,6 +85,16 @@ def check_config(path: Path) -> None:
         native_policy = {key: value for key, value in policy.items() if key != "plugins"}
         ComplexityRouterConfig.model_validate(native_policy)
         count += 1
+    from litellm.types.router import RetryPolicy
+    policy = config.get("router_settings", {}).get("retry_policy", {})
+    fields = getattr(RetryPolicy, "model_fields", None) or getattr(RetryPolicy, "__fields__", {})
+    _require(not (set(policy) - set(fields)), "unsupported retry policy fields")
+    RetryPolicy(**policy)
+    if any((row.get("litellm_params") or {}).get("guardrail") == "headroom"
+           for row in config.get("guardrails", [])):
+        from importlib.util import find_spec
+        _require(find_spec("litellm.proxy.guardrails.guardrail_hooks.headroom") is not None,
+                 "installed image does not include the optional Headroom guardrail")
     _require(count > 0, "no auto-router aliases found")
     print(f"PASS: {count} generated router policies; credentials were not resolved")
 

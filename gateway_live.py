@@ -83,7 +83,7 @@ def prepare(revision, previous):
 
     path = revision_path(ROOT, revision)
     config, quotas = documents(path)
-    for section in ('general_settings', 'litellm_settings'):
+    for section in ('general_settings', 'litellm_settings', 'guardrails'):
         if config.get(section) != previous.config.get(section):
             raise ValueError(f'{section} changed: requires an explicit service deployment, not catalog refresh')
     if quotas.get('redis_prefix') != previous.quotas.get('redis_prefix'):

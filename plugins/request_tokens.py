@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import base64
+from contextvars import ContextVar
+import hashlib
 from io import BytesIO
 import json
 import math
@@ -122,16 +124,32 @@ def _project_content(value):
     return result, media_tokens
 
 
+_estimate_cache = ContextVar("gateway_input_estimate_cache", default=None)
+
+
+def begin_request_cache():
+    return _estimate_cache.set({})
+
+
+def end_request_cache(token):
+    _estimate_cache.reset(token)
+
+
 def input_tokens(request):
     projected, media_tokens = {}, 0
-    for key in ("messages", "input", "system"):
+    for key in ("messages", "input", "system", "instructions", "prompt"):
         projected[key], count = _project_content(request.get(key))
         media_tokens += count
-    for key in ("tools", "functions", "response_format", "output_config"):
+    for key in ("tools", "functions", "response_format", "output_config", "text"):
         if key in request:
             projected[key] = request[key]
     text = json.dumps(projected, ensure_ascii=False, default=str)
-    prompt = len(text.encode("utf-8"))
+    encoded = text.encode("utf-8")
+    cache = _estimate_cache.get()
+    fingerprint = (hashlib.sha256(encoded).digest(), media_tokens)
+    if cache is not None and fingerprint in cache:
+        return cache[fingerprint]
+    prompt = len(encoded)
     try:
         import litellm
         encoding = getattr(litellm, "encoding", None)
@@ -139,4 +157,9 @@ def input_tokens(request):
             prompt = math.ceil(len(encoding.encode(text, disallowed_special=())) * 1.1)
     except Exception:
         pass
-    return prompt + media_tokens + 64
+    result = prompt + media_tokens + 64
+    if cache is not None:
+        if len(cache) >= 4:
+            cache.clear()
+        cache[fingerprint] = result
+    return result
