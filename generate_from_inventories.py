@@ -1569,6 +1569,69 @@ def auto_router_entry(name: str, tiers: dict[str,list[str]], default: str, *, sm
                        "health_check_policy_reason": "synthetic router alias; physical deployments own provider health checks"}}
 
 
+def configure_context_window_fallbacks(config: dict[str, Any]) -> bool:
+    """Materialize native LiteLLM fallback configuration, not a request router.
+
+    Recomputed from the current inventory and declared routing pools. Physical
+    sources only escalate to a strictly larger known input ceiling; public
+    routers can recover through their entire declared pool. Largest first avoids
+    walking many small models for an already very large request. LiteLLM owns
+    token counting, admission, retries, provider calls and fallback execution.
+    """
+    settings = config["router_settings"]
+    capacities: dict[str, int] = {}
+    groups: dict[str, str] = {}
+    public_pools: dict[str, list[str]] = {}
+    for row in config["model_list"]:
+        name, params = row["model_name"], row["litellm_params"]
+        if params.get("model") == "auto_router/complexity_router":
+            tiers = params.get("complexity_router_config", {}).get("tiers", {})
+            public_pools[name] = list(dict.fromkeys(
+                family for values in tiers.values()
+                for family in (values if isinstance(values, list) else [values])
+                if isinstance(family, str)
+            ))
+            continue
+        info = row.get("model_info", {})
+        limits = [info.get(key) for key in ("max_input_tokens", "context_window_tokens")]
+        limits = [value for value in limits if type(value) is int and value > 0]
+        if limits:
+            # One fitting credential suffices; actual deployment admission is native.
+            capacities[name] = max(capacities.get(name, 0), min(limits))
+        groups[name] = info.get("family_group", "")
+
+    pools: dict[str, list[str]] = {}
+    for mapping in settings.get("fallbacks", []):
+        if isinstance(mapping, dict):
+            for source, targets in mapping.items():
+                if source in groups and isinstance(targets, list):
+                    pools[source] = targets
+    # Operator-defined native names can also have a generated public group.
+    for name, group in groups.items():
+        if name not in pools and group in public_pools:
+            pools[name] = public_pools[group]
+    pools.update(public_pools)
+
+    fallbacks = []
+    for source, universe in pools.items():
+        floor = 0 if source in public_pools else capacities.get(source, 0)
+        candidates = list(dict.fromkeys(
+            target for target in universe
+            if isinstance(target, str) and target != source
+            and capacities.get(target, 0) > floor
+        ))
+        # Stable ties retain the existing provider/priority order within a pool.
+        candidates.sort(key=lambda target: -capacities[target])
+        fallbacks.append({source: candidates})
+    changed = settings.get("context_window_fallbacks") != fallbacks
+    settings["context_window_fallbacks"] = fallbacks
+    required = max((len(targets) for row in fallbacks for targets in row.values()), default=0)
+    if settings.get("max_fallbacks", 0) < required:
+        settings["max_fallbacks"] = required
+        changed = True
+    return changed
+
+
 def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,Any],dict[str,Any]]:
     data=load_data(root); profiles=normalize_profiles(root,data); base_envs=parse_base_envs(base_config)
     tier_profiles={g:select_profiles(profiles,g) for g in PUBLIC_GROUPS}
@@ -1742,6 +1805,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
         "general_settings":{"master_key":"os.environ/LITELLM_MASTER_KEY","database_url":"os.environ/DATABASE_URL",
                             "max_parallel_requests":128,"global_max_parallel_requests":256},
     }
+    configure_context_window_fallbacks(config)
     from plugins.model_catalog import model_cards
     cards = model_cards(config)
     for row in public:

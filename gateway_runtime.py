@@ -170,7 +170,13 @@ def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
                 if key in policy:
                     del policy[key]
                     removed += 1
-        if removed:
+        # Persisted live catalogs outlive code deployments. Derive the same
+        # native fallback map as fresh generation from THIS revision's models,
+        # not the potentially older checked-in catalog. No provider refresh.
+        from generate_from_inventories import configure_context_window_fallbacks
+
+        recovery_changed = configure_context_window_fallbacks(config)
+        if removed or recovery_changed:
             with tempfile.TemporaryDirectory(prefix=".context-cleanup-", dir=root) as name:
                 stage = Path(name)
                 (stage / RUNTIME_FILES[0]).write_text(
@@ -178,7 +184,8 @@ def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
                               sort_keys=False, width=140), encoding="utf-8")
                 shutil.copy2(path / RUNTIME_FILES[1], stage / RUNTIME_FILES[1])
                 revision = stage_revision(stage, root)
-            print(f"Gateway startup removed {removed} retired context-policy settings; "
+            print(f"Gateway startup configured native context-window fallbacks "
+                  f"(removed {removed} retired context-policy settings); "
                   "existing model deployments and quota state retained", flush=True)
     if deployment or not (root / "current").exists():
         activate(root, revision)

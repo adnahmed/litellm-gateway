@@ -298,10 +298,13 @@ class RequestProfileCallback(CustomLogger):
                 for lane in (_load_config().get("lane_profiles") or {}).values()
             )
             if explicit_family:
-                data["disable_fallbacks"] = True
-                data["fallbacks"] = []
-                data["context_window_fallbacks"] = []
-                data["content_policy_fallbacks"] = []
+                # Prefer the explicitly requested family for ordinary calls, but
+                # let native context-window recovery use the declared larger pool.
+                # A caller/key's explicit disable_fallbacks still takes precedence.
+                if data.get("fallbacks") is None:
+                    data["fallbacks"] = []
+                if data.get("content_policy_fallbacks") is None:
+                    data["content_policy_fallbacks"] = []
             if data.get("fallbacks") is not None or (configured and (model in configured or model in public)):
                 # Auto Router resolves a public alias to a family only later.
                 # Filter the whole per-request map, not configured[public_alias]
@@ -316,6 +319,18 @@ class RequestProfileCallback(CustomLogger):
                 data["fallbacks"] = compatible_fallbacks(
                     source, _load_config(), _classify_body(data), allowed_families=allowed_families
                 )
+            # Apply the same region/signature and public-pool restrictions to
+            # native context fallbacks. Do not implement another dispatch loop.
+            context_source = data.get("context_window_fallbacks")
+            if context_source is None:
+                context_source = _configured_context_fallbacks()
+            allowed_context = public.get(model)
+            if allowed_context is None and model in configured:
+                allowed_context = frozenset([model, *configured[model]])
+            data["context_window_fallbacks"] = compatible_fallbacks(
+                context_source, _load_config(), _classify_body(data),
+                allowed_families=allowed_context,
+            )
             litellm_metadata = data.get("litellm_metadata")
             if isinstance(litellm_metadata, dict):
                 for name in (
@@ -386,6 +401,23 @@ def _configured_fallbacks() -> dict:
                 if isinstance(targets, list):
                     result[source] = list(dict.fromkeys(target for target in targets if isinstance(target, str)))
     return result
+
+
+@revision_cached
+def _configured_context_fallbacks() -> list:
+    import yaml
+
+    snapshot = current_revision()
+    if snapshot:
+        config = snapshot.config
+    else:
+        default = Path("/app/config.yaml")
+        path = Path(os.getenv("LITELLM_CONFIG_PATH") or (
+            default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml"
+        ))
+        config = yaml.load(path.read_text(encoding="utf-8"),
+                           Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+    return config.get("router_settings", {}).get("context_window_fallbacks") or []
 
 
 @revision_cached
