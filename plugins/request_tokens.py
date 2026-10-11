@@ -135,6 +135,19 @@ def end_request_cache(token):
     _estimate_cache.reset(token)
 
 
+class TokenizerUnavailableError(RuntimeError):
+    """Infrastructure failure; never pretend byte length is a token count."""
+
+
+def clamp_fallback_depth(value, configured=1):
+    """Native one-hop depth; caller/config zero still disables fallback."""
+    if value is None:
+        value = configured
+    if type(value) is not int or value < 0:
+        raise ValueError("max_fallbacks must be a non-negative integer")
+    return min(value, configured, 1)
+
+
 def input_tokens(request):
     projected, media_tokens = {}, 0
     for key in ("messages", "input", "system", "instructions", "prompt"):
@@ -149,14 +162,17 @@ def input_tokens(request):
     fingerprint = (hashlib.sha256(encoded).digest(), media_tokens)
     if cache is not None and fingerprint in cache:
         return cache[fingerprint]
-    prompt = len(encoded)
     try:
         import litellm
         encoding = getattr(litellm, "encoding", None)
-        if encoding is not None:
-            prompt = math.ceil(len(encoding.encode(text, disallowed_special=())) * 1.1)
-    except Exception:
-        pass
+        if encoding is None:
+            raise RuntimeError("LiteLLM did not expose its tokenizer")
+        prompt = math.ceil(len(encoding.encode(text, disallowed_special=())) * 1.1)
+    except Exception as exc:
+        raise TokenizerUnavailableError(
+            "Local tokenizer is unavailable. Rebuild/redeploy the cached-tokenizer images; "
+            "the gateway will not misclassify UTF-8 byte length as a context-window overflow."
+        ) from exc
     result = prompt + media_tokens + 64
     if cache is not None:
         if len(cache) >= 4:

@@ -14,6 +14,11 @@ RUN if python -m pip --version >/dev/null 2>&1; then \
         python -m pip install --no-cache-dir "socksio>=1.0,<2" "fastjsonschema>=2.19,<3"; \
     fi
 
+# Native token counting and the gateway estimator also need an offline cache.
+ENV TIKTOKEN_CACHE_DIR=/opt/gateway-tokenizers
+COPY scripts/tokenizer_cache.py /opt/gateway-tools/tokenizer_cache.py
+RUN python /opt/gateway-tools/tokenizer_cache.py warm
+
 # No source patches, patch tool, hashes, or version equality assertions.
 # Check the integration interfaces in the actual image selected by :latest.
 COPY gateway_compat.py /opt/gateway-compat/gateway_compat.py

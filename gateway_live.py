@@ -208,6 +208,8 @@ def install():
     @asynccontextmanager
     async def lifespan(app):
         async with original(app) as state:
+            from gateway_hook_order import configure_pre_call_order
+            configure_pre_call_order()
             revision = os.environ['GATEWAY_STARTUP_REVISION']
             config, quotas = documents(revision_path(ROOT, revision))
             if proxy.store_model_in_db:

@@ -104,12 +104,9 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
 
 
 def _routing_capacity_profile(profile):
-    # Headroom is a native pre-call guardrail. Callback ordering differs across
-    # LiteLLM images, so an ingress size annotation may precede compression.
-    # Defer INPUT-size rejection to native/physical predeployment admission in
-    # this explicit mode. Never defer output, region or signature constraints.
-    if os.getenv("GATEWAY_HEADROOM_ENABLED", "false").lower() in {"true", "1", "yes", "on"}:
-        return dataclasses.replace(profile, expected_input_tokens=None)
+    # Startup orders our native pre-call callback AFTER Headroom. Its annotation
+    # now describes the rewritten payload. Do not discard the input estimate
+    # merely because compression is enabled: that admitted impossible fallbacks.
     return profile
 
 
@@ -208,6 +205,8 @@ class RequestProfileCallback(CustomLogger):
     signals, then conservative inference is handled by the router itself.
     """
 
+    gateway_request_profiler = True
+
     def __init__(self) -> None:
         super().__init__()
 
@@ -227,6 +226,14 @@ class RequestProfileCallback(CustomLogger):
         Returning data also supports proxy versions that use the return value
         rather than relying solely on in-place mutation.
         """
+        from gateway_hook_order import assert_pre_call_order
+        try:
+            assert_pre_call_order(self)
+        except RuntimeError as exc:
+            from fastapi import HTTPException
+            raise HTTPException(status_code=503, detail={"error": {
+                "type": "gateway_configuration_error", "code": "compression_hook_order_invalid",
+                "message": str(exc)}}) from exc
         try:
             from plugins.request_contract import normalize_input_contract
 
@@ -318,6 +325,9 @@ class RequestProfileCallback(CustomLogger):
                 data["drop_params"] = False
             # Cache is module-owned (see helper), not recreated per request.
             configured = _configured_fallbacks()
+            from plugins.request_tokens import clamp_fallback_depth
+            data["max_fallbacks"] = clamp_fallback_depth(
+                data.get("max_fallbacks"), _configured_fallback_depth())
             model = str(data.get("model"))
             public = _configured_public_pools()
             explicit_family = any(
@@ -358,6 +368,11 @@ class RequestProfileCallback(CustomLogger):
                 context_source, _load_config(), profile,
                 allowed_families=allowed_context,
             )
+            if data.get("content_policy_fallbacks") is not None:
+                data["content_policy_fallbacks"] = compatible_fallbacks(
+                    data["content_policy_fallbacks"], _load_config(), profile,
+                    allowed_families=allowed_context,
+                )
             litellm_metadata = data.get("litellm_metadata")
             if isinstance(litellm_metadata, dict):
                 for name in (
@@ -375,6 +390,12 @@ class RequestProfileCallback(CustomLogger):
 
                     litellm_metadata["_applypilot_output_contract"] = deepcopy(contract)
         except Exception as exc:
+            from plugins.request_tokens import TokenizerUnavailableError
+            if isinstance(exc, TokenizerUnavailableError):
+                from fastapi import HTTPException
+                raise HTTPException(status_code=503, detail={"error": {
+                    "type": "gateway_configuration_error", "code": "tokenizer_unavailable",
+                    "message": str(exc)}}) from exc
             from litellm.exceptions import BadRequestError
 
             from plugins.provider_evidence import _redact
@@ -428,6 +449,22 @@ def _configured_fallbacks() -> dict:
                 if isinstance(targets, list):
                     result[source] = list(dict.fromkeys(target for target in targets if isinstance(target, str)))
     return result
+
+
+@revision_cached
+def _configured_fallback_depth() -> int:
+    import yaml
+    snapshot = current_revision()
+    if snapshot:
+        config = snapshot.config
+    else:
+        default = Path("/app/config.yaml")
+        path = Path(os.getenv("LITELLM_CONFIG_PATH") or (
+            default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml"))
+        config = yaml.load(path.read_text(encoding="utf-8"),
+                           Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+    from plugins.request_tokens import clamp_fallback_depth
+    return clamp_fallback_depth(config.get("router_settings", {}).get("max_fallbacks"), 1)
 
 
 @revision_cached
@@ -515,7 +552,15 @@ def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None):
     def targets(values):
         if not isinstance(values, list) or any(not isinstance(v, str) for v in values):
             raise ValueError("fallback targets must be family names")
-        return list(dict.fromkeys(v for v in values if eligible(v)))
+        # Filter BEFORE the slice: the first three catalog entries may all be
+        # too small or incompatible, while a later declared target can fit.
+        selected = []
+        for value in values:
+            if value not in selected and eligible(value):
+                selected.append(value)
+                if len(selected) == 3:
+                    break
+        return selected
 
     if all(isinstance(value, str) for value in fallbacks):
         return targets(fallbacks)

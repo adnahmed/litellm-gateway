@@ -3,6 +3,12 @@ import os
 from pathlib import Path
 import sys
 
+# A broken/masked image cache is an infrastructure error, not a prompt overflow.
+# Verification runs in an isolated process with networking forbidden.
+import subprocess
+subprocess.run([sys.executable, "/opt/gateway-tools/tokenizer_cache.py", "verify"],
+               check=True, timeout=70)
+
 from gateway_runtime import bootstrap, revision_path, write_json
 from gateway_compat import check_config, check_gateway_interfaces
 

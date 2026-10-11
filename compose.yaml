@@ -98,7 +98,7 @@ services:
     security_opt: ["no-new-privileges:true"]
 
   # Official LiteLLM Headroom pre-call compressor. Unpublished on the host.
-  # The LiteLLM service waits for its local TCP health check before startup.
+  # The LiteLLM service waits for a successful local compression request before startup.
   headroom:
     build:
       context: .
@@ -108,6 +108,7 @@ services:
     restart: unless-stopped
     environment:
       HEADROOM_TELEMETRY: "off"
+      TIKTOKEN_CACHE_DIR: /opt/gateway-tokenizers
       # The gateway connects from another container, not the sidecar loopback.
       HEADROOM_COMPRESS_ALLOW_REMOTE: "1"
       # User/system messages remain protected by default. Opting into their
@@ -115,11 +116,11 @@ services:
       HEADROOM_COMPRESS_USER_MESSAGES: "${HEADROOM_COMPRESS_USER_MESSAGES:-0}"
     expose: ["8787"]
     healthcheck:
-      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',8787),3); s.close()"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
-      start_period: 30s
+      test: ["CMD", "python", "/opt/gateway-tools/headroom_healthcheck.py"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 90s
     security_opt: ["no-new-privileges:true"]
 
   litellm:
@@ -170,6 +171,7 @@ services:
       EGRESS_ENABLED: "${EGRESS_ENABLED:-true}"
       EGRESS_PROVIDER_POLICY_FILE: /app/warp_egress/provider_regions.json
       LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      TIKTOKEN_CACHE_DIR: /opt/gateway-tokenizers
       PROVIDER_ERROR_DIRECTORY: /app/provider-errors
       # Headroom is on by default for all requests; set the flag false to opt out.
       GATEWAY_HEADROOM_ENABLED: "${GATEWAY_HEADROOM_ENABLED:-true}"

@@ -7,8 +7,9 @@ from plugins.request_limits import positive_int
 def configure_request_safety(config, quotas):
     """Bound retry multiplication without changing pools, credentials or history.
 
-    Do not size max_fallbacks from the catalog. Keep the complete fallback maps
-    so request-profile filtering can still find a fitting target later in them.
+    Keep full catalog candidates so post-compression request filtering can find
+    a fitting target. The request hook caps each resulting list at three targets.
+    Native depth is one: a failed alternate cannot start another catalog walk.
     """
     changed = False
 
@@ -22,7 +23,7 @@ def configure_request_safety(config, quotas):
     put(router, "enable_pre_call_checks", True)
     put(router, "enable_weighted_failover", False)
     put(router, "num_retries", min(int(router.get("num_retries", 1)), 1))
-    put(router, "max_fallbacks", min(int(router.get("max_fallbacks", 3)), 3))
+    put(router, "max_fallbacks", max(0, min(int(router.get("max_fallbacks", 1)), 1)))
     put(router, "stream_timeout", min(float(router.get("stream_timeout") or 60), 60))
     policy = router.setdefault("retry_policy", {})
     for name, ceiling in {

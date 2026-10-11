@@ -340242,7 +340242,7 @@ router_settings:
   redis_port: os.environ/REDIS_PORT
   redis_password: os.environ/REDIS_PASSWORD
   num_retries: 1
-  max_fallbacks: 3
+  max_fallbacks: 1
   timeout: 240
   retry_after: 1
   retry_policy:

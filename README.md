@@ -37,6 +37,11 @@ Do not rename state keys or fingerprint secrets as part of this upgrade.
 
 ## Compaction and stalled-request recovery
 
+For Headroom tokenizer DNS failures and oversized-request fallback storms,
+apply the [tokenizer-cache and fallback repair](docs/COMPACTION_CACHE_FIX.md).
+The single Compose build now bundles tokenizer assets, validates compression
+readiness, and filters fallback candidates after Headroom.
+
 See [gateway-only compaction recovery](docs/COMPACTION_RECOVERY.md) for the native
 retry/capacity changes, request deadlines, the default-on Headroom sidecar,
 deployment steps and validation limitations. Headroom protects user/system

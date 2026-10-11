@@ -6,6 +6,11 @@ RUN apt-get update \
     && apt-get purge -y build-essential \
     && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/*
-ENV HEADROOM_TELEMETRY=off
+# Resolve official tokenizer assets once while the image build has networking.
+# The immutable cache survives container recreation; it is not a /tmp cache.
+ENV HEADROOM_TELEMETRY=off \
+    TIKTOKEN_CACHE_DIR=/opt/gateway-tokenizers
+COPY scripts/tokenizer_cache.py scripts/headroom_healthcheck.py /opt/gateway-tools/
+RUN python /opt/gateway-tools/tokenizer_cache.py warm
 EXPOSE 8787
-CMD ["headroom", "proxy", "--host", "0.0.0.0", "--port", "8787"]
+CMD ["python", "/opt/gateway-tools/tokenizer_cache.py", "exec", "--", "headroom", "proxy", "--host", "0.0.0.0", "--port", "8787"]

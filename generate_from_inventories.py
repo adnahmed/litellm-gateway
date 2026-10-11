@@ -1626,8 +1626,9 @@ def configure_context_window_fallbacks(config: dict[str, Any]) -> bool:
         fallbacks.append({source: candidates})
     changed = settings.get("context_window_fallbacks") != fallbacks
     settings["context_window_fallbacks"] = fallbacks
-    # Catalog breadth is not a retry budget. Keep full candidate lists, but
-    # never enlarge the native max_fallbacks limit to enumerate the catalog.
+    # Keep full candidates for post-compression filtering. The request hook
+    # takes at most three eligible targets; native depth is capped at one.
+    # max_fallbacks alone does not bound every sibling in a long target list.
     return changed
 
 
@@ -1780,7 +1781,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
     for family in tier_lanes["agent-opportunistic"]:
         fallbacks.append({family: ordered_fallbacks(family, tier_lanes["agent-opportunistic"])})
         seen_fallback_families.add(family)
-    max_fallbacks = 3  # bounded native failover, independent of catalog size
+    max_fallbacks = 1  # one hop; request-profile admission caps the target list at three
 
     config={
         "model_list":[*public,*deployments],
