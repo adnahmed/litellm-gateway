@@ -581,7 +581,7 @@
       "top_p": 0.95,
       "top_k": 64,
       "stop_sequences": null,
-      "thinking": true,
+      "thinking": null,
       "thinking_config": null,
       "supported_generation_method_details": []
     },
@@ -714,7 +714,7 @@
       "top_p": 0.95,
       "top_k": 64,
       "stop_sequences": null,
-      "thinking": true,
+      "thinking": null,
       "thinking_config": null,
       "supported_generation_method_details": []
     },
@@ -999,6 +999,28 @@
       ],
       "temperature": 1,
       "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "gemini-nano-banana-2.1": {
+      "name": "models/gemini-nano-banana-2.1",
+      "base_model_id": null,
+      "version": "3.0",
+      "display_name": "Nano Banana 2.1",
+      "description": "Gemini Nano Banana 2.1.",
+      "input_token_limit": 65536,
+      "output_token_limit": 65536,
+      "supported_generation_methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 1,
       "top_p": 0.95,
       "top_k": 64,
       "stop_sequences": null,
@@ -1329,8 +1351,8 @@
     "The numeric limits below are bootstrap/community-observed values, not contractual limits. The updater can replace individual fields with values observed in your own Google 429 QuotaFailure payloads.",
     "RPD means requests per day. LiteLLM can use rpm/tpm for deployment routing/limits; it does not currently expose a normal deployment-level rpd setting."
   ],
-  "last_models_refresh": "2026-09-26T20:29:34+00:00",
-  "last_official_classification_refresh": "2026-09-26T20:29:34+00:00",
+  "last_models_refresh": "2026-10-10T10:10:12+00:00",
+  "last_official_classification_refresh": "2026-10-10T10:10:12+00:00",
   "last_quota_observation": null,
   "limit_semantics": {
     "capacity_estimates": null,
@@ -1596,7 +1618,7 @@
   "raw_source_responses": {
     "models": {
       "url": "https://generativelanguage.googleapis.com/v1beta/models",
-      "fetched_at": "2026-09-26T20:29:34+00:00",
+      "fetched_at": "2026-10-10T10:10:12+00:00",
       "body": [
         {
           "models": [
@@ -2002,6 +2024,24 @@
               "thinking": true
             },
             {
+              "name": "models/gemini-nano-banana-2.1",
+              "version": "3.0",
+              "displayName": "Nano Banana 2.1",
+              "description": "Gemini Nano Banana 2.1.",
+              "inputTokenLimit": 65536,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
               "name": "models/gemini-3.5-flash",
               "version": "3.5-flash-05-2026",
               "displayName": "Gemini 3.5 Flash",
@@ -2087,8 +2127,7 @@
               "temperature": 1,
               "topP": 0.95,
               "topK": 64,
-              "maxTemperature": 2,
-              "thinking": true
+              "maxTemperature": 2
             },
             {
               "name": "models/gemini-3.6-flash",
@@ -2210,8 +2249,7 @@
               "temperature": 1,
               "topP": 0.95,
               "topK": 64,
-              "maxTemperature": 2,
-              "thinking": true
+              "maxTemperature": 2
             },
             {
               "name": "models/gemini-3.8-flash-tts",
@@ -3127,6 +3165,12 @@
       "top_k": null,
       "max_temperature": null
     },
+    "gemini-nano-banana-2.1": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
     "gemini-omni-1.1-flash": {
       "temperature": 1,
       "top_p": null,
@@ -3213,18 +3257,17 @@
     "gemini-3.1-flash-lite",
     "gemini-3.1-flash-lite-image",
     "gemini-3.1-flash-lite-preview",
-    "gemini-3.1-flash-tts-preview",
     "gemini-3.1-pro-preview",
     "gemini-3.1-pro-preview-customtools",
     "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
-    "gemini-3.5-transcribe",
     "gemini-3.6-flash",
     "gemini-3.7-flash",
     "gemini-3.8-flash",
     "gemini-3.8-live-extended-thinking",
     "gemini-flash-latest",
     "gemini-flash-lite-latest",
+    "gemini-nano-banana-2.1",
     "gemini-omni-1.1-flash",
     "gemini-omni-flash-preview",
     "gemini-pro-latest",

@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
   "verified_on": "2026-08-28",
-  "last_refresh_utc": "2026-10-06T23:05:02+00:00",
+  "last_refresh_utc": "2026-10-10T10:10:16+00:00",
   "purpose": "Mistral Free-mode model inventory + organization-specific completion limits for LiteLLM",
   "provider": {
     "name": "Mistral AI",
@@ -5387,14 +5387,14 @@
   "raw_source_responses": {
     "models": {
       "url": "https://api.mistral.ai/v1/models",
-      "fetched_at": "2026-10-06T23:05:02+00:00",
+      "fetched_at": "2026-10-10T10:10:16+00:00",
       "body": {
         "object": "list",
         "data": [
           {
             "id": "codestral-2508",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5429,7 +5429,7 @@
           {
             "id": "codestral-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5464,7 +5464,7 @@
           {
             "id": "mistral-code-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5499,7 +5499,7 @@
           {
             "id": "mistral-code-fim-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5532,215 +5532,9 @@
             "type": "base"
           },
           {
-            "id": "mistral-small-2603",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": true,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "mistral-small-2603",
-            "description": "Mistral Small 4.",
-            "max_context_length": 262144,
-            "aliases": [
-              "mistral-small-latest",
-              "mistral-vibe-cli-fast",
-              "magistral-small-latest"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.3,
-            "billing_model_name": "mistral-small-2603",
-            "type": "base"
-          },
-          {
-            "id": "mistral-small-latest",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": true,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "mistral-small-2603",
-            "description": "Mistral Small 4.",
-            "max_context_length": 262144,
-            "aliases": [
-              "mistral-small-2603",
-              "mistral-vibe-cli-fast",
-              "magistral-small-latest"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.3,
-            "billing_model_name": "mistral-small-2603",
-            "type": "base"
-          },
-          {
-            "id": "mistral-vibe-cli-fast",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": true,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "mistral-small-2603",
-            "description": "Mistral Small 4.",
-            "max_context_length": 262144,
-            "aliases": [
-              "mistral-small-2603",
-              "mistral-small-latest",
-              "magistral-small-latest"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.3,
-            "billing_model_name": "mistral-small-2603",
-            "type": "base"
-          },
-          {
-            "id": "magistral-small-latest",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": true,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "mistral-small-2603",
-            "description": "Mistral Small 4.",
-            "max_context_length": 262144,
-            "aliases": [
-              "mistral-small-2603",
-              "mistral-small-latest",
-              "mistral-vibe-cli-fast"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.3,
-            "billing_model_name": "mistral-small-2603",
-            "type": "base"
-          },
-          {
-            "id": "voxtral-small-2507",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": false,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": false,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": true,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "voxtral-small-2507",
-            "description": "A small audio understanding model released in July 2025",
-            "max_context_length": 32768,
-            "aliases": [
-              "voxtral-small-latest"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.2,
-            "billing_model_name": "voxtral-small-2507",
-            "type": "base"
-          },
-          {
-            "id": "voxtral-small-latest",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": false,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": false,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": true,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "voxtral-small-2507",
-            "description": "A small audio understanding model released in July 2025",
-            "max_context_length": 32768,
-            "aliases": [
-              "voxtral-small-2507"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.2,
-            "billing_model_name": "voxtral-small-2507",
-            "type": "base"
-          },
-          {
             "id": "labs-leanstral-1-5-1",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5773,7 +5567,7 @@
           {
             "id": "labs-leanstral-1-5",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5804,141 +5598,9 @@
             "type": "base"
           },
           {
-            "id": "ministral-3b-2512",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": false,
-              "completion_fim": false,
-              "fine_tuning": true,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "ministral-3b-2512",
-            "description": "Ministral 3 (a.k.a. Tinystral) 3B Instruct.",
-            "max_context_length": 131072,
-            "aliases": [
-              "ministral-3b-latest"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.3,
-            "billing_model_name": "ministral-3b-2512",
-            "type": "base"
-          },
-          {
-            "id": "ministral-3b-latest",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": false,
-              "completion_fim": false,
-              "fine_tuning": true,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "ministral-3b-2512",
-            "description": "Ministral 3 (a.k.a. Tinystral) 3B Instruct.",
-            "max_context_length": 131072,
-            "aliases": [
-              "ministral-3b-2512"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.3,
-            "billing_model_name": "ministral-3b-2512",
-            "type": "base"
-          },
-          {
-            "id": "ministral-8b-2512",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": false,
-              "completion_fim": false,
-              "fine_tuning": true,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "ministral-8b-2512",
-            "description": "Ministral 3 (a.k.a. Tinystral) 8B Instruct.",
-            "max_context_length": 262144,
-            "aliases": [
-              "ministral-8b-latest"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.3,
-            "billing_model_name": "ministral-8b-2512",
-            "type": "base"
-          },
-          {
-            "id": "ministral-8b-latest",
-            "object": "model",
-            "created": 1791327902,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": false,
-              "completion_fim": false,
-              "fine_tuning": true,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "ministral-8b-2512",
-            "description": "Ministral 3 (a.k.a. Tinystral) 8B Instruct.",
-            "max_context_length": 262144,
-            "aliases": [
-              "ministral-8b-2512"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.3,
-            "billing_model_name": "ministral-8b-2512",
-            "type": "base"
-          },
-          {
             "id": "ministral-14b-2512",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5971,7 +5633,7 @@
           {
             "id": "ministral-14b-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6002,9 +5664,141 @@
             "type": "base"
           },
           {
+            "id": "ministral-3b-2512",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": true,
+              "vision": true,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "ministral-3b-2512",
+            "description": "Ministral 3 (a.k.a. Tinystral) 3B Instruct.",
+            "max_context_length": 131072,
+            "aliases": [
+              "ministral-3b-latest"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.3,
+            "billing_model_name": "ministral-3b-2512",
+            "type": "base"
+          },
+          {
+            "id": "ministral-3b-latest",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": true,
+              "vision": true,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "ministral-3b-2512",
+            "description": "Ministral 3 (a.k.a. Tinystral) 3B Instruct.",
+            "max_context_length": 131072,
+            "aliases": [
+              "ministral-3b-2512"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.3,
+            "billing_model_name": "ministral-3b-2512",
+            "type": "base"
+          },
+          {
+            "id": "ministral-8b-2512",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": true,
+              "vision": true,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "ministral-8b-2512",
+            "description": "Ministral 3 (a.k.a. Tinystral) 8B Instruct.",
+            "max_context_length": 262144,
+            "aliases": [
+              "ministral-8b-latest"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.3,
+            "billing_model_name": "ministral-8b-2512",
+            "type": "base"
+          },
+          {
+            "id": "ministral-8b-latest",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": true,
+              "vision": true,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "ministral-8b-2512",
+            "description": "Ministral 3 (a.k.a. Tinystral) 8B Instruct.",
+            "max_context_length": 262144,
+            "aliases": [
+              "ministral-8b-2512"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.3,
+            "billing_model_name": "ministral-8b-2512",
+            "type": "base"
+          },
+          {
             "id": "mistral-medium-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6044,7 +5838,7 @@
           {
             "id": "mistral-medium",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6084,7 +5878,7 @@
           {
             "id": "mistral-medium-3-5",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6124,7 +5918,7 @@
           {
             "id": "mistral-medium-3.5",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6164,7 +5958,7 @@
           {
             "id": "mistral-medium-3",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6204,7 +5998,7 @@
           {
             "id": "mistral-medium-2604",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6244,7 +6038,7 @@
           {
             "id": "mistral-vibe-cli-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6284,7 +6078,7 @@
           {
             "id": "mistral-vibe-cli-with-tools",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6324,7 +6118,7 @@
           {
             "id": "magistral-medium-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6362,17 +6156,17 @@
             "type": "base"
           },
           {
-            "id": "mistral-embed-2312",
+            "id": "mistral-small-2603",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
-              "completion_chat": false,
-              "function_calling": false,
-              "reasoning": false,
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": true,
               "completion_fim": false,
               "fine_tuning": false,
-              "vision": false,
+              "vision": true,
               "ocr": false,
               "classification": false,
               "moderation": false,
@@ -6382,30 +6176,32 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "mistral-embed-2312",
-            "description": "Official mistral-embed-2312 Mistral AI model",
-            "max_context_length": 8192,
+            "name": "mistral-small-2603",
+            "description": "Mistral Small 4.",
+            "max_context_length": 262144,
             "aliases": [
-              "mistral-embed"
+              "mistral-small-latest",
+              "mistral-vibe-cli-fast",
+              "magistral-small-latest"
             ],
             "deprecation": null,
             "deprecation_replacement_model": null,
-            "default_model_temperature": null,
-            "billing_model_name": "mistral-embed",
+            "default_model_temperature": 0.3,
+            "billing_model_name": "mistral-small-2603",
             "type": "base"
           },
           {
-            "id": "mistral-embed",
+            "id": "mistral-small-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
-              "completion_chat": false,
-              "function_calling": false,
-              "reasoning": false,
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": true,
               "completion_fim": false,
               "fine_tuning": false,
-              "vision": false,
+              "vision": true,
               "ocr": false,
               "classification": false,
               "moderation": false,
@@ -6415,22 +6211,160 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "mistral-embed-2312",
-            "description": "Official mistral-embed-2312 Mistral AI model",
-            "max_context_length": 8192,
+            "name": "mistral-small-2603",
+            "description": "Mistral Small 4.",
+            "max_context_length": 262144,
             "aliases": [
-              "mistral-embed-2312"
+              "mistral-small-2603",
+              "mistral-vibe-cli-fast",
+              "magistral-small-latest"
             ],
             "deprecation": null,
             "deprecation_replacement_model": null,
-            "default_model_temperature": null,
-            "billing_model_name": "mistral-embed",
+            "default_model_temperature": 0.3,
+            "billing_model_name": "mistral-small-2603",
+            "type": "base"
+          },
+          {
+            "id": "mistral-vibe-cli-fast",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": true,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": true,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "mistral-small-2603",
+            "description": "Mistral Small 4.",
+            "max_context_length": 262144,
+            "aliases": [
+              "mistral-small-2603",
+              "mistral-small-latest",
+              "magistral-small-latest"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.3,
+            "billing_model_name": "mistral-small-2603",
+            "type": "base"
+          },
+          {
+            "id": "magistral-small-latest",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": true,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": true,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "mistral-small-2603",
+            "description": "Mistral Small 4.",
+            "max_context_length": 262144,
+            "aliases": [
+              "mistral-small-2603",
+              "mistral-small-latest",
+              "mistral-vibe-cli-fast"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.3,
+            "billing_model_name": "mistral-small-2603",
+            "type": "base"
+          },
+          {
+            "id": "voxtral-small-2507",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": true,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "voxtral-small-2507",
+            "description": "A small audio understanding model released in July 2025",
+            "max_context_length": 32768,
+            "aliases": [
+              "voxtral-small-latest"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.2,
+            "billing_model_name": "voxtral-small-2507",
+            "type": "base"
+          },
+          {
+            "id": "voxtral-small-latest",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": true,
+              "function_calling": true,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": true,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "voxtral-small-2507",
+            "description": "A small audio understanding model released in July 2025",
+            "max_context_length": 32768,
+            "aliases": [
+              "voxtral-small-2507"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.2,
+            "billing_model_name": "voxtral-small-2507",
             "type": "base"
           },
           {
             "id": "codestral-embed",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6463,7 +6397,7 @@
           {
             "id": "codestral-embed-2505",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6494,9 +6428,75 @@
             "type": "base"
           },
           {
+            "id": "mistral-embed-2312",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "mistral-embed-2312",
+            "description": "Official mistral-embed-2312 Mistral AI model",
+            "max_context_length": 8192,
+            "aliases": [
+              "mistral-embed"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": null,
+            "billing_model_name": "mistral-embed",
+            "type": "base"
+          },
+          {
+            "id": "mistral-embed",
+            "object": "model",
+            "created": 1791627015,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "mistral-embed-2312",
+            "description": "Official mistral-embed-2312 Mistral AI model",
+            "max_context_length": 8192,
+            "aliases": [
+              "mistral-embed-2312"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": null,
+            "billing_model_name": "mistral-embed",
+            "type": "base"
+          },
+          {
             "id": "mistral-moderation-2603",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6527,7 +6527,7 @@
           {
             "id": "mistral-ocr-2512",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6561,7 +6561,7 @@
           {
             "id": "mistral-ocr-3-0",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6595,7 +6595,7 @@
           {
             "id": "mistral-ocr-3",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6629,7 +6629,7 @@
           {
             "id": "mistral-ocr-4-0",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6660,7 +6660,7 @@
           {
             "id": "mistral-ocr-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6694,7 +6694,7 @@
           {
             "id": "mistral-ocr-4",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6728,7 +6728,7 @@
           {
             "id": "mistral-ocr-4-1",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6762,7 +6762,7 @@
           {
             "id": "voxtral-mini-2602",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6795,7 +6795,7 @@
           {
             "id": "voxtral-mini-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6828,7 +6828,7 @@
           {
             "id": "voxtral-mini-transcribe-realtime-2602",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6862,7 +6862,7 @@
           {
             "id": "voxtral-mini-realtime-2602",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6896,7 +6896,7 @@
           {
             "id": "voxtral-mini-realtime-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6930,7 +6930,7 @@
           {
             "id": "voxtral-mini-tts-2603",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6963,7 +6963,7 @@
           {
             "id": "voxtral-mini-tts-latest",
             "object": "model",
-            "created": 1791327902,
+            "created": 1791627015,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
