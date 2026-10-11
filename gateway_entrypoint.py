@@ -4,10 +4,15 @@ from pathlib import Path
 import sys
 
 from gateway_runtime import bootstrap, revision_path, write_json
+from gateway_compat import check_config, check_gateway_interfaces
+
+# Fail before publishing a revision if a future :latest changes required APIs.
+check_gateway_interfaces()
 
 root = Path(os.getenv('GATEWAY_RUNTIME_DIR', '/gateway'))
 revision = bootstrap(Path('/app/gateway-source'), root, deployment=True)
 path = revision_path(root, revision)
+check_config(path / "litellm.yaml")
 os.environ['GATEWAY_STARTUP_REVISION'] = revision
 os.environ['PROVIDER_QUOTA_CONFIG'] = str(path / 'provider_quotas.generated.json')
 os.environ['LITELLM_CONFIG_PATH'] = str(path / 'litellm.yaml')

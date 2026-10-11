@@ -146,6 +146,40 @@ def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
             revision = stage_revision(source, root)
             print(f"Gateway startup replacing revision {previous} with {revision}: "
                   + ", ".join(changed), flush=True)
+    if deployment:
+        # Remove only the optional context fields introduced by the previous
+        # :latest migration. Saved snapshots can outlive the image/config edit.
+        # Keep every other setting and stage a new immutable revision; never
+        # rewrite an old snapshot or change inventory, quota or proxy identities.
+        path = revision_path(root, revision)
+        config, _ = documents(path)
+        retired_fields = (
+            "enable_context_window_escalation",
+            "context_window_escalation_buffer",
+            "context_compaction",
+        )
+        removed = 0
+        for row in config["model_list"]:
+            params = row.get("litellm_params", {})
+            if params.get("model") != "auto_router/complexity_router":
+                continue
+            policy = params.get("complexity_router_config")
+            if not isinstance(policy, dict):
+                continue
+            for key in retired_fields:
+                if key in policy:
+                    del policy[key]
+                    removed += 1
+        if removed:
+            with tempfile.TemporaryDirectory(prefix=".context-cleanup-", dir=root) as name:
+                stage = Path(name)
+                (stage / RUNTIME_FILES[0]).write_text(
+                    yaml.dump(config, Dumper=getattr(yaml, "CSafeDumper", yaml.SafeDumper),
+                              sort_keys=False, width=140), encoding="utf-8")
+                shutil.copy2(path / RUNTIME_FILES[1], stage / RUNTIME_FILES[1])
+                revision = stage_revision(stage, root)
+            print(f"Gateway startup removed {removed} retired context-policy settings; "
+                  "existing model deployments and quota state retained", flush=True)
     if deployment or not (root / "current").exists():
         activate(root, revision)
     return revision

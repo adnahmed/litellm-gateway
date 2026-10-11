@@ -1,3 +1,5 @@
+# RETIRED CLOUDFLARE-WARP OVERLAY: not used by compose.yaml.
+# Existing generic proxy deployments must not enable this overlay.
 # Compose overlay for the existing Dockerized LiteLLM stack.
 # Run together with your existing compose file, e.g.:
 #   docker compose -f docker-compose.yml -f docker-compose.warp-egress.yml up -d
@@ -19,7 +21,6 @@ services:
       WARP_EGRESS_FAIL_OPEN: "${WARP_EGRESS_FAIL_OPEN:-false}"
       WARP_EGRESS_FAILURE_THRESHOLD: "${WARP_EGRESS_FAILURE_THRESHOLD:-3}"
       WARP_EGRESS_REQUIRE_UNIQUE_EXIT: "${WARP_EGRESS_REQUIRE_UNIQUE_EXIT:-true}"
-      WARP_EGRESS_STRICT_LITELLM_VERSION: "${WARP_EGRESS_STRICT_LITELLM_VERSION:-true}"
       WARP_EGRESS_MANAGER_URL: "http://warp-egress-manager:8088"
       # WARP_EGRESS_FINGERPRINT_SECRET and WARP_EGRESS_ADMIN_TOKEN come from
       # the base compose file's env_file (.env). They are NOT re-mapped here

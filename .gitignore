@@ -28,3 +28,6 @@ build/
 **/.opencode/
 .DS_Store
 Thumbs.db
+
+# Local resolution is not the upstream container runtime contract.
+/uv.lock

@@ -52,7 +52,7 @@ def _metric(metric_cls: Any, name: str, documentation: str, labels: list[str] | 
 
 
 _LEASE_HITS = _metric(Counter, "warp_credential_lease_hits_total", "Verified egress credential lease selections")
-_PROVIDER_429 = _metric(Counter, "warp_provider_429_total", "Provider 429 responses observed without WARP rotation", ["provider"])
+_PROVIDER_429 = _metric(Counter, "warp_provider_429_total", "Provider 429 responses observed without proxy rotation", ["provider"])
 _TRANSPORT_FAILURES = _metric(Counter, "warp_transport_errors_total", "Verified egress transport failures", ["type"])
 _ACTIVE = _metric(Gauge, "warp_egress_enabled", "Whether credential-affine verified egress is enabled")
 

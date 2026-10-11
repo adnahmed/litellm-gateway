@@ -1,5 +1,5 @@
 # GENERATED from supplied provider JSON inventories.
-# Target: LiteLLM stable v1.98.0.
+# Target: unmodified upstream LiteLLM :latest.
 # Monitoring: Prometheus + selective background health checks + catalog-change callback.
 # Every repeated key is an independent account/org/project AND independent network/IP scope.
 # Do not hand-edit generated lane metadata; change the inventories/operator policy or generator instead.

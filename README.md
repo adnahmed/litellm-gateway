@@ -15,7 +15,8 @@ the gateway does not require ApplyPilot's Python package or application database
    docker compose -f compose.yaml up -d
    ```
 
-   Build the pinned images when setting up a host without the existing images.
+   Build with `docker compose -f compose.yaml build --pull litellm` before
+   starting or explicitly updating the gateway. LiteLLM tracks upstream `:latest`.
    The gateway listens on `http://127.0.0.1:4000`; Prometheus uses port `9090`
    and Grafana uses port `3000`.
 3. Inspect status:
@@ -23,6 +24,15 @@ the gateway does not require ApplyPilot's Python package or application database
    ```powershell
    docker compose -f compose.yaml ps
    ```
+
+## Upstream runtime and proxy routing
+
+See [the latest-image migration guide](docs/UPSTREAM_LATEST.md). The four old
+LiteLLM source patches have been retired. The request-scoped proxy adapter and
+live revision adapter remain gateway integrations, not upstream source forks.
+`warp_egress/`, legacy `WARP_EGRESS_*` secrets, and Redis prefixes are compatibility
+names; the default stack uses generic sing-box/proxy egress, not Cloudflare WARP.
+Do not rename state keys or fingerprint secrets as part of this upgrade.
 
 ## Configure providers
 
@@ -42,7 +52,8 @@ require an explicit deployment.
 - Repository root: Compose, Dockerfiles, gateway entry points, and generated config.
 - `providers/`: provider updaters, inventories, and custom-provider JSON.
 - `plugins/`, `warp_egress/`, `vpngate_egress/`: runtime and egress packages.
-- `patches/`, `monitoring/`, `scripts/`, `workers/`: deployment support.
+- `monitoring/`, `scripts/`, `workers/`: deployment support.
+- `gateway_compat.py`: version-independent checks for the upstream integration.
 - `docs/`: operator documentation only.
 - `runtime/`: ignored local evidence, controls, and accounting state.
 

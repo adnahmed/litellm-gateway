@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import inspect
 import os
 import threading
 from typing import Any
@@ -38,12 +39,47 @@ def _guard_default(client, *, asynchronous: bool):
 
 
 
-def _strict_version_enabled() -> bool:
-    return os.getenv("WARP_EGRESS_STRICT_LITELLM_VERSION", "true").lower() in {"1", "true", "yes", "on"}
+def validate_transport_contract() -> None:
+    """Check required interfaces, never an upstream version or source hash.
+
+    This is a compatibility check, not proof that every future upstream release
+    has identical networking semantics. Refuse incompatible handler shapes rather
+    than silently disabling verified proxy routing.
+    """
+    import httpx
+    from litellm.llms.custom_httpx import http_handler as hh
+
+    def require(ok: bool, label: str) -> None:
+        if not ok:
+            raise RuntimeError("Incompatible LiteLLM proxy-egress interface: " + label)
+
+    for class_name in ("AsyncHTTPHandler", "HTTPHandler"):
+        cls = getattr(hh, class_name, None)
+        require(cls is not None, class_name)
+        prop = inspect.getattr_static(cls, "client", None)
+        require(isinstance(prop, property) and prop.fget is not None and prop.fset is not None,
+                class_name + ".client must be a readable/writable property")
+        for method in ("create_client", "close"):
+            require(callable(getattr(cls, method, None)), class_name + "." + method)
+    require(inspect.iscoroutinefunction(hh.AsyncHTTPHandler.close), "async close")
+    require(not inspect.iscoroutinefunction(hh.HTTPHandler.close), "sync close")
+    for name in ("get_ssl_configuration", "get_default_headers", "blocked_cookie_jar"):
+        require(callable(getattr(hh, name, None)), name)
+    require(hasattr(hh, "_DEFAULT_TIMEOUT"), "default timeout")
+    try:
+        inspect.signature(hh.AsyncHTTPHandler.create_client).bind(
+            None, timeout=None, event_hooks=None, ssl_verify=None, shared_session=None)
+        inspect.signature(hh.HTTPHandler.create_client).bind(None)
+        for cls in (httpx.Client, httpx.AsyncClient):
+            inspect.signature(cls).bind(proxy="http://127.0.0.1:9", trust_env=False,
+                                      event_hooks={}, timeout=1, verify=True, cert=None,
+                                      headers={}, cookies=None, follow_redirects=True)
+    except (TypeError, ValueError) as exc:
+        raise RuntimeError("Incompatible LiteLLM/httpx proxy-client signature") from exc
 
 
 def install_transport_patch() -> None:
-    """Install a request-scoped proxy shim into LiteLLM 1.98.0 HTTP handlers.
+    """Install a backend-neutral request-scoped HTTP/SOCKS proxy adapter.
 
     The patch is runtime-only: no LiteLLM source files are replaced. It swaps the handler's
     `client` property based on a ContextVar set after deployment selection. This covers the
@@ -58,19 +94,9 @@ def install_transport_patch() -> None:
     import litellm
     from litellm.llms.custom_httpx import http_handler as hh
 
-    installed_version = getattr(litellm, "__version__", None)
-    if installed_version is None:
-        try:
-            from litellm._version import version as installed_version  # type: ignore
-        except Exception:
-            installed_version = "unknown"
-
-    if str(installed_version) != "1.98.0" and _strict_version_enabled():
-        raise RuntimeError(
-            f"litellm-warp-egress transport shim was validated for LiteLLM 1.98.0, "
-            f"but {installed_version!r} is installed. Set WARP_EGRESS_STRICT_LITELLM_VERSION=false "
-            "only after running the bundled transport compatibility tests."
-        )
+    # Check both handler classes before changing either one. The deprecated
+    # WARP_EGRESS_STRICT_LITELLM_VERSION setting is deliberately not consulted.
+    validate_transport_contract()
 
     AsyncHTTPHandler = hh.AsyncHTTPHandler
     HTTPHandler = hh.HTTPHandler
@@ -96,7 +122,7 @@ def install_transport_patch() -> None:
             cert=cert,
             headers=hh.get_default_headers(),
             cookies=hh.blocked_cookie_jar(),
-            follow_redirects=True,
+            follow_redirects=getattr(self, "follow_redirects", True),
         )
 
     def async_client_getter(self: Any):
@@ -125,7 +151,9 @@ def install_transport_patch() -> None:
     def patched_async_create_client(self: Any, timeout: Any, event_hooks: Any, ssl_verify: Any = None, shared_session: Any = None):
         ctx = current_egress.get()
         if ctx is None:
-            return _guard_default(original_async_create_client(self, timeout, event_hooks, ssl_verify, shared_session), asynchronous=True)
+            return _guard_default(original_async_create_client(
+                self, timeout=timeout, event_hooks=event_hooks,
+                ssl_verify=ssl_verify, shared_session=shared_session), asynchronous=True)
         # Retry paths call create_client() and close the returned one immediately, so this must
         # be a fresh proxied client rather than one of the cached steady-state clients.
         return _new_async_proxy_client(self, ctx.proxy_url, timeout=timeout, event_hooks=event_hooks)
@@ -160,7 +188,7 @@ def install_transport_patch() -> None:
             cert=cert,
             headers=default_headers,
             cookies=hh.blocked_cookie_jar(),
-            follow_redirects=True,
+            follow_redirects=getattr(self, "follow_redirects", True),
         )
 
     def sync_client_getter(self: Any):
@@ -206,3 +234,6 @@ def install_transport_patch() -> None:
     HTTPHandler.close = patched_sync_close  # type: ignore[assignment]
 
     _PATCHED = True
+
+# Backend-neutral spelling; the original name remains an import compatibility alias.
+install_proxy_transport = install_transport_patch

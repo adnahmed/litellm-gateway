@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "litellm-warp-egress"
 version = "1.1.0"
-description = "Per-model outbound proxy (SOCKS5/HTTP) egress for LiteLLM Proxy via credential-affine WARP routing"
+description = "Credential-affine outbound HTTP/SOCKS proxy routing for LiteLLM"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "litellm-proxy contributors" }]
-keywords = ["litellm", "proxy", "warp", "egress", "socks5", "outbound-proxy"]
+keywords = ["litellm", "proxy", "egress", "socks5", "outbound-proxy"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-proxy = ["litellm[proxy]>=1.98.0,<1.99"]
+proxy = ["litellm[proxy]"]
 manager = [
     "redis>=5,<7",
     "fastapi>=0.110,<1",

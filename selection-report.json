@@ -82050,7 +82050,7 @@
     "model_registry_duplicated": false,
     "provider_429_rotates_egress": false,
     "sticky_per_credential": true,
-    "target_litellm": "1.98.0",
+    "target_litellm": "latest",
     "transport_hook": "plugins.egress.egress_callback"
   },
   "schema_version": 2,
@@ -82067,7 +82067,7 @@
     "trial_in_smart_agent": false
   },
   "source_root": "providers",
-  "target_litellm": "1.98.0 stable",
+  "target_litellm": "latest",
   "text_task_exclusions": [
     {
       "model_id": "@cf/meta/llama-guard-3-8b",

@@ -1771,7 +1771,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
                                          'definition_sha256': hashlib.sha256(json.dumps(definition, sort_keys=True).encode()).hexdigest()}
     all_inventory_providers = sorted(data)
     report={
-        "schema_version":2,"target_litellm":"1.98.0 stable","source_root":str(root),
+        "schema_version":2,"target_litellm":"latest","source_root":str(root),
         "inventory_sources": source_manifest,
         "selection_policy":{"source_of_truth":"provider JSON inventories + gemini_lane_config operator policy",
             "trial_in_smart_agent":False,"semantic_cache":False,"background_health_checks":"selective-monitoring-only",
@@ -1916,7 +1916,7 @@ def apply_monitoring_policy(config: dict[str, Any], quotas: dict[str, Any], repo
         "gemini_region_policy": "warp_egress/gemini_regions.json",
         "gemini_region_evidence": "two HTTPS reflectors through the exact proxy; fresh country and IP agreement",
         "gemini_unverified_exit_fail_open": False,
-        "target_litellm": "1.98.0",
+        "target_litellm": "latest",
     }
 
     # --- Safety assertion: agent-structured-fast must have ≥ 2 verified json_schema families ---
@@ -1953,10 +1953,14 @@ def apply_monitoring_policy(config: dict[str, Any], quotas: dict[str, Any], repo
 
 def env_example(config: dict[str,Any]) -> str:
     text=yaml.safe_dump(config,sort_keys=False); envs=sorted(set(re.findall(r"os\.environ/([A-Z0-9_]+)",text)))
-    extras=["PROVIDER_QUOTA_CONFIG=/app/provider_quotas.generated.json","PROVIDER_CHANGE_PREFIX=litellm:catalog_change","PROVIDER_CHANGE_WINDOW_SECONDS=900","PROVIDER_CHANGE_STATE_TTL_SECONDS=604800","REDIS_URL=","REDIS_DB=0","# Credential-affine verified egress (required for Gemini):","EGRESS_ENABLED=true","EGRESS_ALLOWED_BACKENDS=singbox,raw_proxy,openvpn","WARP_EGRESS_REDIS_URL=redis://redis:6379/0","WARP_EGRESS_REDIS_PREFIX=litellm:warp_egress:v1","WARP_EGRESS_FINGERPRINT_SECRET=","WARP_EGRESS_ADMIN_TOKEN=","WARP_EGRESS_FAIL_OPEN=false","WARP_EGRESS_FAILURE_THRESHOLD=3","WARP_EGRESS_STRICT_LITELLM_VERSION=true","WARP_EGRESS_HEALTH_INTERVAL_SECONDS=30","WARP_EGRESS_REQUIRE_UNIQUE_EXIT=true","WARP_EGRESS_EXTERNAL_IP_URL=https://ifconfig.co/json","WARP_EGRESS_REQUIRE_EXTERNAL_IP=true","WARP_EGRESS_EXTERNAL_VERIFY_INTERVAL_SECONDS=300","# Multi-source egress pool capacity (VPNGate/raw-proxy pool). Leave commented","# to derive from EGRESS_LITELLM_CONFIG credentials; uncomment to override.","# EGRESS_LITELLM_CONFIG=/app/config.yaml","# EGRESS_TARGET_UNIQUE_EXITS=120","# EGRESS_DESIRED_HEALTHY_EXITS=144","# EGRESS_CANDIDATE_WORKERS=220","# Optional built-in LiteLLM alerting:","# SLACK_WEBHOOK_URL=","# ALERTING_WEBHOOK_URL=","# GRAFANA_ADMIN_PASSWORD="]
+    extras=["PROVIDER_QUOTA_CONFIG=/app/provider_quotas.generated.json","PROVIDER_CHANGE_PREFIX=litellm:catalog_change","PROVIDER_CHANGE_WINDOW_SECONDS=900","PROVIDER_CHANGE_STATE_TTL_SECONDS=604800","REDIS_URL=","REDIS_DB=0","# Credential-affine verified egress (required for Gemini):","EGRESS_ENABLED=true","EGRESS_ALLOWED_BACKENDS=singbox,raw_proxy,openvpn","WARP_EGRESS_REDIS_URL=redis://redis:6379/0","WARP_EGRESS_REDIS_PREFIX=litellm:warp_egress:v1","WARP_EGRESS_FINGERPRINT_SECRET=","WARP_EGRESS_ADMIN_TOKEN=","WARP_EGRESS_FAIL_OPEN=false","WARP_EGRESS_FAILURE_THRESHOLD=3","WARP_EGRESS_HEALTH_INTERVAL_SECONDS=30","WARP_EGRESS_REQUIRE_UNIQUE_EXIT=true","WARP_EGRESS_EXTERNAL_IP_URL=https://ifconfig.co/json","WARP_EGRESS_REQUIRE_EXTERNAL_IP=true","WARP_EGRESS_EXTERNAL_VERIFY_INTERVAL_SECONDS=300","# Multi-source egress pool capacity (VPNGate/raw-proxy pool). Leave commented","# to derive from EGRESS_LITELLM_CONFIG credentials; uncomment to override.","# EGRESS_LITELLM_CONFIG=/app/config.yaml","# EGRESS_TARGET_UNIQUE_EXITS=120","# EGRESS_DESIRED_HEALTHY_EXITS=144","# EGRESS_CANDIDATE_WORKERS=220","# Optional built-in LiteLLM alerting:","# SLACK_WEBHOOK_URL=","# ALERTING_WEBHOOK_URL=","# GRAFANA_ADMIN_PASSWORD="]
     extras[1:1] = ["# Gateway recovery window, including short provider holds (0-120 seconds).",
                    "PROVIDER_ADMISSION_WAIT_SECONDS=90"]
-    lines=["# Generated from the LiteLLM config. Fill only the credentials/services you actually use."]
+    lines=["# Generated from the LiteLLM config. Fill only the credentials/services you actually use.",
+           "# Upstream runtime; omit overrides to use these Compose defaults:",
+           "# LITELLM_IMAGE=ghcr.io/berriai/litellm:latest",
+           "# LITELLM_RUNTIME_IMAGE=applypilot-litellm:latest",
+           "# WARP_EGRESS_* are legacy state/secret names, not a Cloudflare backend."]
     if "CLOUDFLARE_WORKERS_AI_OPENAI_BASE" in envs:
         lines.append("CLOUDFLARE_ACCOUNT_ID=")
     for e in envs:
@@ -1979,7 +1983,7 @@ def main() -> None:
     ap=argparse.ArgumentParser(); ap.add_argument("--providers-root",type=Path,required=True); ap.add_argument("--base-config",type=Path)
     ap.add_argument("--out-dir",type=Path,default=Path(".")); args=ap.parse_args()
     config,quotas,report=build(args.providers_root,args.base_config); args.out_dir.mkdir(parents=True,exist_ok=True)
-    header=("# GENERATED from supplied provider JSON inventories.\n# Target: LiteLLM stable v1.98.0.\n# Monitoring: Prometheus + selective background health checks + catalog-change callback.\n"
+    header=("# GENERATED from supplied provider JSON inventories.\n# Target: unmodified upstream LiteLLM :latest.\n# Monitoring: Prometheus + selective background health checks + catalog-change callback.\n"
             "# Every repeated key is an independent account/org/project AND independent network/IP scope.\n"
             "# Do not hand-edit generated lane metadata; change the inventories/operator policy or generator instead.\n\n")
     (args.out_dir/"litellm.yaml").write_text(header+yaml.safe_dump(config,sort_keys=False,width=140))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pinned-SDK and real-Redis gate. No model calls, submissions or counter resets.
+"""Upstream-interface and real-Redis gate. No model calls, submissions or counter resets.
 
 Run in the rebuilt LiteLLM container. Temporary fixtures use a random namespace,
 TTL-bounded writes, and deletion of exactly the fixture keys. Never FLUSH/SCAN.
@@ -7,7 +7,6 @@ TTL-bounded writes, and deletion of exactly the fixture keys. Never FLUSH/SCAN.
 from __future__ import annotations
 import asyncio
 import copy
-from importlib.metadata import version
 import json
 import os
 from pathlib import Path
@@ -25,7 +24,8 @@ def require(ok, message):
         raise CheckFailed(message)
 
 async def check():
-    require(version('litellm') == '1.98.0', 'Wrong LiteLLM version; keep the pinned image')
+    from gateway_compat import check_gateway_interfaces
+    check_gateway_interfaces()
     import litellm
     from plugins import provider_quota_guard as module, quota_admission as q
     from inspect import signature
@@ -33,13 +33,13 @@ async def check():
     for name in ('async_log_success_event', 'async_log_failure_event'):
         arguments = {key: None for key in signature(getattr(CustomLogger, name)).parameters if key != 'self'}
         signature(getattr(module.provider_quota_callback, name)).bind(**arguments)
-    print('PASS: quota observers bind the pinned SDK native logging callback signatures')
+    print('PASS: quota observers bind the installed SDK native logging callback signatures')
     from warp_egress.transport_patch import install_transport_patch
-    install_transport_patch()  # verifies the actual installed HTTP handler shape/version
+    install_transport_patch()  # verifies the actual installed HTTP handler interfaces
     from litellm.llms.custom_httpx.http_handler import AsyncHTTPHandler, HTTPHandler
     require(AsyncHTTPHandler.client.fget.__name__ == 'async_client_getter', 'Async transport shim is absent')
     require(HTTPHandler.client.fget.__name__ == 'sync_client_getter', 'Sync transport shim is absent')
-    print('PASS: transport shim installs on the real pinned HTTP handlers (not a public-egress probe)')
+    print('PASS: transport shim installs on the installed HTTP handlers (not a public-egress probe)')
     # These overrides affect only this isolated checker process/namespace.
     # They do not change the running proxy or its operational configuration.
     os.environ['PROVIDER_GLOBAL_INFLIGHT']='24'
