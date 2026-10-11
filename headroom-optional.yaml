@@ -1,6 +1,6 @@
-# Reference only. compose.headroom.yaml plus the bootstrap/generator feature flag
-# installs the same native guardrail without hand-editing generated litellm.yaml.
-# This is intentionally opt-in; it rewrites request messages.
+# Reference only. The main compose.yaml enables this native guardrail by
+# default through the bootstrap/generator flag; do not paste into litellm.yaml.
+# Compression rewrites eligible request messages (and can be bypassed/disabled).
 guardrails:
   - guardrail_name: gateway-headroom-compaction
     litellm_params:

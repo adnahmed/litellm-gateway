@@ -12,13 +12,14 @@ the gateway does not require ApplyPilot's Python package or application database
 2. Run from this repository root:
 
    ```powershell
-   docker compose -f compose.yaml up -d
+   docker compose -f compose.yaml up -d --build
    ```
 
-   Build with `docker compose -f compose.yaml build --pull litellm` before
-   starting or explicitly updating the gateway. LiteLLM tracks upstream `:latest`.
-   The gateway listens on `http://127.0.0.1:4000`; Prometheus uses port `9090`
-   and Grafana uses port `3000`.
+   This **single command** builds and starts LiteLLM plus the internal Headroom
+   compression sidecar, along with the existing gateway services. No second
+   Compose file is needed. LiteLLM tracks upstream `:latest`. The gateway
+   listens on `http://127.0.0.1:4000`; Prometheus uses port `9090` and Grafana
+   uses port `3000`.
 3. Inspect status:
 
    ```powershell
@@ -37,8 +38,9 @@ Do not rename state keys or fingerprint secrets as part of this upgrade.
 ## Compaction and stalled-request recovery
 
 See [gateway-only compaction recovery](docs/COMPACTION_RECOVERY.md) for the native
-retry/capacity changes, request deadlines, optional Headroom sidecar, deployment
-steps and validation limitations. Default operation does not compress history.
+retry/capacity changes, request deadlines, the default-on Headroom sidecar,
+deployment steps and validation limitations. Headroom protects user/system
+messages by default, and cannot guarantee a huge Pi/CLM transcript will fit.
 
 ## Configure providers
 

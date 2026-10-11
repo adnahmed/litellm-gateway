@@ -61,7 +61,7 @@ def configure_optional_compression(config):
     """Register the upstream Headroom guardrail only after explicit opt-in.
 
     This reserved guardrail name belongs to this feature flag; other operator
-    guardrails are untouched. The sidecar is declared in compose.headroom.yaml.
+    guardrails are untouched. The sidecar is declared in the main compose.yaml.
     """
     import os
     name = "gateway-headroom-compaction"

@@ -83,6 +83,9 @@ services:
       GATEWAY_REFRESH_SECONDS: "${GATEWAY_REFRESH_SECONDS:-86400}"
       GATEWAY_REFRESH_RETRY_SECONDS: "${GATEWAY_REFRESH_RETRY_SECONDS:-3600}"
       PROVIDER_ERROR_DIRECTORY: /provider-errors
+      # Keep generated online revisions aligned with the serving proxy.
+      GATEWAY_HEADROOM_ENABLED: "${GATEWAY_HEADROOM_ENABLED:-true}"
+      HEADROOM_API_BASE: "http://headroom:8787"
       GATEWAY_WORKFLOW_LOCK: /gateway/refresh.lock
     volumes:
       - .:/workspace
@@ -92,6 +95,31 @@ services:
     depends_on:
       litellm:
         condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+
+  # Official LiteLLM Headroom pre-call compressor. Unpublished on the host.
+  # The LiteLLM service waits for its local TCP health check before startup.
+  headroom:
+    build:
+      context: .
+      dockerfile: Dockerfile.headroom
+    image: litellm-gateway-headroom:0.27.0
+    init: true
+    restart: unless-stopped
+    environment:
+      HEADROOM_TELEMETRY: "off"
+      # The gateway connects from another container, not the sidecar loopback.
+      HEADROOM_COMPRESS_ALLOW_REMOTE: "1"
+      # User/system messages remain protected by default. Opting into their
+      # compression can lose exact paths/IDs/instructions; evaluate separately.
+      HEADROOM_COMPRESS_USER_MESSAGES: "${HEADROOM_COMPRESS_USER_MESSAGES:-0}"
+    expose: ["8787"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',8787),3); s.close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
     security_opt: ["no-new-privileges:true"]
 
   litellm:
@@ -143,6 +171,9 @@ services:
       LITELLM_LOCAL_MODEL_COST_MAP: "True"
       PROVIDER_ADMISSION_WAIT_SECONDS: "${PROVIDER_ADMISSION_WAIT_SECONDS:-90}"
       PROVIDER_ERROR_DIRECTORY: /app/provider-errors
+      # Headroom is on by default for all requests; set the flag false to opt out.
+      GATEWAY_HEADROOM_ENABLED: "${GATEWAY_HEADROOM_ENABLED:-true}"
+      HEADROOM_API_BASE: "http://headroom:8787"
       PROVIDER_QUOTA_FAIL_OPEN: "false"
       PROVIDER_ENABLE_GLOBAL_INFLIGHT: "${PROVIDER_ENABLE_GLOBAL_INFLIGHT:-false}"
       PROVIDER_GLOBAL_INFLIGHT: "${PROVIDER_GLOBAL_INFLIGHT:-0}"
@@ -163,6 +194,8 @@ services:
       # loads them directly (normal Compose env-file interpolation still applies).
     command: []
     depends_on:
+      headroom:
+        condition: service_healthy
       gateway-config:
         condition: service_completed_successfully
       redis:
