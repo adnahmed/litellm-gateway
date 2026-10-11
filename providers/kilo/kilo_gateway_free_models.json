@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "verified_on": "2026-10-10",
-  "last_refresh_utc": "2026-10-10T10:10:18+00:00",
+  "verified_on": "2026-10-11",
+  "last_refresh_utc": "2026-10-11T10:12:15+00:00",
   "purpose": "Kilo Code AI Gateway zero-cost/free model inventory and shared hourly quota metadata for LiteLLM routing",
   "provider": {
     "name": "Kilo Code AI Gateway",
@@ -50,7 +50,7 @@
     "requests_per_hour": 200,
     "source": "https://kilo.ai/docs/gateway/usage-and-billing",
     "confidence": "authoritative_kilo_docs",
-    "refreshed_at": "2026-10-10T10:10:15+00:00"
+    "refreshed_at": "2026-10-11T10:12:12+00:00"
   },
   "quota_reset_semantics": {
     "hard_window": "200/hour/IP (or freshly parsed replacement)",
@@ -72,12 +72,12 @@
   "raw_source_responses": {
     "usage_docs_page": {
       "url": "https://kilo.ai/docs/gateway/usage-and-billing",
-      "fetched_at": "2026-10-10T10:10:15+00:00",
+      "fetched_at": "2026-10-11T10:12:12+00:00",
       "body": "<!DOCTYPE html><html data-dpl-id=\"dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\"><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><title class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\">Usage &amp; Billing</title><meta name=\"referrer\" content=\"strict-origin\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><meta name=\"title\" content=\"Usage &amp; Billing\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><meta name=\"description\" content=\"Understand how the Kilo AI Gateway tracks costs, manages balances, and enforces organization-level spending controls.\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link rel=\"icon\" href=\"/docs/favicon/favicon.ico\" sizes=\"48x48\" type=\"image/x-icon\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link rel=\"shortcut icon\" href=\"/docs/favicon/favicon.ico\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link rel=\"icon\" href=\"/docs/favicon/favicon.svg\" type=\"image/svg+xml\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link rel=\"apple-touch-icon\" href=\"/docs/favicon/apple-touch-icon.png\" sizes=\"180x180\" type=\"image/png\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link rel=\"icon\" href=\"/docs/favicon/android-chrome-192x192.png\" sizes=\"192x192\" type=\"image/png\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link rel=\"icon\" href=\"/docs/favicon/android-chrome-512x512.png\" sizes=\"512x512\" type=\"image/png\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link rel=\"manifest\" href=\"/docs/site.webmanifest\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><meta name=\"apple-mobile-web-app-title\" content=\"Kilo Code\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><meta name=\"theme-color\" content=\"#617A91\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link rel=\"preconnect\" href=\"https://PMZUYBQDAK-dsn.algolia.net\" crossorigin=\"anonymous\" class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\"/><link data-next-font=\"\" rel=\"preconnect\" href=\"/\" crossorigin=\"anonymous\"/><link rel=\"preload\" href=\"/docs/_next/static/css/45884e4d429c244f.css?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" as=\"style\"/><script class=\"jsx-52ebdd21ae23dd69\" data-next-head=\"\">\n              (function() {\n                try {\n                  var theme = localStorage.getItem('theme');\n                  if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {\n                    document.documentElement.classList.add('dark');\n                  }\n                } catch (e) {}\n              })();\n            </script><link rel=\"stylesheet\" href=\"/docs/_next/static/css/45884e4d429c244f.css?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" data-n-g=\"\"/><noscript data-n-css=\"\"></noscript><script defer=\"\" noModule=\"\" src=\"/docs/_next/static/chunks/polyfills-42372ed130431b0a.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\"></script><script src=\"/docs/_next/static/chunks/webpack-d77517062ae118ce.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><script src=\"/docs/_next/static/chunks/framework-1f7468d0d3bf144f.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><script src=\"/docs/_next/static/chunks/main-c4fc050ec4104aa9.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><script src=\"/docs/_next/static/chunks/pages/_app-ba618dfa4cdfd449.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><script src=\"/docs/_next/static/chunks/12fe096f-d38f0fe0250d9731.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><script src=\"/docs/_next/static/chunks/1712-6f20e3d823f6e474.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><script src=\"/docs/_next/static/chunks/pages/gateway/usage-and-billing-dbe8b4b1c60ca977.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><script src=\"/docs/_next/static/build-TfctsWXpff2fKS/_buildManifest.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><script src=\"/docs/_next/static/build-TfctsWXpff2fKS/_ssgManifest.js?dpl=dpl_BGbpCfr36AsjZDvPS3USxt6ZcwuF\" defer=\"\"></script><style id=\"__jsx-92a70d8c7b311a9a\">.top-header.jsx-92a70d8c7b311a9a{position:fixed;top:0;left:0;right:0;z-index:50;background-color:var(--bg-color);transition:background-color.2s ease}.top-bar.jsx-92a70d8c7b311a9a{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.5rem;border-bottom:1px solid var(--border-color);transition:border-color.2s ease}.mobile-menu-btn.jsx-92a70d8c7b311a9a{display:none;align-items:center;justify-content:center;padding:.5rem;background:transparent;border:none;cursor:pointer;margin-right:.75rem}.logo-link.jsx-92a70d8c7b311a9a{align-items:center;flex-wrap:nowrap;text-decoration:none}.logo-icon.jsx-92a70d8c7b311a9a{display:inline-block;width:1.5rem;height:1.5rem;color:var(--text-brand)}.logo-text.jsx-92a70d8c7b311a9a{font-size:1.125rem;font-weight:600;letter-spacing:-.025em}.docs-label.jsx-92a70d8c7b311a9a{font-size:1rem;font-weight:300;margin-left:.5rem;color:var(--text-secondary)}.search-container.jsx-92a70d8c7b311a9a{display:flex;align-items:center;gap:.75rem}.ask-ai-btn.jsx-92a70d8c7b311a9a{display:flex;align-items:center;gap:.5rem;padding:.375rem .75rem;border-radius:.5rem;border:1px solid var(--border-color);background-color:var(--bg-secondary);color:var(--text-secondary);font-size:.875rem;font-weight:500;cursor:pointer;transition:border-color.15s ease}.ask-ai-btn.jsx-92a70d8c7b311a9a:hover{border-color:#9ca3af}.right-actions.jsx-92a70d8c7b311a9a{display:flex;align-items:center;gap:1rem}.github-link.jsx-92a70d8c7b311a9a{font-size:.875rem;font-weight:500;color:var(--text-secondary);text-decoration:none;transition:color.15s ease}.github-link.jsx-92a70d8c7b311a9a:hover{color:var(--text-color)}.signin-btn.jsx-92a70d8c7b311a9a{padding:.375rem .75rem;font-size:.875rem;font-weight:500;border-radius:.5rem;border:1px solid var(--border-color);color:var(--text-color);text-decoration:none;transition:background-color.15s ease}.signin-btn.jsx-92a70d8c7b311a9a:hover{background-color:var(--bg-secondary)}.secondary-bar.jsx-92a70d8c7b311a9a{display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;border-bottom:1px solid var(--border-color);transition:border-color.2s ease}.main-nav.jsx-92a70d8c7b311a9a{display:flex;align-items:center;gap:1.5rem}.dropdown-container.jsx-92a70d8c7b311a9a{display:flex;align-items:center;gap:.5rem}.mobile-search-btn.jsx-92a70d8c7b311a9a{display:none;align-items:center;justify-content:center;padding:.5rem;background:transparent;border:none;cursor:pointer;color:var(--text-secondary);transition:color.15s ease}.mobile-search-btn.jsx-92a70d8c7b311a9a:hover{color:var(--text-color)}@media(max-width:768px){.top-bar.jsx-92a70d8c7b311a9a{padding:.75rem 1rem}.mobile-menu-btn.jsx-92a70d8c7b311a9a{display:flex}.mobile-search-btn.jsx-92a70d8c7b311a9a{display:flex}.mobile-only.jsx-92a70d8c7b311a9a{display:flex}.logo-icon.jsx-92a70d8c7b311a9a{display:none}.docs-label.jsx-92a70d8c7b311a9a{display:inline}.desktop-nav.jsx-92a70d8c7b311a9a{display:none!important}.right-actions.jsx-92a70d8c7b311a9a{gap:.5rem}}</style><style id=\"__jsx-a57a1c0466d0b15e\">.nav-panel.jsx-a57a1c0466d0b15e{width:50%;height:100%;overflow-y:auto;padding:1rem;flex-shrink:0}.nav-item.jsx-a57a1c0466d0b15e{display:flex;align-items:center;justify-content:space-between;width:100%;padding:.75rem 1rem;font-size:.9375rem;font-weight:500;text-decoration:none;color:var(--text-color);border-radius:.5rem;transition:background-color.15s ease,color.15s ease;cursor:pointer}.nav-item-button.jsx-a57a1c0466d0b15e{background:none;border:none;text-align:left;font-family:inherit}.nav-item.jsx-a57a1c0466d0b15e:hover{background-color:var(--bg-secondary)}.nav-item.active.jsx-a57a1c0466d0b15e{color:var(--accent-color)}.nav-arrow.jsx-a57a1c0466d0b15e{color:var(--text-secondary);opacity:.6;transition:opacity.15s ease;display:flex;align-items:center}.nav-item.jsx-a57a1c0466d0b15e:hover .nav-arrow.jsx-a57a1c0466d0b15e{opacity:1}</style><style id=\"__jsx-ec7cbf4dbc1790e6\">.nav-panel.jsx-ec7cbf4dbc1790e6{width:50%;height:100%;overflow-y:auto;padding:1rem;flex-shrink:0}.back-button.jsx-ec7cbf4dbc1790e6{display:none;align-items:center;gap:.5rem;width:100%;padding:.75rem 1rem;font-size:.9375rem;font-weight:600;color:var(--text-color);background:none;border:none;border-radius:.5rem;cursor:pointer;transition:background-color.15s ease;font-family:inherit;margin-bottom:.5rem}@media(max-width:768px){.back-button.mobile-only.jsx-ec7cbf4dbc1790e6{display:flex}}.back-button.jsx-ec7cbf4dbc1790e6:hover{background-color:var(--bg-secondary)}.back-arrow.jsx-ec7cbf4dbc1790e6{color:var(--text-secondary);display:flex;align-items:center}.section-content.jsx-ec7cbf4dbc1790e6{padding-left:.25rem}.nav-group.jsx-ec7cbf4dbc1790e6{margin-bottom:1.25rem}.nav-group-title.jsx-ec7cbf4dbc1790e6{display:block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:.5rem .75rem;color:var(--text-secondary)}.nav-links.jsx-ec7cbf4dbc1790e6{padding:0;margin:0}.nav-links.jsx-ec7cbf4dbc1790e6 li.jsx-ec7cbf4dbc1790e6{list-style:none;margin:0}.nav-links.jsx-ec7cbf4dbc1790e6 li.jsx-ec7cbf4dbc1790e6 a{display:block;padding:.375rem .75rem;font-size:.875rem;text-decoration:none;color:var(--text-secondary);border-radius:.375rem;transition:background-color.15s ease,color.15s ease}.nav-links.jsx-ec7cbf4dbc1790e6 li.jsx-ec7cbf4dbc1790e6 a:hover{background-color:var(--bg-secondary);color:var(--text-color)}.nav-links.jsx-ec7cbf4dbc1790e6 li.active.jsx-ec7cbf4dbc1790e6>a,.nav-links.jsx-ec7cbf4dbc1790e6 li.active.jsx-ec7cbf4dbc1790e6>.nav-item-with-toggle>a{background-color:var(--bg-secondary);color:var(--accent-color);font-weight:500}.nav-links.jsx-ec7cbf4dbc1790e6 li.has-children.jsx-ec7cbf4dbc1790e6{margin:0}.nav-links.jsx-ec7cbf4dbc1790e6 .nav-item-with-toggle{display:flex;align-items:center;justify-content:space-between;gap:.25rem}.nav-links.jsx-ec7cbf4dbc1790e6 .nav-item-with-toggle a{flex:1;padding-right:.25rem}.nav-links.jsx-ec7cbf4dbc1790e6 .toggle-button{display:flex;align-items:center;justify-content:center;padding:.375rem;background:none;border:none;color:var(--text-secondary);cursor:pointer;border-radius:.25rem;transition:background-color.15s ease,color.15s ease;flex-shrink:0}.nav-links.jsx-ec7cbf4dbc1790e6 .toggle-button:hover{background-color:var(--bg-secondary);color:var(--text-color)}.nav-links.jsx-ec7cbf4dbc1790e6 .sub-links{padding:0;margin:.25rem 0 .5rem 0;border-left:2px solid var(--accent-color);margin-left:.75rem}.nav-links.jsx-ec7cbf4dbc1790e6 .sub-links li{list-style:none;margin:0}.nav-links.jsx-ec7cbf4dbc1790e6 .sub-links a{display:block;padding:.375rem .75rem;padding-left:1rem;font-size:.8125rem;text-decoration:none;color:var(--text-secondary);border-radius:0 .375rem .375rem 0;transition:background-color.15s ease,color.15s ease}.nav-links.jsx-ec7cbf4dbc1790e6 .sub-links a:hover{background-color:var(--bg-secondary);color:var(--text-color)}.nav-links.jsx-ec7cbf4dbc1790e6 .sub-links li.active a{background-color:var(--bg-secondary);color:var(--accent-color);font-weight:500}.nav-links.jsx-ec7cbf4dbc1790e6 .platform-badge{display:inline-block;font-size:.625rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:.0625rem .3125rem;border-radius:.1875rem;margin-left:.375rem;vertical-align:middle;line-height:1.4}.nav-links.jsx-ec7cbf4dbc1790e6 .platform-badge[data-platform=\"new\"]{background-color:rgba(34,197,94,.12);color:rgb(34,197,94)}</style><style id=\"__jsx-5108393f9e5f0506\">.sliding-nav.jsx-5108393f9e5f0506{display:flex;width:200%;height:100%;transition:transform.3s cubic-bezier(.4,0,.2,1)}.sliding-nav.show-main.jsx-5108393f9e5f0506{transform:translatex(0)}.sliding-nav.show-section.jsx-5108393f9e5f0506{transform:translatex(-50%)}@media(min-width:769px){.sliding-nav.jsx-5108393f9e5f0506{transition:none}.sliding-nav.show-section.jsx-5108393f9e5f0506{transform:translatex(-50%)}}</style><style id=\"__jsx-728c723078dbd99\">.sidenav.jsx-9716b01e96c9cc55{background:var(--bg-color);overflow:hidden;transition:background-color.2s ease,border-color.2s ease}.sidenav-desktop.jsx-9716b01e96c9cc55{position:sticky;top:var(--top-nav-height);height:calc(100vh - var(--top-nav-height));flex:0 0 260px;border-right:1px solid var(--border-color)}.sidenav-mobile-overlay.jsx-9716b01e96c9cc55{display:none}.sidenav-mobile.jsx-9716b01e96c9cc55{display:none}@media(max-width:768px){.sidenav-desktop.jsx-9716b01e96c9cc55{display:none}.sidenav-mobile-overlay.jsx-9716b01e96c9cc55{display:block;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;visibility:hidden;transition:opacity.3s ease,visibility.3s ease}.sidenav-mobile-overlay.open.jsx-9716b01e96c9cc55{opacity:1;visibility:visible}.sidenav-mobile.jsx-9716b01e96c9cc55{display:block;position:fixed;top:var(--top-nav-height);left:0;width:300px;height:calc(100vh - var(--top-nav-height));z-index:50;transform:translatex(-100%);transition:transform.3s ease;border-right:1px solid var(--border-color)}.sidenav-mobile.open.jsx-9716b01e96c9cc55{transform:translatex(0)}}</style><style id=\"__jsx-fac78fb2f0e1cd70\">.nav-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:.75rem 1rem;font-size:.9375rem;font-weight:500;text-decoration:none;color:var(--text-color);border-radius:.5rem;transition:background-color.15s ease,color.15s ease;cursor:pointer}.nav-item-button{background:none;border:none;text-align:left;font-family:inherit}.nav-item:hover{background-color:var(--bg-secondary)}.nav-item.active{color:var(--accent-color)}</style><style id=\"__jsx-a274048045d91b66\">.code.jsx-a274048045d91b66{position:relative}.copy-button.jsx-a274048045d91b66{position:absolute;top:8px;right:8px;padding:6px 8px;background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.1);border-radius:4px;color:rgba(0,0,0,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all.2s ease;z-index:10}.copy-button.jsx-a274048045d91b66:hover{background:rgba(0,0,0,.1);color:rgba(0,0,0,.6);border-color:rgba(0,0,0,.2)}.dark .copy-button.jsx-a274048045d91b66{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)}.dark .copy-button.jsx-a274048045d91b66:hover{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2)}.copy-button.jsx-a274048045d91b66:active{transform:scale(.95)}.code.jsx-a274048045d91b66 pre[class*=\"language-\"]{text-shadow:none;border-radius:4px;padding-right:3.5rem}</style><style id=\"__jsx-a5747ee9d389e436\">.page-footer.jsx-a5747ee9d389e436{margin-top:3rem;padding-bottom:1rem}.footer-divider.jsx-a5747ee9d389e436{height:1px;background:var(--border-color);margin-bottom:1rem}.footer-actions.jsx-a5747ee9d389e436{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}.footer-action.jsx-a5747ee9d389e436{display:inline-flex;align-items:center;gap:.375rem;padding:.375rem .625rem;font-size:.8125rem;font-weight:500;font-family:inherit;color:var(--text-secondary);background:transparent;border:1px solid transparent;border-radius:.375rem;cursor:pointer;transition:all.15s ease;white-space:nowrap}.footer-action.jsx-a5747ee9d389e436:hover:not(:disabled){color:var(--text-brand);background:var(--bg-secondary);border-color:var(--border-color)}.footer-action.jsx-a5747ee9d389e436:disabled{cursor:default}.footer-action.copied.jsx-a5747ee9d389e436{color:var(--success-color,#22c55e)}.footer-action.errored.jsx-a5747ee9d389e436{color:var(--error-color,#ef4444)}.footer-note.jsx-a5747ee9d389e436{margin:.75rem 0 0;font-size:.8125rem;color:var(--text-secondary)}.footer-note.jsx-a5747ee9d389e436 a.jsx-a5747ee9d389e436{color:var(--accent-color);text-decoration:none;font-weight:500}.footer-note.jsx-a5747ee9d389e436 a.jsx-a5747ee9d389e436:hover{color:var(--accent-hover)}</style><style id=\"__jsx-1f7530c10dbe55ff\">.page-actions.jsx-1f7530c10dbe55ff{position:relative;display:inline-flex;align-items:stretch}.action-button.jsx-1f7530c10dbe55ff{display:inline-flex;align-items:center;gap:.5rem;padding:.25rem .5rem;font-size:.875rem;font-weight:500;font-family:inherit;color:var(--text-secondary);background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:.5rem 0 0 .5rem;cursor:pointer;transition:all.15s ease;white-space:nowrap}.page-actions.jsx-1f7530c10dbe55ff:hover .action-button.jsx-1f7530c10dbe55ff:not(:disabled),.page-actions.jsx-1f7530c10dbe55ff:hover .chevron-button.jsx-1f7530c10dbe55ff{background:var(--bg-tertiary,var(--bg-secondary));color:var(--text-brand);border-color:var(--text-brand)}.action-button.jsx-1f7530c10dbe55ff:disabled{cursor:default}.action-button.copied.jsx-1f7530c10dbe55ff,.page-actions.jsx-1f7530c10dbe55ff:hover .action-button.copied.jsx-1f7530c10dbe55ff{color:var(--success-color,#22c55e);border-color:var(--success-color,#22c55e);background:var(--success-bg,rgba(34,197,94,.1))}.action-button.errored.jsx-1f7530c10dbe55ff,.page-actions.jsx-1f7530c10dbe55ff:hover .action-button.errored.jsx-1f7530c10dbe55ff{color:var(--error-color,#ef4444);border-color:var(--error-color,#ef4444);background:var(--error-bg,rgba(239,68,68,.1))}.chevron-button.jsx-1f7530c10dbe55ff{display:inline-flex;align-items:center;justify-content:center;padding:.25rem .35rem;font-family:inherit;color:var(--text-secondary);background:var(--bg-secondary);border:1px solid var(--border-color);border-left:none;border-radius:0 .5rem .5rem 0;cursor:pointer;transition:all.15s ease}.chevron-button.active.jsx-1f7530c10dbe55ff{color:var(--text-brand);border-color:var(--text-brand)}.dropdown.jsx-1f7530c10dbe55ff{position:absolute;top:calc(100% + .375rem);left:0;min-width:180px;background:var(--bg-color);border:1px solid var(--border-color);border-radius:.5rem;box-shadow:0 4px 12px rgba(0,0,0,.1);z-index:50;padding:.25rem}.dropdown-item.jsx-1f7530c10dbe55ff{display:flex;align-items:center;gap:.5rem;width:100%;padding:.5rem .625rem;font-size:.875rem;font-weight:500;font-family:inherit;color:var(--text-secondary);background:transparent;border:none;border-radius:.375rem;cursor:pointer;transition:all.15s ease;white-space:nowrap;text-align:left}.dropdown-item.jsx-1f7530c10dbe55ff:hover:not(:disabled){background:var(--bg-secondary);color:var(--text-color)}.dropdown-item.jsx-1f7530c10dbe55ff:disabled{opacity:.5;cursor:default}</style><style id=\"__jsx-51b0700ccf8553e9\">nav.jsx-51b0700ccf8553e9{position:sticky;top:0;max-height:calc(100vh - var(--top-nav-height) - 6rem);width:100%;align-self:flex-start;margin-bottom:1rem;padding:.5rem 0 0;border-left:1px solid var(--border-color);transition:border-color.2s ease;overflow-y:auto}ul.jsx-51b0700ccf8553e9{margin:0;padding-left:1rem;display:flex;flex-direction:column}li.jsx-51b0700ccf8553e9{list-style-type:none;margin:0 0 1rem}li.jsx-51b0700ccf8553e9 a{text-decoration:none;color:var(--text-secondary)}li.jsx-51b0700ccf8553e9 a:hover,li.active.jsx-51b0700ccf8553e9 a{text-decoration:underline}li.padded.jsx-51b0700ccf8553e9{padding-left:1rem}@media(max-width:1024px){nav.jsx-51b0700ccf8553e9{display:none}}</style><style id=\"__jsx-52ebdd21ae23dd69\">.fullpage-main.jsx-52ebdd21ae23dd69{position:fixed;top:var(--top-nav-height);left:0;right:0;bottom:0;overflow:auto;background:var(--bg-color);transition:background-color.2s ease}.page.jsx-52ebdd21ae23dd69{position:fixed;top:var(--top-nav-height);left:0;right:0;bottom:0;display:flex;overflow:hidden}.main-content.jsx-52ebdd21ae23dd69{overflow-y:auto;overflow-x:hidden;height:calc(100vh - var(--top-nav-height));flex:1 1 0;min-width:0;background:var(--bg-color);transition:background-color.2s ease}.content-wrapper.jsx-52ebdd21ae23dd69{display:flex;position:relative;max-width:1200px;margin:0 auto;width:100%;padding-right:1rem;box-sizing:border-box}.article-content.jsx-52ebdd21ae23dd69{flex:1 1 0;font-size:16px;padding:0 2rem 2rem;min-width:0;max-width:100%;overflow:hidden;overflow-wrap:break-word;word-wrap:break-word}.article-content.jsx-52ebdd21ae23dd69>*.jsx-52ebdd21ae23dd69{max-width:100%}.article-content.jsx-52ebdd21ae23dd69 pre.jsx-52ebdd21ae23dd69{max-width:100%;overflow-x:auto}.right-sidebar.jsx-52ebdd21ae23dd69{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding-top:2.5rem;flex:0 0 240px;position:sticky;top:0;height:fit-content}@media(max-width:1024px){.right-sidebar.jsx-52ebdd21ae23dd69{display:none}.content-wrapper.jsx-52ebdd21ae23dd69{padding-right:0}}@media(max-width:768px){.article-content.jsx-52ebdd21ae23dd69{padding:0 1rem 1.5rem}}</style></head><body><div id=\"__next\"><header class=\"jsx-92a70d8c7b311a9a top-header\"><div class=\"jsx-92a70d8c7b311a9a top-bar\"><button aria-label=\"Toggle menu\" class=\"jsx-92a70d8c7b311a9a mobile-menu-btn\"><div class=\"hamburger \"><span></span><span></span><span></span></div></button><a class=\"logo-link flex gap-2 items-center\" href=\"/docs/\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" aria-label=\"Kilo Code Logo\" class=\"jsx-92a70d8c7b311a9a logo-icon\"><path fill=\"currentColor\" d=\"M0,0v100h100V0H0ZM92.5925926,92.5925926H7.4074074V7.4074074h85.1851852v85.1851852ZM61.1111044,71.9096084h9.2592593v7.4074074h-11.6402116l-5.026455-5.026455v-11.6402116h7.4074074v9.2592593ZM77.7777711,71.9096084h-7.4074074v-9.2592593h-9.2592593v-7.4074074h11.6402116l5.026455,5.026455v11.6402116ZM46.2962963,61.1114207h-7.4074074v-7.4074074h7.4074074v7.4074074ZM22.2222222,53.7040133h7.4074074v16.6666667h16.6666667v7.4074074h-19.047619l-5.026455-5.026455v-19.047619ZM77.7777711,38.8888889v7.4074074h-24.0740741v-7.4074074h8.2781918v-9.2592593h-8.2781918v-7.4074074h10.6591442l5.026455,5.026455v11.6402116h8.3884749ZM29.6296296,30.5555556h9.2592593l7.4074074,7.4074074v8.3333333h-7.4074074v-8.3333333h-9.2592593v8.3333333h-7.4074074v-24.0740741h7.4074074v8.3333333ZM46.2962963,30.5555556h-7.4074074v-8.3333333h7.4074074v8.3333333Z\" class=\"jsx-92a70d8c7b311a9a\"></path></svg><div class=\"jsx-92a70d8c7b311a9a\"><span class=\"jsx-92a70d8c7b311a9a logo-text font-brand\">Kilo Code</span><span class=\"jsx-92a70d8c7b311a9a docs-label\">DOCS</span></div></a><div class=\"jsx-92a70d8c7b311a9a search-container desktop-nav\"><div id=\"docsearch\" class=\"jsx-92a70d8c7b311a9a\"></div></div><div class=\"jsx-92a70d8c7b311a9a right-actions\"><button aria-label=\"Search documentation\" class=\"jsx-92a70d8c7b311a9a mobile-search-btn mobile-only\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M19 19L14.65 14.65\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></button><button class=\"theme-toggle\" aria-label=\"Toggle theme\" style=\"width:32px;height:32px\"><span style=\"opacity:0\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 8.526A6 6 0 1 1 7.473 2 4.666 4.666 0 0 0 14 8.526z\"></path></svg></span></button><a class=\"github-link desktop-nav\" href=\"https://kilo.ai/github\">GitHub</a><a class=\"signin-btn desktop-nav\" href=\"https://app.kilo.ai\">Sign in</a></div></div><div class=\"jsx-92a70d8c7b311a9a secondary-bar desktop-nav\"><nav class=\"jsx-92a70d8c7b311a9a main-nav\"><a class=\"relative px-1 py-3 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\" href=\"/docs/getting-started\">Get Started</a><a class=\"relative px-1 py-3 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\" href=\"/docs/code-with-ai\">Code with AI</a><a class=\"relative px-1 py-3 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\" href=\"/docs/customize\">Customize</a><a class=\"relative px-1 py-3 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\" href=\"/docs/collaborate\">Collaborate</a><a class=\"relative px-1 py-3 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\" href=\"/docs/automate\">Automate</a><a class=\"relative px-1 py-3 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\" href=\"/docs/deploy-secure\">Deploy &amp; Secure</a><a class=\"relative px-1 py-3 text-sm font-medium transition-colors text-indigo-600 dark:text-[#F8F675]\" style=\"color:var(--text-brand)\" href=\"/docs/gateway\">Kilo Gateway<span class=\"absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 dark:bg-[#F8F675]\"></span></a><a class=\"relative px-1 py-3 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\" href=\"/docs/desktop\">Kilo Desktop<span class=\"bg-blue-100 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300\" style=\"margin-left:0.375rem;font-size:0.625rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;padding:0.0625rem 0.3125rem;border-radius:0.1875rem;line-height:1.4;vertical-align:middle\">Beta</span></a><a class=\"relative px-1 py-3 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\" href=\"/docs/contributing\">Contributing</a></nav><div class=\"jsx-92a70d8c7b311a9a dropdown-container\"><div class=\"relative\"><button class=\"flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\">Contributing<svg class=\"transition-transform \" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2.5 4.5L6 8L9.5 4.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></button></div><div class=\"relative\"><button class=\"flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors hover:text-[var(--text-color)]\" style=\"color:var(--text-secondary)\">Help<svg class=\"transition-transform \" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2.5 4.5L6 8L9.5 4.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></button></div></div></div></header><div class=\"jsx-52ebdd21ae23dd69 page\"><nav class=\"jsx-9716b01e96c9cc55 sidenav sidenav-desktop\"><div class=\"jsx-5108393f9e5f0506 sliding-nav show-section\"><div class=\"jsx-a57a1c0466d0b15e nav-panel main-panel\"><a class=\"nav-item \" href=\"/docs/\"><span class=\"jsx-a57a1c0466d0b15e\">Home</span></a><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Get Started</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Code with AI</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Customize</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Collaborate</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Automate</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Deploy &amp; Secure</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button active\"><span class=\"jsx-a57a1c0466d0b15e\">AI Gateway</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Kilo Desktop</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Contributing</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button></div><div class=\"jsx-ec7cbf4dbc1790e6 nav-panel section-panel\"><button type=\"button\" class=\"jsx-ec7cbf4dbc1790e6 back-button mobile-only\"><span class=\"jsx-ec7cbf4dbc1790e6 back-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M10 4L6 8L10 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span><span class=\"jsx-ec7cbf4dbc1790e6\">AI Gateway</span></button><div class=\"jsx-ec7cbf4dbc1790e6 section-content\"><div class=\"jsx-ec7cbf4dbc1790e6 nav-group\"><span class=\"jsx-ec7cbf4dbc1790e6 nav-group-title\">Introduction</span><ul class=\"jsx-ec7cbf4dbc1790e6 nav-links\"><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway\">Overview</a></li><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/quickstart\">Quickstart</a></li></ul></div><div class=\"jsx-ec7cbf4dbc1790e6 nav-group\"><span class=\"jsx-ec7cbf4dbc1790e6 nav-group-title\">Configuration</span><ul class=\"jsx-ec7cbf4dbc1790e6 nav-links\"><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/authentication\">Authentication</a></li><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/models-and-providers\">Models &amp; Providers</a></li></ul></div><div class=\"jsx-ec7cbf4dbc1790e6 nav-group\"><span class=\"jsx-ec7cbf4dbc1790e6 nav-group-title\">Features</span><ul class=\"jsx-ec7cbf4dbc1790e6 nav-links\"><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/streaming\">Streaming</a></li><li class=\"jsx-ec7cbf4dbc1790e6 active \"><a href=\"/docs/gateway/usage-and-billing\">Usage &amp; Billing</a></li></ul></div><div class=\"jsx-ec7cbf4dbc1790e6 nav-group\"><span class=\"jsx-ec7cbf4dbc1790e6 nav-group-title\">Reference</span><ul class=\"jsx-ec7cbf4dbc1790e6 nav-links\"><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/api-reference\">API Reference</a></li><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/sdks-and-frameworks\">SDKs &amp; Frameworks</a></li></ul></div></div></div></div></nav><div class=\"jsx-9716b01e96c9cc55 sidenav-mobile-overlay \"></div><nav class=\"jsx-9716b01e96c9cc55 sidenav sidenav-mobile \"><div class=\"jsx-5108393f9e5f0506 sliding-nav show-section\"><div class=\"jsx-a57a1c0466d0b15e nav-panel main-panel\"><a class=\"nav-item \" href=\"/docs/\"><span class=\"jsx-a57a1c0466d0b15e\">Home</span></a><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Get Started</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Code with AI</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Customize</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Collaborate</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Automate</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Deploy &amp; Secure</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button active\"><span class=\"jsx-a57a1c0466d0b15e\">AI Gateway</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Kilo Desktop</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button><button type=\"button\" class=\"jsx-a57a1c0466d0b15e nav-item nav-item-button \"><span class=\"jsx-a57a1c0466d0b15e\">Contributing</span><span class=\"jsx-a57a1c0466d0b15e nav-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M6 4L10 8L6 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></button></div><div class=\"jsx-ec7cbf4dbc1790e6 nav-panel section-panel\"><button type=\"button\" class=\"jsx-ec7cbf4dbc1790e6 back-button mobile-only\"><span class=\"jsx-ec7cbf4dbc1790e6 back-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink:0\"><path d=\"M10 4L6 8L10 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span><span class=\"jsx-ec7cbf4dbc1790e6\">AI Gateway</span></button><div class=\"jsx-ec7cbf4dbc1790e6 section-content\"><div class=\"jsx-ec7cbf4dbc1790e6 nav-group\"><span class=\"jsx-ec7cbf4dbc1790e6 nav-group-title\">Introduction</span><ul class=\"jsx-ec7cbf4dbc1790e6 nav-links\"><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway\">Overview</a></li><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/quickstart\">Quickstart</a></li></ul></div><div class=\"jsx-ec7cbf4dbc1790e6 nav-group\"><span class=\"jsx-ec7cbf4dbc1790e6 nav-group-title\">Configuration</span><ul class=\"jsx-ec7cbf4dbc1790e6 nav-links\"><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/authentication\">Authentication</a></li><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/models-and-providers\">Models &amp; Providers</a></li></ul></div><div class=\"jsx-ec7cbf4dbc1790e6 nav-group\"><span class=\"jsx-ec7cbf4dbc1790e6 nav-group-title\">Features</span><ul class=\"jsx-ec7cbf4dbc1790e6 nav-links\"><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/streaming\">Streaming</a></li><li class=\"jsx-ec7cbf4dbc1790e6 active \"><a href=\"/docs/gateway/usage-and-billing\">Usage &amp; Billing</a></li></ul></div><div class=\"jsx-ec7cbf4dbc1790e6 nav-group\"><span class=\"jsx-ec7cbf4dbc1790e6 nav-group-title\">Reference</span><ul class=\"jsx-ec7cbf4dbc1790e6 nav-links\"><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/api-reference\">API Reference</a></li><li class=\"jsx-ec7cbf4dbc1790e6  \"><a href=\"/docs/gateway/sdks-and-frameworks\">SDKs &amp; Frameworks</a></li></ul></div></div></div></div></nav><main class=\"jsx-52ebdd21ae23dd69 main-content\"><div class=\"jsx-52ebdd21ae23dd69 content-wrapper\"><div class=\"jsx-52ebdd21ae23dd69 article-content mt-5\"><article><h1 id=\"usage-&amp;-billing\" class=\"heading\">Usage &amp; Billing</h1><p>The Kilo AI Gateway tracks usage and costs for every request with microdollar precision (1 USD = 1,000,000 microdollars). This enables accurate billing even for very low-cost requests.</p><h2 id=\"how-billing-works\" class=\"heading\">How billing works</h2><p>Every request to the gateway follows this flow:</p><ol><li><strong>Balance check</strong>: Before proxying the request, the gateway verifies you have sufficient balance</li><li><strong>Request execution</strong>: The request is sent to the upstream provider</li><li><strong>Usage tracking</strong>: Token counts and costs are extracted from the response</li><li><strong>Balance update</strong>: Your balance is atomically updated with the request cost</li></ol><h3 id=\"cost-calculation\" class=\"heading\">Cost calculation</h3><p>Costs are determined by the upstream provider&#x27;s pricing based on token usage:</p><ul><li><strong>Input tokens</strong>: Tokens in your prompt (system message, user messages, tool definitions)</li><li><strong>Output tokens</strong>: Tokens generated by the model</li><li><strong>Cache write tokens</strong>: Tokens written to the provider&#x27;s prompt cache</li><li><strong>Cache hit tokens</strong>: Tokens served from the provider&#x27;s prompt cache (typically discounted)</li></ul><h3 id=\"free-and-byok-requests\" class=\"heading\">Free and BYOK requests</h3><ul><li><strong>Free models</strong>: Models tagged with <code>:free</code> have zero cost -- usage is tracked but not billed</li><li><strong>BYOK requests</strong>: When using your own API key, the cost is set to $0 on Kilo&#x27;s side. You pay the provider directly based on your agreement with them</li></ul><h2 id=\"balance-management\" class=\"heading\">Balance management</h2><p>Model inference is deducted from your balance at the upstream provider&#x27;s rate with no markup. A 5% payment-processing fee applies when you purchase Kilo credits; the fee is charged separately and does not increase your balance. For example, $1 of purchased credits funds $1 of usage.</p><h3 id=\"individual-accounts\" class=\"heading\">Individual accounts</h3><p>Your account balance is the difference between total credits purchased and total usage. Check your balance in the <a href=\"https://app.kilo.ai\">Kilo dashboard</a>.</p><p>When your balance reaches zero, requests to paid models will return HTTP 402 with a link to add credits:</p><div aria-live=\"polite\" class=\"jsx-a274048045d91b66 code\"><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy code\" class=\"jsx-a274048045d91b66 copy-button\"><i class=\"codicon codicon-copy\" style=\"font-size:1em;vertical-align:middle;display:inline\" aria-hidden=\"true\"></i></button><pre class=\"jsx-a274048045d91b66 language-json\">{\n  &quot;error&quot;: {\n    &quot;message&quot;: &quot;Insufficient balance. Please add credits to continue.&quot;,\n    &quot;code&quot;: 402,\n    &quot;metadata&quot;: {\n      &quot;buyCreditsUrl&quot;: &quot;https://app.kilo.ai/credits&quot;\n    }\n  }\n}\n</pre></div><h3 id=\"organization-accounts\" class=\"heading\">Organization accounts</h3><p>Organizations have their own balance pool that members draw from. Organization billing supports:</p><ul><li><strong>Shared balance</strong>: All members use a common credit pool</li><li><strong>Per-user daily limits</strong>: Cap individual member spending (e.g., $5/day per user)</li><li><strong>Auto top-up</strong>: Automatically replenish credits when the balance drops below a threshold</li><li><strong>Minimum balance alerts</strong>: Email notifications when the balance drops below a configured amount</li></ul><h2 id=\"organization-controls\" class=\"heading\">Organization controls</h2><p>Organizations can enforce policies on gateway usage for their members.</p><h3 id=\"model-allow-lists\" class=\"heading\">Model allow lists</h3><p>Restrict which models organization members can use:</p><div aria-live=\"polite\" class=\"jsx-a274048045d91b66 code\"><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy code\" class=\"jsx-a274048045d91b66 copy-button\"><i class=\"codicon codicon-copy\" style=\"font-size:1em;vertical-align:middle;display:inline\" aria-hidden=\"true\"></i></button><pre class=\"jsx-a274048045d91b66 language-undefined\"># Examples of allow list entries\nanthropic/claude-sonnet-4.5      # Specific model\nanthropic/*                       # All Anthropic models\nopenai/gpt-5.2                   # Specific OpenAI model\n</pre></div><p>The allow list supports exact matches and wildcard patterns. Requests for models not on the list return HTTP 403.</p><h3 id=\"provider-allow-lists\" class=\"heading\">Provider allow lists</h3><p>Restrict which inference providers can be used for routing. This is passed to the upstream router and affects which backends serve the request.</p><h3 id=\"data-collection-controls\" class=\"heading\">Data collection controls</h3><p>Organizations can set a data collection policy (<code>allow</code> or <code>deny</code>) that is applied to all requests from their members. Some free models require data collection to be allowed.</p><h3 id=\"per-user-daily-spending-limits\" class=\"heading\">Per-user daily spending limits</h3><p>Set a maximum daily spend per organization member. When a member reaches their daily limit, subsequent requests return a balance error. The daily limit resets at midnight UTC.</p><h2 id=\"rate-limiting\" class=\"heading\">Rate limiting</h2><h3 id=\"free-model-rate-limits\" class=\"heading\">Free model rate limits</h3><p>All free model requests (both anonymous and authenticated) are rate-limited by IP address:</p><div class=\"overflow-x-auto my-6 border border-neutral-300 dark:border-neutral-700 rounded-lg\"><table class=\"w-full border-collapse text-sm\"><thead class=\"bg-neutral-100 dark:bg-neutral-800/50\"><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><th class=\"px-4 py-2.5 text-left text-sm font-medium text-neutral-700 dark:text-neutral-300\">Scope</th><th class=\"px-4 py-2.5 text-left text-sm font-medium text-neutral-700 dark:text-neutral-300\">Limit</th></tr></thead><tbody class=\"bg-white dark:bg-neutral-900/50\"><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Free models per IP</td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">200 requests per hour</td></tr></tbody></table></div><p>When rate-limited, you receive HTTP 429:</p><div aria-live=\"polite\" class=\"jsx-a274048045d91b66 code\"><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy code\" class=\"jsx-a274048045d91b66 copy-button\"><i class=\"codicon codicon-copy\" style=\"font-size:1em;vertical-align:middle;display:inline\" aria-hidden=\"true\"></i></button><pre class=\"jsx-a274048045d91b66 language-json\">{\n  &quot;error&quot;: {\n    &quot;message&quot;: &quot;Rate limit exceeded for free models. Please try again later.&quot;,\n    &quot;code&quot;: 429\n  }\n}\n</pre></div><h3 id=\"paid-model-limits\" class=\"heading\">Paid model limits</h3><p>Paid model requests are not rate-limited by the gateway itself, but may be rate-limited by upstream providers. Organization per-user daily spending limits provide an additional layer of cost control.</p><h2 id=\"usage-data\" class=\"heading\">Usage data</h2><p>Usage data is tracked per request and includes:</p><div class=\"overflow-x-auto my-6 border border-neutral-300 dark:border-neutral-700 rounded-lg\"><table class=\"w-full border-collapse text-sm\"><thead class=\"bg-neutral-100 dark:bg-neutral-800/50\"><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><th class=\"px-4 py-2.5 text-left text-sm font-medium text-neutral-700 dark:text-neutral-300\">Field</th><th class=\"px-4 py-2.5 text-left text-sm font-medium text-neutral-700 dark:text-neutral-300\">Description</th></tr></thead><tbody class=\"bg-white dark:bg-neutral-900/50\"><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>model</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Model ID used</td></tr><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>provider</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Inference provider that served the request</td></tr><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>input_tokens</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Number of input/prompt tokens</td></tr><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>output_tokens</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Number of output/completion tokens</td></tr><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>cache_write_tokens</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Tokens written to cache</td></tr><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>cache_hit_tokens</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Tokens served from cache</td></tr><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>cost_microdollars</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Cost in microdollars (1 USD = 1,000,000)</td></tr><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>time_to_first_token</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Latency to first token (streaming only)</td></tr><tr class=\"border-b border-neutral-300 dark:border-neutral-700 last:border-b-0\"><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\"><code>is_byok</code></td><td class=\"px-4 py-3 text-neutral-600 dark:text-neutral-400\">Whether a BYOK key was used</td></tr></tbody></table></div><h2 id=\"token-counting\" class=\"heading\">Token counting</h2><p>Token counts are provided by the upstream model and are based on the model&#x27;s native tokenizer. The gateway does not re-tokenize content. Usage data is available:</p><ul><li><strong>Non-streaming</strong>: In the <code>usage</code> field of the response body</li><li><strong>Streaming</strong>: In the final SSE chunk before <code>[DONE]</code></li></ul></article><footer class=\"jsx-a5747ee9d389e436 page-footer\"><div class=\"jsx-a5747ee9d389e436 footer-divider\"></div><div class=\"jsx-a5747ee9d389e436 footer-actions\"><button title=\"Copy page as markdown for use with LLMs\" class=\"jsx-a5747ee9d389e436 footer-action  \"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.5\"></rect><path d=\"M2 10V3.5A1.5 1.5 0 0 1 3.5 2H10\"></path></svg><span class=\"jsx-a5747ee9d389e436\">Copy page</span></button><button title=\"Open raw markdown file on GitHub\" class=\"jsx-a5747ee9d389e436 footer-action\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 1H4a1.5 1.5 0 0 0-1.5 1.5v11A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5V5.5L9 1Z\"></path><path d=\"M9 1v5h4.5\"></path></svg><span class=\"jsx-a5747ee9d389e436\">Open markdown</span></button><button title=\"Edit this page on GitHub\" class=\"jsx-a5747ee9d389e436 footer-action\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 1.5a2.121 2.121 0 0 1 3 3L5 14l-4 1 1-4 9.5-9.5Z\"></path></svg><span class=\"jsx-a5747ee9d389e436\">Edit page</span></button></div><p class=\"jsx-a5747ee9d389e436 footer-note\">Kilo has been acquired by Anaconda.<!-- --> <a href=\"https://www.anaconda.com/blog/anaconda-acquires-kilo-code\" target=\"_blank\" rel=\"noreferrer\" class=\"jsx-a5747ee9d389e436\">Read the announcement</a></p></footer></div><div class=\"jsx-52ebdd21ae23dd69 right-sidebar\"><div class=\"jsx-1f7530c10dbe55ff page-actions \"><button aria-label=\"Copy page\" title=\"Copy page as markdown for use with LLMs\" class=\"jsx-1f7530c10dbe55ff action-button  \"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.5\"></rect><path d=\"M2 10V3.5A1.5 1.5 0 0 1 3.5 2H10\"></path></svg><span class=\"jsx-1f7530c10dbe55ff\">Copy page</span></button><button aria-label=\"More actions\" aria-expanded=\"false\" class=\"jsx-1f7530c10dbe55ff chevron-button \"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2.5 4.5L6 8L9.5 4.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></button></div><nav class=\"jsx-51b0700ccf8553e9 toc\"><ul class=\"jsx-51b0700ccf8553e9 flex column\"><li class=\"jsx-51b0700ccf8553e9 \"><a href=\"/docs/gateway/usage-and-billing#how-billing-works\">How billing works</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#cost-calculation\">Cost calculation</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#free-and-byok-requests\">Free and BYOK requests</a></li><li class=\"jsx-51b0700ccf8553e9 \"><a href=\"/docs/gateway/usage-and-billing#balance-management\">Balance management</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#individual-accounts\">Individual accounts</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#organization-accounts\">Organization accounts</a></li><li class=\"jsx-51b0700ccf8553e9 \"><a href=\"/docs/gateway/usage-and-billing#organization-controls\">Organization controls</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#model-allow-lists\">Model allow lists</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#provider-allow-lists\">Provider allow lists</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#data-collection-controls\">Data collection controls</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#per-user-daily-spending-limits\">Per-user daily spending limits</a></li><li class=\"jsx-51b0700ccf8553e9 \"><a href=\"/docs/gateway/usage-and-billing#rate-limiting\">Rate limiting</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#free-model-rate-limits\">Free model rate limits</a></li><li class=\"jsx-51b0700ccf8553e9 padded\"><a href=\"/docs/gateway/usage-and-billing#paid-model-limits\">Paid model limits</a></li><li class=\"jsx-51b0700ccf8553e9 \"><a href=\"/docs/gateway/usage-and-billing#usage-data\">Usage data</a></li><li class=\"jsx-51b0700ccf8553e9 \"><a href=\"/docs/gateway/usage-and-billing#token-counting\">Token counting</a></li></ul></nav></div></div></main></div></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\":{\"pageProps\":{\"markdoc\":{\"content\":{\"$$mdtype\":\"Tag\",\"name\":\"article\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":1,\"id\":\"usage-\\u0026-billing\"},\"children\":[\"Usage \\u0026 Billing\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"The Kilo AI Gateway tracks usage and costs for every request with microdollar precision (1 USD = 1,000,000 microdollars). This enables accurate billing even for very low-cost requests.\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":2,\"id\":\"how-billing-works\"},\"children\":[\"How billing works\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Every request to the gateway follows this flow:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"ol\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Balance check\"]},\": Before proxying the request, the gateway verifies you have sufficient balance\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Request execution\"]},\": The request is sent to the upstream provider\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Usage tracking\"]},\": Token counts and costs are extracted from the response\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Balance update\"]},\": Your balance is atomically updated with the request cost\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"cost-calculation\"},\"children\":[\"Cost calculation\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Costs are determined by the upstream provider's pricing based on token usage:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"ul\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Input tokens\"]},\": Tokens in your prompt (system message, user messages, tool definitions)\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Output tokens\"]},\": Tokens generated by the model\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Cache write tokens\"]},\": Tokens written to the provider's prompt cache\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Cache hit tokens\"]},\": Tokens served from the provider's prompt cache (typically discounted)\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"free-and-byok-requests\"},\"children\":[\"Free and BYOK requests\"]},{\"$$mdtype\":\"Tag\",\"name\":\"ul\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Free models\"]},\": Models tagged with \",{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\":free\"]},\" have zero cost -- usage is tracked but not billed\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"BYOK requests\"]},\": When using your own API key, the cost is set to $0 on Kilo's side. You pay the provider directly based on your agreement with them\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":2,\"id\":\"balance-management\"},\"children\":[\"Balance management\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Model inference is deducted from your balance at the upstream provider's rate with no markup. A 5% payment-processing fee applies when you purchase Kilo credits; the fee is charged separately and does not increase your balance. For example, $1 of purchased credits funds $1 of usage.\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"individual-accounts\"},\"children\":[\"Individual accounts\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Your account balance is the difference between total credits purchased and total usage. Check your balance in the \",{\"$$mdtype\":\"Tag\",\"name\":\"a\",\"attributes\":{\"href\":\"https://app.kilo.ai\"},\"children\":[\"Kilo dashboard\"]},\".\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"When your balance reaches zero, requests to paid models will return HTTP 402 with a link to add credits:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Fence\",\"attributes\":{\"data-language\":\"json\"},\"children\":[\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Insufficient balance. Please add credits to continue.\\\",\\n    \\\"code\\\": 402,\\n    \\\"metadata\\\": {\\n      \\\"buyCreditsUrl\\\": \\\"https://app.kilo.ai/credits\\\"\\n    }\\n  }\\n}\\n\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"organization-accounts\"},\"children\":[\"Organization accounts\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Organizations have their own balance pool that members draw from. Organization billing supports:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"ul\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Shared balance\"]},\": All members use a common credit pool\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Per-user daily limits\"]},\": Cap individual member spending (e.g., $5/day per user)\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Auto top-up\"]},\": Automatically replenish credits when the balance drops below a threshold\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Minimum balance alerts\"]},\": Email notifications when the balance drops below a configured amount\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":2,\"id\":\"organization-controls\"},\"children\":[\"Organization controls\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Organizations can enforce policies on gateway usage for their members.\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"model-allow-lists\"},\"children\":[\"Model allow lists\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Restrict which models organization members can use:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Fence\",\"attributes\":{},\"children\":[\"# Examples of allow list entries\\nanthropic/claude-sonnet-4.5      # Specific model\\nanthropic/*                       # All Anthropic models\\nopenai/gpt-5.2                   # Specific OpenAI model\\n\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"The allow list supports exact matches and wildcard patterns. Requests for models not on the list return HTTP 403.\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"provider-allow-lists\"},\"children\":[\"Provider allow lists\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Restrict which inference providers can be used for routing. This is passed to the upstream router and affects which backends serve the request.\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"data-collection-controls\"},\"children\":[\"Data collection controls\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Organizations can set a data collection policy (\",{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"allow\"]},\" or \",{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"deny\"]},\") that is applied to all requests from their members. Some free models require data collection to be allowed.\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"per-user-daily-spending-limits\"},\"children\":[\"Per-user daily spending limits\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Set a maximum daily spend per organization member. When a member reaches their daily limit, subsequent requests return a balance error. The daily limit resets at midnight UTC.\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":2,\"id\":\"rate-limiting\"},\"children\":[\"Rate limiting\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"free-model-rate-limits\"},\"children\":[\"Free model rate limits\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"All free model requests (both anonymous and authenticated) are rate-limited by IP address:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Table\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Thead\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Th\",\"attributes\":{},\"children\":[\"Scope\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Th\",\"attributes\":{},\"children\":[\"Limit\"]}]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tbody\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Free models per IP\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"200 requests per hour\"]}]}]}]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"When rate-limited, you receive HTTP 429:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Fence\",\"attributes\":{\"data-language\":\"json\"},\"children\":[\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Rate limit exceeded for free models. Please try again later.\\\",\\n    \\\"code\\\": 429\\n  }\\n}\\n\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":3,\"id\":\"paid-model-limits\"},\"children\":[\"Paid model limits\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Paid model requests are not rate-limited by the gateway itself, but may be rate-limited by upstream providers. Organization per-user daily spending limits provide an additional layer of cost control.\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":2,\"id\":\"usage-data\"},\"children\":[\"Usage data\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Usage data is tracked per request and includes:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Table\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Thead\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Th\",\"attributes\":{},\"children\":[\"Field\"]},{\"$$mdtype\":\"Tag\",\"name\":\"Th\",\"attributes\":{},\"children\":[\"Description\"]}]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tbody\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"model\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Model ID used\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"provider\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Inference provider that served the request\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"input_tokens\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Number of input/prompt tokens\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"output_tokens\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Number of output/completion tokens\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"cache_write_tokens\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Tokens written to cache\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"cache_hit_tokens\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Tokens served from cache\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"cost_microdollars\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Cost in microdollars (1 USD = 1,000,000)\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"time_to_first_token\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Latency to first token (streaming only)\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Tr\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"is_byok\"]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Td\",\"attributes\":{},\"children\":[\"Whether a BYOK key was used\"]}]}]}]},{\"$$mdtype\":\"Tag\",\"name\":\"Heading\",\"attributes\":{\"level\":2,\"id\":\"token-counting\"},\"children\":[\"Token counting\"]},{\"$$mdtype\":\"Tag\",\"name\":\"p\",\"attributes\":{},\"children\":[\"Token counts are provided by the upstream model and are based on the model's native tokenizer. The gateway does not re-tokenize content. Usage data is available:\"]},{\"$$mdtype\":\"Tag\",\"name\":\"ul\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Non-streaming\"]},\": In the \",{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"usage\"]},\" field of the response body\"]},{\"$$mdtype\":\"Tag\",\"name\":\"li\",\"attributes\":{},\"children\":[{\"$$mdtype\":\"Tag\",\"name\":\"strong\",\"attributes\":{},\"children\":[\"Streaming\"]},\": In the final SSE chunk before \",{\"$$mdtype\":\"Tag\",\"name\":\"code\",\"attributes\":{},\"children\":[\"[DONE]\"]}]}]}]},\"frontmatter\":{\"title\":\"Usage \\u0026 Billing\",\"description\":\"Understand how the Kilo AI Gateway tracks costs, manages balances, and enforces organization-level spending controls.\"},\"file\":{\"path\":\"/gateway/usage-and-billing.md\"}}},\"__N_SSG\":true},\"page\":\"/gateway/usage-and-billing\",\"query\":{},\"buildId\":\"build-TfctsWXpff2fKS\",\"assetPrefix\":\"/docs\",\"isFallback\":false,\"gsp\":true,\"scriptLoader\":[]}</script></body></html>"
     },
     "models": {
       "url": "https://api.kilo.ai/api/gateway/models",
-      "fetched_at": "2026-10-10T10:10:18+00:00",
+      "fetched_at": "2026-10-11T10:12:15+00:00",
       "body": {
         "data": [
           {
@@ -1096,8 +1096,8 @@
               "owasp_score": 35,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -3242,12 +3242,12 @@
             "top_provider": {
               "is_moderated": false,
               "context_length": 1048576,
-              "max_completion_tokens": 943718
+              "max_completion_tokens": 393216
             },
             "pricing": {
-              "prompt": "0.0000003",
-              "completion": "0.000005",
-              "input_cache_read": "0.000000219"
+              "prompt": "0.00000021912",
+              "completion": "0.00000065736",
+              "input_cache_read": "0.000000006972"
             },
             "context_length": 1048576,
             "per_request_limits": null,
@@ -3324,12 +3324,12 @@
             "top_provider": {
               "is_moderated": false,
               "context_length": 1048576,
-              "max_completion_tokens": 943718
+              "max_completion_tokens": 393216
             },
             "pricing": {
-              "prompt": "0.0000000003",
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000005"
+              "prompt": "0.0000000348",
+              "completion": "0.0000001392",
+              "input_cache_read": "0.000000000696"
             },
             "context_length": 1048576,
             "per_request_limits": null,
@@ -4348,7 +4348,7 @@
               "tokenizer": "GPT"
             },
             "top_provider": {
-              "is_moderated": true,
+              "is_moderated": false,
               "context_length": 1050000,
               "max_completion_tokens": 128000
             },
@@ -5553,9 +5553,9 @@
               "max_completion_tokens": 943718
             },
             "pricing": {
-              "prompt": "0.000000039",
+              "prompt": "0.00000007",
               "completion": "0.0000048",
-              "input_cache_read": "0.000000038"
+              "input_cache_read": "0.00000005"
             },
             "context_length": 1048576,
             "per_request_limits": null,
@@ -5743,8 +5743,8 @@
             },
             "top_provider": {
               "is_moderated": false,
-              "context_length": 1000000,
-              "max_completion_tokens": 131072
+              "context_length": 262144,
+              "max_completion_tokens": 235929
             },
             "pricing": {
               "prompt": "0.000000425",
@@ -6027,7 +6027,7 @@
           },
           {
             "id": "bytedance-seed/seed-2.0-code",
-            "name": "ByteDance Seed: Seed-2.0-Code",
+            "name": "ByteDance Seed: Seed-2.0-Code (retires Nov 11)",
             "created": 1786550701,
             "description": "Seed 2.0 Code is a model from ByteDance Seed optimized for agentic coding. It is suited for frontend development, multilingual programming tasks, and coding-agent workflows in tools such as Claude...",
             "architecture": {
@@ -6284,8 +6284,8 @@
               "owasp_score": 14,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -6653,7 +6653,7 @@
             },
             "pricing": {
               "prompt": "0.0000003",
-              "completion": "0.0000011",
+              "completion": "0.0000012",
               "input_cache_read": "0.00000004",
               "discount": 0
             },
@@ -6823,9 +6823,9 @@
               "max_completion_tokens": 943718
             },
             "pricing": {
-              "prompt": "0.0000000088",
-              "completion": "0.00000128",
-              "input_cache_read": "0.0000000088"
+              "prompt": "0.0000000155",
+              "completion": "0.00000064",
+              "input_cache_read": "0.0000000155"
             },
             "context_length": 1048576,
             "per_request_limits": null,
@@ -7328,8 +7328,8 @@
               "owasp_score": 15,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -7476,8 +7476,8 @@
               "owasp_score": 41,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -7585,8 +7585,8 @@
               "owasp_score": 40,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -7850,8 +7850,8 @@
               "owasp_score": 19,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -8023,8 +8023,8 @@
               "owasp_score": 20,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -8227,8 +8227,8 @@
               "owasp_score": 27,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -8431,8 +8431,8 @@
               "owasp_score": 22,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -8637,8 +8637,8 @@
               "owasp_score": 25,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -8737,8 +8737,8 @@
               "owasp_score": 22,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -9017,8 +9017,8 @@
               "owasp_score": 19,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -9098,8 +9098,8 @@
               "owasp_score": 50,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -9275,8 +9275,8 @@
               "owasp_score": 11,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -9701,8 +9701,8 @@
               "owasp_score": 36,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -9823,8 +9823,8 @@
               "owasp_score": 31,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -10028,8 +10028,8 @@
               "owasp_score": 0,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -10169,8 +10169,8 @@
             },
             "top_provider": {
               "is_moderated": false,
-              "context_length": 262144,
-              "max_completion_tokens": 16384
+              "context_length": 202800,
+              "max_completion_tokens": 182520
             },
             "pricing": {
               "prompt": "0.0000005",
@@ -10247,8 +10247,8 @@
               "owasp_score": 35,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -10513,8 +10513,8 @@
               "owasp_score": 21,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -10606,8 +10606,8 @@
               "owasp_score": 32,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -10693,8 +10693,8 @@
               "owasp_score": 37,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -10802,8 +10802,8 @@
               "owasp_score": 35,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -11100,8 +11100,8 @@
               "owasp_score": 36,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -11507,9 +11507,9 @@
               "max_completion_tokens": 943718
             },
             "pricing": {
-              "prompt": "0.00000037",
-              "completion": "0.00001489",
-              "input_cache_read": "0.0000003"
+              "prompt": "0.00000075",
+              "completion": "0.0000149",
+              "input_cache_read": "0.00000029"
             },
             "context_length": 1048576,
             "per_request_limits": null,
@@ -11888,12 +11888,12 @@
             "top_provider": {
               "is_moderated": false,
               "context_length": 262144,
-              "max_completion_tokens": 235929
+              "max_completion_tokens": 65536
             },
             "pricing": {
-              "prompt": "0.00000015",
-              "completion": "0.000001",
-              "input_cache_read": "0.00000005"
+              "prompt": "0.0000001",
+              "completion": "0.00000095",
+              "input_cache_read": "0.0000001"
             },
             "context_length": 262144,
             "per_request_limits": null,
@@ -12185,8 +12185,8 @@
               "owasp_score": 22,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -12288,8 +12288,8 @@
               "owasp_score": 39,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -12314,9 +12314,9 @@
               "max_completion_tokens": 943718
             },
             "pricing": {
-              "prompt": "0.0000000161",
+              "prompt": "0.00000003",
               "completion": "0.00000128",
-              "input_cache_read": "0.0000000161"
+              "input_cache_read": "0.00000003"
             },
             "context_length": 1048576,
             "per_request_limits": null,
@@ -12387,8 +12387,8 @@
               "owasp_score": 41,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -12544,8 +12544,8 @@
               "owasp_score": 31,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -12843,9 +12843,9 @@
               "max_completion_tokens": 235929
             },
             "pricing": {
-              "prompt": "0.000000465",
-              "completion": "0.00000245",
-              "input_cache_read": "0.0000000875"
+              "prompt": "0.00000065",
+              "completion": "0.00000341",
+              "input_cache_read": "0.00000015"
             },
             "context_length": 262144,
             "per_request_limits": null,
@@ -12912,8 +12912,8 @@
               "owasp_score": 32,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -13034,8 +13034,8 @@
               "owasp_score": 26,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -13129,8 +13129,8 @@
               "owasp_score": 28,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -13222,8 +13222,8 @@
               "owasp_score": 33,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -13315,8 +13315,8 @@
               "owasp_score": 34,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -13868,8 +13868,8 @@
               "owasp_score": 15,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -14181,8 +14181,8 @@
               "owasp_score": 32,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -15032,8 +15032,8 @@
               "owasp_score": 26,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -15124,8 +15124,8 @@
               "owasp_score": 23,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -15216,8 +15216,8 @@
               "owasp_score": 23,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -15688,8 +15688,8 @@
               "owasp_score": 39,
               "ingestedAt": "2026-09-29T04:00:25.155Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -15847,8 +15847,8 @@
               "owasp_score": 19,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -16314,8 +16314,8 @@
               "owasp_score": 30,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -16727,7 +16727,7 @@
           },
           {
             "id": "bytedance-seed/seed-1.6-flash",
-            "name": "ByteDance Seed: Seed 1.6 Flash",
+            "name": "ByteDance Seed: Seed 1.6 Flash (retires Nov 11)",
             "created": 1766505011,
             "description": "Seed 1.6 Flash is an ultra-fast multimodal deep thinking model by ByteDance Seed, supporting both text and visual understanding. It features a 256k context window and can generate outputs of...",
             "architecture": {
@@ -16789,7 +16789,7 @@
           },
           {
             "id": "bytedance-seed/seed-1.6",
-            "name": "ByteDance Seed: Seed 1.6",
+            "name": "ByteDance Seed: Seed 1.6 (retires Nov 11)",
             "created": 1766504997,
             "description": "Seed 1.6 is a general-purpose model released by the ByteDance Seed team. It incorporates multimodal capabilities and adaptive deep thinking with a 256K context window.",
             "architecture": {
@@ -17342,8 +17342,8 @@
               "owasp_score": 19,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -18149,8 +18149,8 @@
               "owasp_score": 20,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -18375,8 +18375,8 @@
               "owasp_score": 31,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -18597,8 +18597,8 @@
               "owasp_score": 29,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -18678,8 +18678,8 @@
               "owasp_score": 21,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -18748,8 +18748,8 @@
               "owasp_score": 34,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -19289,8 +19289,8 @@
               "owasp_score": 40,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -19438,8 +19438,8 @@
               "owasp_score": 37,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -19598,8 +19598,8 @@
               "owasp_score": 30,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -20202,8 +20202,8 @@
               "owasp_score": 14,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -20302,8 +20302,8 @@
               "owasp_score": 19,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -20402,8 +20402,8 @@
               "owasp_score": 18,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -20501,8 +20501,8 @@
               "owasp_score": 22,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -20599,8 +20599,8 @@
               "owasp_score": 30,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -20883,8 +20883,8 @@
               "owasp_score": 40,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -21383,8 +21383,8 @@
               "owasp_score": 42,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -21668,8 +21668,8 @@
               "owasp_score": 35,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -21754,8 +21754,8 @@
               "owasp_score": 39,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -21964,8 +21964,8 @@
               "owasp_score": 57,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -22209,8 +22209,8 @@
               "owasp_score": 53,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -22487,8 +22487,8 @@
               "owasp_score": 25,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -22572,8 +22572,8 @@
               "owasp_score": 30,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -22644,8 +22644,8 @@
               "owasp_score": 31,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -22716,8 +22716,8 @@
               "owasp_score": 35,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -22788,8 +22788,8 @@
               "owasp_score": 35,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -23116,8 +23116,8 @@
               "owasp_score": 45,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -23188,8 +23188,8 @@
               "owasp_score": 40,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -23362,8 +23362,8 @@
               "owasp_score": 40,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -23898,8 +23898,8 @@
               "owasp_score": 30,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -23966,8 +23966,8 @@
               "owasp_score": 45,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -24173,8 +24173,8 @@
               "owasp_score": 28,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -24243,8 +24243,8 @@
               "owasp_score": 38,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -24374,8 +24374,8 @@
               "owasp_score": 26,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -24440,8 +24440,8 @@
               "owasp_score": 44,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -24972,8 +24972,8 @@
               "owasp_score": 48,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -25042,8 +25042,8 @@
               "owasp_score": 48,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -25204,8 +25204,8 @@
               "owasp_score": 62,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -25471,8 +25471,8 @@
               "owasp_score": 30,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -25593,8 +25593,8 @@
               "owasp_score": 44,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -25724,8 +25724,8 @@
               "owasp_score": 35,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -25846,8 +25846,8 @@
               "owasp_score": 24,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -25925,8 +25925,8 @@
               "owasp_score": 30,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -26094,8 +26094,8 @@
               "owasp_score": 49,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -26168,8 +26168,8 @@
               "owasp_score": 30,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -26649,8 +26649,8 @@
               "owasp_score": 48,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -26723,8 +26723,8 @@
               "owasp_score": 32,
               "ingestedAt": "2026-09-04T04:01:19.650Z",
               "evaluatedAt": null,
-              "lastCheckedAt": "2026-10-10T04:00:26.287Z",
-              "staleAfter": "2026-10-11T06:00:26.287Z",
+              "lastCheckedAt": "2026-10-11T04:00:25.120Z",
+              "staleAfter": "2026-10-12T06:00:25.120Z",
               "freshness": "fresh"
             }
           },
@@ -27341,10 +27341,7 @@
     }
   },
   "diagnostics": {
-    "removed_since_previous_refresh": [
-      "inclusionai/ling-3.0-flash-sante:free",
-      "stepfun/step-3.7-flash:free"
-    ]
+    "removed_since_previous_refresh": []
   },
   "counts": {
     "free_records": 16,

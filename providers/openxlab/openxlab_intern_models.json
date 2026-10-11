@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "verified_on": "2026-10-10",
-  "last_refresh_utc": "2026-10-10T10:10:21+00:00",
+  "verified_on": "2026-10-11",
+  "last_refresh_utc": "2026-10-11T10:12:17+00:00",
   "purpose": "OpenXLab Intern/浦语 ChatAPI inventory and quota metadata for LiteLLM",
   "provider": {
     "name": "OpenXLab Intern / 浦语",
@@ -27,7 +27,7 @@
   "entitlement_resolution": {
     "mode": "free",
     "resolved_from": "cli_flag",
-    "resolved_at": "2026-10-10T10:10:21+00:00",
+    "resolved_at": "2026-10-11T10:12:17+00:00",
     "account_url": null,
     "attempts": [],
     "note": "Entitlement priority: --billing-mode flag, then authenticated account/plan source, then previously confirmed mode. billing_mode=unknown is never written."
@@ -118,7 +118,7 @@
   "raw_source_responses": {
     "models": {
       "url": "https://chat.intern-ai.org.cn/api/v1/models",
-      "fetched_at": "2026-10-10T10:10:21+00:00",
+      "fetched_at": "2026-10-11T10:12:17+00:00",
       "body": {
         "object": "list",
         "data": [
