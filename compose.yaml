@@ -3,7 +3,7 @@
 #
 # Replaces the old hand-written litellm-multi.yaml + minimal compose. Provides the
 # full runtime:
-#   * redis          - router state, exact cache, quota/cooldown, verified egress lease state
+#   * redis          - router state, cache, native deployment cooldowns, verified egress leases
 #   * postgres       - LiteLLM proxy DB / virtual keys / spend (DATABASE_URL)
 #   * litellm        - the proxy (litellm.yaml + plugins + verified non-WARP egress)
 #   * raw-proxy + sing-box controllers - verified non-WARP credential-affine egress
@@ -162,6 +162,7 @@ services:
       REDIS_PORT: "6379"
       REDIS_URL: "${REDIS_URL:-redis://redis:6379/0}"
       DATABASE_URL: "${DATABASE_URL:-postgresql://${POSTGRES_USER:-litellm}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-litellm}}"
+      # Historical name; read-only lane metadata, NOT an enforcing quota guard.
       PROVIDER_QUOTA_CONFIG: /app/provider_quotas.generated.json
       PROVIDER_CHANGE_PREFIX: "${PROVIDER_CHANGE_PREFIX:-litellm:catalog_change}"
       PROVIDER_CHANGE_WINDOW_SECONDS: "${PROVIDER_CHANGE_WINDOW_SECONDS:-900}"
@@ -169,16 +170,10 @@ services:
       EGRESS_ENABLED: "${EGRESS_ENABLED:-true}"
       EGRESS_PROVIDER_POLICY_FILE: /app/warp_egress/provider_regions.json
       LITELLM_LOCAL_MODEL_COST_MAP: "True"
-      PROVIDER_ADMISSION_WAIT_SECONDS: "${PROVIDER_ADMISSION_WAIT_SECONDS:-90}"
       PROVIDER_ERROR_DIRECTORY: /app/provider-errors
       # Headroom is on by default for all requests; set the flag false to opt out.
       GATEWAY_HEADROOM_ENABLED: "${GATEWAY_HEADROOM_ENABLED:-true}"
       HEADROOM_API_BASE: "http://headroom:8787"
-      PROVIDER_QUOTA_FAIL_OPEN: "false"
-      PROVIDER_ENABLE_GLOBAL_INFLIGHT: "${PROVIDER_ENABLE_GLOBAL_INFLIGHT:-false}"
-      PROVIDER_GLOBAL_INFLIGHT: "${PROVIDER_GLOBAL_INFLIGHT:-0}"
-      PROVIDER_ADMISSION_LEASE_SECONDS: "${PROVIDER_ADMISSION_LEASE_SECONDS:-360}"
-      PROVIDER_INFLIGHT_REQUESTY: "${PROVIDER_INFLIGHT_REQUESTY:-}"
       EGRESS_ALLOWED_BACKENDS: "${EGRESS_ALLOWED_BACKENDS:-singbox}"
       GEMINI_EGRESS_COUNTRY_TTL_SECONDS: "${GEMINI_EGRESS_COUNTRY_TTL_SECONDS:-600}"
       WARP_EGRESS_REDIS_URL: "${WARP_EGRESS_REDIS_URL:-redis://redis:6379/0}"

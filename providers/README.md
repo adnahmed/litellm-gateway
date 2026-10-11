@@ -152,7 +152,9 @@ openxlab/*.json
 
 **Layer 1** — Provider subdirectories with JSON state + updater scripts. Each provider keeps a limits/inventory JSON (models, quotas, expiry) and optionally a lane config JSON (operator routing decisions: which models get lanes, timeouts, parallel caps). Updater scripts refresh the state JSON from live APIs.
 
-**Layer 2** — The **LiteLLM Agent Fabric generator** (`../guides/generate_from_inventories.py`) consumes Layer 1 data and produces `litellm.yaml`, `provider_quotas.generated.json` and `selection-report.json` under `docs/guides/`. Different providers have different quota models (daily RPD, monthly credits, RPM-only), so the generator encodes those decisions (via provider imports + per-lane quota emission).
+**Layer 2** — The **LiteLLM Agent Fabric generator** (`../guides/generate_from_inventories.py`) consumes Layer 1 data and produces `litellm.yaml`, `provider_quotas.generated.json` and `selection-report.json` under `docs/guides/`. Different providers have different quota models (daily RPD, monthly credits, RPM-only), so the generator records those decisions as descriptive lane metadata. The old
+custom pool-based quota guard is retired; native deployment RPM/TPM limits do
+not enforce shared-account, per-IP, daily/hourly or credit pools.
 
 **Layer 3** — `litellm-multi-provider.md`. Documents the rationale behind lane ordering, fallback chains, and cooldown settings. (The historical hand-edited `litellm-multi.yaml` is superseded and preserved as `litellm-multi.yaml.bak`.)
 

@@ -14,6 +14,7 @@ revision = bootstrap(Path('/app/gateway-source'), root, deployment=True)
 path = revision_path(root, revision)
 check_config(path / "litellm.yaml")
 os.environ['GATEWAY_STARTUP_REVISION'] = revision
+# Historical env name: still supplies immutable lane metadata to routing and resilience.
 os.environ['PROVIDER_QUOTA_CONFIG'] = str(path / 'provider_quotas.generated.json')
 os.environ['LITELLM_CONFIG_PATH'] = str(path / 'litellm.yaml')
 os.environ['CONFIG_FILE_PATH'] = str(path / 'litellm.yaml')

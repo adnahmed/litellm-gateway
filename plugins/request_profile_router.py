@@ -4,7 +4,7 @@ Two instances are exported for config.yaml:
 
   request_profile_router      - Routing Plugin; performs hard request
                                 classification and candidate narrowing before
-                                the quota guard runs. Publishes
+                                native LiteLLM deployment admission runs. Publishes
                                 ``context.signals["request_profile"]`` and
                                 ``context.signals["eligible_families"]``.
   request_profile_callback    - CustomLogger async_pre_call; reads the real

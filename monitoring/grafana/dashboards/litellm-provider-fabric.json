@@ -393,7 +393,7 @@
     },
     {
       "type": "table",
-      "title": "Quota utilization (%)",
+      "title": "Observed upstream rate limits (15m)",
       "gridPos": {
         "x": 12,
         "y": 17,
@@ -407,10 +407,10 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "100 * litellm_provider_quota_used / clamp_min(litellm_provider_quota_limit, 1e-9)",
+          "expr": "sum by (provider) (increase(litellm_runtime_failure_events_total{classification=~\"rate_limit|daily_quota\"}[15m]))",
           "instant": true,
           "format": "table",
-          "legendFormat": ""
+          "legendFormat": "{{provider}}"
         }
       ],
       "fieldConfig": {
@@ -426,7 +426,8 @@
           }
         ]
       },
-      "id": 9
+      "id": 9,
+      "description": "Observed provider 429s from runtime resilience; not estimated inventory quota utilization."
     },
     {
       "type": "timeseries",
@@ -553,7 +554,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Custom per-key quota cooldown seconds",
+      "title": "Runtime account/access holds remaining (s)",
       "gridPos": {
         "x": 12,
         "y": 33,
@@ -567,8 +568,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "litellm_provider_quota_cooldown_seconds",
-          "legendFormat": "{{provider}} / {{pool}}"
+          "expr": "clamp_min(litellm_runtime_blocked_until_seconds - time(), 0)",
+          "legendFormat": "{{provider}} / {{model}} / {{credential}}"
         }
       ],
       "fieldConfig": {
@@ -590,7 +591,8 @@
           "mode": "multi"
         }
       },
-      "id": 13
+      "id": 13,
+      "description": "Credential/access holds from runtime resilience only; not LiteLLM native deployment cooldowns."
     },
     {
       "id": 16,

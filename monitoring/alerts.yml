@@ -15,12 +15,13 @@ groups:
         annotations:
           summary: "Provider credential/access error"
           description: "Provider errors remain visible; successful provider refreshes continue."
-      - alert: LiteLLMQuotaNearlyExhausted
-        expr: (litellm_provider_quota_used / clamp_min(litellm_provider_quota_limit, 1e-9)) >= 0.90
-        for: 1m
-        labels: {severity: info}
+      - alert: LiteLLMObservedUpstreamRateLimits
+        expr: sum by (provider) (increase(litellm_runtime_failure_events_total{classification=~"rate_limit|daily_quota"}[15m])) >= 5
+        for: 2m
+        labels: {severity: warning}
         annotations:
-          summary: "Provider quota is at least 90% consumed"
+          summary: "Repeated upstream provider rate-limit errors"
+          description: "Native LiteLLM cooldowns are per deployment; inspect provider-wide or model-specific limits."
       - alert: LiteLLMScrapeUnavailable
         expr: up{job="litellm"} == 0 or absent(up{job="litellm"})
         for: 2m

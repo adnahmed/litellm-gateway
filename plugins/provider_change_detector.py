@@ -265,7 +265,7 @@ class ProviderChangeDetector(CustomLogger):
         call_type: str,
         fallback_depth: int | None = None,
     ) -> None:
-        if getattr(exception, "_runtime_guard_local", False) or getattr(exception, "_provider_quota_guard_local", False):
+        if getattr(exception, "_runtime_guard_local", False):
             return
         provider, model, lane, credential = _identity(request_data)
         classification, weight, refresh_candidate = classify(exception)

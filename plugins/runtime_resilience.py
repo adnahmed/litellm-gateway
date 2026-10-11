@@ -464,7 +464,7 @@ class RuntimeResilience(CustomLogger):
             scope, seconds = "account", 3600
         elif category == "credential_access":
             # A generic 403 does not prove all models on the account are denied.
-            # Explicit account enforcement is separately quarantined by quota guard.
+            # Rate limits and transient failures are left to native LiteLLM cooldowns.
             scope, seconds = "route", 900
         elif category == "region_access" and ident["provider"] == "gemini":
             # The egress callback records a Gemini-only hold on the observed exit.

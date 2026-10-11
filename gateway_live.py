@@ -27,7 +27,6 @@ class Snapshot:
     config: dict
     quotas: dict
     router: litellm.Router
-    quota_backend: object
     inflight: int = 0
     cache: dict = field(default_factory=dict)
 
@@ -79,16 +78,15 @@ def validate_membership(router, config):
 def prepare(revision, previous):
     from litellm.proxy import proxy_server as proxy
     from litellm.secret_managers.main import get_secret
-    from plugins.provider_quota_guard import QuotaBackend
+    from gateway_native_quotas import has_legacy_quota_hooks
 
     path = revision_path(ROOT, revision)
     config, quotas = documents(path)
     for section in ('general_settings', 'litellm_settings', 'guardrails'):
         if config.get(section) != previous.config.get(section):
             raise ValueError(f'{section} changed: requires an explicit service deployment, not catalog refresh')
-    if quotas.get('redis_prefix') != previous.quotas.get('redis_prefix'):
-        raise ValueError('Changing quota storage namespace requires an explicit deployment')
-    backend = QuotaBackend(config=quotas, redis=previous.quota_backend.redis, publish_metrics=False)
+    if has_legacy_quota_hooks(config):
+        raise ValueError('Legacy quota hooks found in new revision; regenerate with native routing')
     models = deepcopy(config['model_list'])
     for row in models:
         params = row['litellm_params']
@@ -122,7 +120,7 @@ def prepare(revision, previous):
             semaphore = previous.router.cache.get_cache(key=key, local_only=True)
             if semaphore is not None:
                 router.cache.set_cache(key=key, value=semaphore, local_only=True)
-    return Snapshot(revision, config, quotas, router, backend)
+    return Snapshot(revision, config, quotas, router)
 
 
 async def watch():
@@ -153,7 +151,6 @@ async def watch():
                 proxy.llm_router = candidate.router
                 proxy.llm_model_list = candidate.router.get_model_list()
                 proxy.user_config_file_path = str(ROOT / 'revisions' / desired / 'litellm.yaml')
-            candidate.quota_backend.publish_metrics()
             await asyncio.to_thread(record_applied, candidate)
             (ROOT / 'application-failure.json').unlink(missing_ok=True)
             log.warning('Gateway revision applied online: %s; previous inflight=%s', desired, previous.inflight)
@@ -211,13 +208,12 @@ def install():
     @asynccontextmanager
     async def lifespan(app):
         async with original(app) as state:
-            from plugins.provider_quota_guard import _initial_backend
             revision = os.environ['GATEWAY_STARTUP_REVISION']
             config, quotas = documents(revision_path(ROOT, revision))
             if proxy.store_model_in_db:
                 raise ValueError('This file-owned atomic adapter cannot coexist with DB-owned model reconciliation')
             validate_membership(proxy.llm_router, config)
-            snapshot = Snapshot(revision, config, quotas, proxy.llm_router, _initial_backend)
+            snapshot = Snapshot(revision, config, quotas, proxy.llm_router)
             gateway_revision.publish(snapshot)
             for name, registry in CALLBACKS.items():
                 callbacks = getattr(litellm, registry)

@@ -1558,7 +1558,7 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
 def auto_router_entry(name: str, tiers: dict[str,list[str]], default: str, *, smart: bool=True,
                       drop_params: bool = True) -> dict[str,Any]:
     c: dict[str,Any]={"tiers":tiers,"classifier_type":"heuristic","session_affinity":False,
-                     "plugins":["plugins.request_profile_router.request_profile_router","plugins.provider_quota_guard.provider_quota_guard"]}
+                     "plugins":["plugins.request_profile_router.request_profile_router"]}
     if smart:
         c.update({
             "custom_technical_keywords":["python","typescript","rust","docker","kubernetes","postgres","redis","concurrency","deadlock","race-condition","refactor","compiler","debugger","stack trace","unit test"],
@@ -1797,7 +1797,7 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
         "litellm_settings":{
             "drop_params":True,"set_verbose":False,"disable_retry_on_max_parallel_request_limit_error":True,
             "enable_json_schema_validation":True,
-            "callbacks":["plugins.output_contract_validator.output_contract_validator","plugins.request_profile_router.request_profile_callback","plugins.runtime_resilience.runtime_resilience_callback","plugins.egress.egress_callback","plugins.provider_quota_guard.provider_quota_callback"],
+            "callbacks":["plugins.output_contract_validator.output_contract_validator","plugins.request_profile_router.request_profile_callback","plugins.runtime_resilience.runtime_resilience_callback","plugins.egress.egress_callback"],
             "cache":True,"cache_params":{"type":"redis","host":"os.environ/REDIS_HOST","port":"os.environ/REDIS_PORT",
                 "password":"os.environ/REDIS_PASSWORD","namespace":"agentic","mode":"default_off","ttl":120,"supported_call_types":["acompletion"]},
         },
@@ -1856,6 +1856,8 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
     from gateway_safety_config import configure_request_safety, configure_optional_compression
     configure_request_safety(config, quotas)
     configure_optional_compression(config)
+    from gateway_native_quotas import configure_native_quota_routing
+    configure_native_quota_routing(config)
     configure_context_window_fallbacks(config)
     return config,quotas,report
 
@@ -2020,9 +2022,7 @@ def apply_monitoring_policy(config: dict[str, Any], quotas: dict[str, Any], repo
 
 def env_example(config: dict[str,Any]) -> str:
     text=yaml.safe_dump(config,sort_keys=False); envs=sorted(set(re.findall(r"os\.environ/([A-Z0-9_]+)",text)))
-    extras=["PROVIDER_QUOTA_CONFIG=/app/provider_quotas.generated.json","PROVIDER_CHANGE_PREFIX=litellm:catalog_change","PROVIDER_CHANGE_WINDOW_SECONDS=900","PROVIDER_CHANGE_STATE_TTL_SECONDS=604800","REDIS_URL=","REDIS_DB=0","# Credential-affine verified egress (required for Gemini):","EGRESS_ENABLED=true","EGRESS_ALLOWED_BACKENDS=singbox,raw_proxy,openvpn","WARP_EGRESS_REDIS_URL=redis://redis:6379/0","WARP_EGRESS_REDIS_PREFIX=litellm:warp_egress:v1","WARP_EGRESS_FINGERPRINT_SECRET=","WARP_EGRESS_ADMIN_TOKEN=","WARP_EGRESS_FAIL_OPEN=false","WARP_EGRESS_FAILURE_THRESHOLD=3","WARP_EGRESS_HEALTH_INTERVAL_SECONDS=30","WARP_EGRESS_REQUIRE_UNIQUE_EXIT=true","WARP_EGRESS_EXTERNAL_IP_URL=https://ifconfig.co/json","WARP_EGRESS_REQUIRE_EXTERNAL_IP=true","WARP_EGRESS_EXTERNAL_VERIFY_INTERVAL_SECONDS=300","# Multi-source egress pool capacity (VPNGate/raw-proxy pool). Leave commented","# to derive from EGRESS_LITELLM_CONFIG credentials; uncomment to override.","# EGRESS_LITELLM_CONFIG=/app/config.yaml","# EGRESS_TARGET_UNIQUE_EXITS=120","# EGRESS_DESIRED_HEALTHY_EXITS=144","# EGRESS_CANDIDATE_WORKERS=220","# Optional built-in LiteLLM alerting:","# SLACK_WEBHOOK_URL=","# ALERTING_WEBHOOK_URL=","# GRAFANA_ADMIN_PASSWORD="]
-    extras[1:1] = ["# Gateway recovery window, including short provider holds (0-120 seconds).",
-                   "PROVIDER_ADMISSION_WAIT_SECONDS=90"]
+    extras=["# Legacy name retained as lane metadata; quota guard is removed.","PROVIDER_QUOTA_CONFIG=/app/provider_quotas.generated.json","PROVIDER_CHANGE_PREFIX=litellm:catalog_change","PROVIDER_CHANGE_WINDOW_SECONDS=900","PROVIDER_CHANGE_STATE_TTL_SECONDS=604800","REDIS_URL=","REDIS_DB=0","# Credential-affine verified egress (required for Gemini):","EGRESS_ENABLED=true","EGRESS_ALLOWED_BACKENDS=singbox,raw_proxy,openvpn","WARP_EGRESS_REDIS_URL=redis://redis:6379/0","WARP_EGRESS_REDIS_PREFIX=litellm:warp_egress:v1","WARP_EGRESS_FINGERPRINT_SECRET=","WARP_EGRESS_ADMIN_TOKEN=","WARP_EGRESS_FAIL_OPEN=false","WARP_EGRESS_FAILURE_THRESHOLD=3","WARP_EGRESS_HEALTH_INTERVAL_SECONDS=30","WARP_EGRESS_REQUIRE_UNIQUE_EXIT=true","WARP_EGRESS_EXTERNAL_IP_URL=https://ifconfig.co/json","WARP_EGRESS_REQUIRE_EXTERNAL_IP=true","WARP_EGRESS_EXTERNAL_VERIFY_INTERVAL_SECONDS=300","# Multi-source egress pool capacity (VPNGate/raw-proxy pool). Leave commented","# to derive from EGRESS_LITELLM_CONFIG credentials; uncomment to override.","# EGRESS_LITELLM_CONFIG=/app/config.yaml","# EGRESS_TARGET_UNIQUE_EXITS=120","# EGRESS_DESIRED_HEALTHY_EXITS=144","# EGRESS_CANDIDATE_WORKERS=220","# Optional built-in LiteLLM alerting:","# SLACK_WEBHOOK_URL=","# ALERTING_WEBHOOK_URL=","# GRAFANA_ADMIN_PASSWORD="]
     lines=["# Generated from the LiteLLM config. Fill only the credentials/services you actually use.",
            "# Upstream runtime; omit overrides to use these Compose defaults:",
            "# LITELLM_IMAGE=ghcr.io/berriai/litellm:latest",
@@ -2057,7 +2057,7 @@ def main() -> None:
     ap.add_argument("--out-dir",type=Path,default=Path(".")); args=ap.parse_args()
     config,quotas,report=build(args.providers_root,args.base_config); args.out_dir.mkdir(parents=True,exist_ok=True)
     header=("# GENERATED from supplied provider JSON inventories.\n# Target: unmodified upstream LiteLLM :latest.\n# Monitoring: Prometheus + selective background health checks + catalog-change callback.\n"
-            "# Every repeated key is an independent account/org/project AND independent network/IP scope.\n"
+            "# Credential/IP independence must be verified in real egress; shared provider limits may span keys and models.\n"
             "# Do not hand-edit generated lane metadata; change the inventories/operator policy or generator instead.\n\n")
     (args.out_dir/"litellm.yaml").write_text(header+yaml.safe_dump(config,sort_keys=False,width=140))
     (args.out_dir/"provider_quotas.generated.json").write_text(json.dumps(quotas,indent=2,sort_keys=True)+"\n")

@@ -1,7 +1,7 @@
 # LiteLLM gateway
 
 Private, standalone model gateway with provider inventory refresh, JSON-defined
-OpenAI-compatible providers, credential-affine egress, quotas, and online routing
+OpenAI-compatible providers, credential-affine egress, native deployment limits, and online routing
 revision updates. ApplyPilot consumes its HTTP API and private health evidence;
 the gateway does not require ApplyPilot's Python package or application database.
 
@@ -42,6 +42,19 @@ retry/capacity changes, request deadlines, the default-on Headroom sidecar,
 deployment steps and validation limitations. Headroom protects user/system
 messages by default, and cannot guarantee a huge Pi/CLM transcript will fit.
 
+## Native quotas and provider rate limits
+
+The legacy custom provider quota guard has been removed. Native LiteLLM owns
+per-deployment RPM/TPM, concurrency limits, retry handling and cooldowns.
+**Provider-wide/IP, account-wide, daily/hourly and credit quotas are no longer
+locally enforced.** In particular, Kilo free models have a shared per-public-IP
+200-requests/hour limit, which cannot be represented by independent model RPM
+entries. Upstream 429s are possible even when LiteLLM has no native cooldown.
+
+Read [the native quota migration guide](docs/NATIVE_QUOTA_MIGRATION.md) before
+deploying. Audit coverage with `python scripts/audit_native_quotas.py`. Do not
+interpret the retained `provider_quotas.generated.json` as an active guard.
+
 ## Configure providers
 
 Edit `providers/custom_providers.json` to declare an API base, optional
@@ -50,7 +63,7 @@ See [the refresh and provider guide](docs/GATEWAY_REFRESH.md) for the schema and
 immediate refresh command. The daily refresh retains failed providers' previous
 inventories and applies successful updates.
 
-Routine catalog, model, routing, and quota updates build a replacement native
+Routine catalog, model, routing, and inventory-metadata updates build a replacement native
 LiteLLM router while the existing revision serves. Each request and stream keeps
 its own revision. Image, environment credential, and startup-setting changes
 require an explicit deployment.

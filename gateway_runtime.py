@@ -176,10 +176,12 @@ def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
         from generate_from_inventories import configure_context_window_fallbacks
 
         from gateway_safety_config import configure_request_safety, configure_optional_compression
+        from gateway_native_quotas import configure_native_quota_routing
+        native_changed = configure_native_quota_routing(config)
         safety_changed = configure_request_safety(config, quotas)
         compression_changed = configure_optional_compression(config)
         recovery_changed = configure_context_window_fallbacks(config)
-        if removed or recovery_changed or safety_changed or compression_changed:
+        if removed or recovery_changed or safety_changed or compression_changed or native_changed:
             with tempfile.TemporaryDirectory(prefix=".context-cleanup-", dir=root) as name:
                 stage = Path(name)
                 (stage / RUNTIME_FILES[0]).write_text(
@@ -187,7 +189,7 @@ def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
                               sort_keys=False, width=140), encoding="utf-8")
                 write_json(stage / RUNTIME_FILES[1], quotas)
                 revision = stage_revision(stage, root)
-            print(f"Gateway startup configured bounded request safety and native context-window fallbacks "
+            print(f"Gateway startup configured native routing (legacy quota guard retired), bounded request safety and context-window fallbacks "
                   f"(removed {removed} retired context-policy settings); "
                   "existing model deployments and quota state retained", flush=True)
     if deployment or not (root / "current").exists():

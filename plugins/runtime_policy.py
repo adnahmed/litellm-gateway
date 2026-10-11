@@ -37,7 +37,7 @@ def failed_before_transmission(exc: BaseException) -> bool:
 
 
 def failure_class(exc: BaseException) -> str:
-    if getattr(exc, "_provider_quota_guard_local", False) or getattr(exc, "_runtime_guard_local", False):
+    if getattr(exc, "_runtime_guard_local", False):
         return "local_admission"
     code, text = status_code(exc), primary_error_text(exc)
     name = type(exc).__name__.replace("_", "").lower()
