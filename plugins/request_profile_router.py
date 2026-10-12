@@ -83,10 +83,53 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
     members = (config.get("families") or {}).get(family, [family])
     lanes = config.get("lane_profiles") or {}
     reasons: list[str] = []
+    # The native router can select ANY deployment in a family. A single
+    # compatible slot is insufficient for native schemas or image/file inputs.
+    require_all = (profile.requires_json_schema or profile.requires_json_object
+                   or profile.requires_vision or profile.requires_files)
     for member in members:
         lane = lanes.get(member) or {}
         from plugins.request_limits import capacity_reasons
         rejected = capacity_reasons(lane, profile.expected_input_tokens, profile.requested_max_output_tokens)
+        capabilities = lane.get("capabilities") or {}
+        structured = (lane.get("route_contract") or {}).get("structured_output") or {}
+        for required, field in (
+            (profile.requires_json_schema, "json_schema"),
+            (profile.requires_json_object, "json_object"),
+        ):
+            if not required:
+                continue
+            contract = structured.get(field) or {}
+            # Mirror generator admission: unverified/reported native schema
+            # support is not enough, and unknown support must not turn a
+            # schema-constrained fallback into an unconstrained chat response.
+            # Gateway-only post-validation and best-effort JSON must not
+            # masquerade as *native* schema-constrained generation. Keep the
+            # original response_format/schema on every physical fallback.
+            native_enforcements = {
+                "strict", "constrained", "native_constrained", "provider_validated"
+            }
+            if field == "json_object":
+                native_enforcements.add("json_syntax")
+            native = (
+                contract.get("support") in {"verified", "documented"}
+                and contract.get("enforcement") in native_enforcements
+            )
+            # Legacy capability booleans alone cannot verify native output
+            # semantics: do not silently weaken a strict response_format.
+            if not native:
+                rejected.append(f"native_{field}_unsupported_or_unverified")
+        if profile.requires_vision and capabilities.get("vision") is not True:
+            rejected.append("vision_input_unsupported_or_unverified")
+        if profile.requires_files and capabilities.get("file_input") is not True:
+            rejected.append("file_input_unsupported_or_unverified")
+        if profile.requires_tools and capabilities.get("tools") is False:
+            rejected.append("tools_unsupported")
+        if (profile.required_tool_choice not in (None, "none", "auto")
+                and capabilities.get("tool_choice") is False):
+            rejected.append("required_tool_choice_unsupported")
+        if profile.requires_streaming and capabilities.get("streaming") is False:
+            rejected.append("streaming_unsupported")
         if profile.requires_unsigned_reasoning and signature_compatible(lane, ("gemini",)):
             rejected.append("reasoning_signature_unsigned_history_requires_non_google_route")
         if profile.signature_origins and not signature_compatible(lane, profile.signature_origins):
@@ -97,9 +140,11 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
             and not set(profile.allowed_regions).intersection(lane["regions"])
         ):
             rejected.append("no allowed region")
-        if not rejected:
+        if not rejected and not require_all:
             return True, []
         reasons.extend(reason for reason in rejected if reason not in reasons)
+    if require_all and not reasons:
+        return True, []
     return False, reasons or ["no eligible deployment"]
 
 
@@ -172,6 +217,17 @@ class RequestProfileRouter:
                 message="No configured candidate supports this input contract [" + code + "]",
                 model="auto_router",
                 llm_provider="applypilot",
+            )
+            exc._applypilot_error_code = code
+            raise exc
+        if not eligible and (profile.requires_json_schema or profile.requires_json_object):
+            from litellm.exceptions import BadRequestError
+
+            code = "native_structured_output_route_unavailable"
+            exc = BadRequestError(
+                message="No configured candidate supports the requested native JSON output "
+                        "contract together with its other input requirements [" + code + "]",
+                model="auto_router", llm_provider="gateway_routing",
             )
             exc._applypilot_error_code = code
             raise exc

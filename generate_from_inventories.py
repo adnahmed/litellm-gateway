@@ -232,9 +232,8 @@ def _json_schema_contract(p: ModelProfile) -> dict[str, Any]:
 def supports_json_schema(p: ModelProfile) -> bool:
     """True when the route genuinely enforces json_schema output.
 
-    Uses ``route_contract`` when present; falls back to legacy booleans
-    for unmigrated providers (only ``NATIVE_JSON_SCHEMA`` providers
-    qualify).
+    Requires positive documented/verified route-level capability evidence.
+    Legacy boolean flags alone do not prove native schema enforcement.
     """
     if (p.provider, p.model_id) in {
         ("openrouter", "inclusionai/ling-3.0-flash-fin:free"),
@@ -250,17 +249,13 @@ def supports_json_schema(p: ModelProfile) -> bool:
             in {
                 "strict",
                 "constrained",
-                "best_effort",
                 "native_constrained",
                 "provider_validated",
-                "gateway_validated",
             }
         )
-    # Legacy fallback: only providers known to enforce native json_schema
-    return (
-        p.structured is True
-        and p.route_contract is None
-    )
+    # An inventory-level structured=True without a route contract does not
+    # establish native json_schema enforcement; fail closed for this surface.
+    return False
 
 
 def reasoning_fast_safe(p: ModelProfile) -> bool:
@@ -1513,6 +1508,12 @@ def make_family_deployments(group: str, p: ModelProfile, envs: list[str], priori
         }
         params['metadata'] = {**(route_extra.get('metadata') or {}), **params['metadata']}
         params.update({k: v for k, v in route_extra.items() if k != 'metadata'})
+        if p.provider == "cloudflare" and key_env.startswith("CLOUDFLARE_KEY_"):
+            # The numbered keys may belong to different Workers AI accounts.
+            # A shared /accounts/<id>/ai/v1 URL can give a valid key HTTP 401.
+            # The entrypoint resolves slot-specific IDs or the legacy shared URL.
+            suffix = key_env.removeprefix("CLOUDFLARE_KEY_")
+            params["api_base"] = f"os.environ/CLOUDFLARE_WORKERS_AI_OPENAI_BASE_{suffix}"
         if p.native_deployment and 'api_key' not in route_extra:
             params.pop('api_key', None)
         params.update(rate_params)
@@ -1716,14 +1717,15 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
         # Skip the optional structured aliases when no structured lanes resolved this run.
         if not lanes and name in _STRUCTURED_ALIASES:
             continue
-        # The structured aliases must NOT drop unrecognized params (drop_params=False):
-        # if one of their lanes cannot honor the requested structured schema, we would
-        # rather it throw and fall through than silently remove response_format and
-        # return unconstrained JSON that later fails the grounding contract.
+    # Native schemas must not be dropped on the public vision alias either.
+    # Vision calls may also request response_format=json_schema; the request
+    # profiler will admit only physical routes that support both contracts.
+    # Keep response_format intact so an unsupported physical route fails instead
+    # of returning unconstrained output that only looks like valid JSON.
         public.append(auto_router_entry(
             name, {t:lanes for t in ["SIMPLE","MEDIUM","COMPLEX","REASONING"]},
             (tier_lanes[name] or lanes)[0], smart=False,
-            drop_params=(name not in _STRUCTURED_ALIASES)))
+            drop_params=(name not in (_STRUCTURED_ALIASES | {"agent-vision"}))))
     # Backwards-compatible names from the existing config.
     public.append(auto_router_entry("fast",{t:pool("agent-fast") for t in ["SIMPLE","MEDIUM","COMPLEX","REASONING"]},tier_lanes["agent-fast"][0],smart=False))
     public.append(auto_router_entry("quality",{t:pool("agent-reasoning") for t in ["SIMPLE","MEDIUM","COMPLEX","REASONING"]},tier_lanes["agent-reasoning"][0],smart=False))
@@ -1860,6 +1862,11 @@ def build(root: Path, base_config: Path | None) -> tuple[dict[str,Any],dict[str,
     from gateway_native_quotas import configure_native_quota_routing
     configure_native_quota_routing(config)
     configure_context_window_fallbacks(config)
+    # A public vision request may carry a strict native JSON schema. Normal
+    # and context-window native failover must never select a family whose
+    # physical deployments are not all image/schema compatible.
+    from gateway_vision_contract import configure_agent_vision_contract
+    configure_agent_vision_contract(config, quotas)
     return config,quotas,report
 
 
@@ -2029,11 +2036,20 @@ def env_example(config: dict[str,Any]) -> str:
            "# LITELLM_IMAGE=ghcr.io/berriai/litellm:latest",
            "# LITELLM_RUNTIME_IMAGE=applypilot-litellm:latest",
            "# WARP_EGRESS_* are legacy state/secret names, not a Cloudflare backend."]
-    if "CLOUDFLARE_WORKERS_AI_OPENAI_BASE" in envs:
-        lines.append("CLOUDFLARE_ACCOUNT_ID=")
+    if any(e.startswith("CLOUDFLARE_WORKERS_AI_OPENAI_BASE") for e in envs):
+        lines.extend([
+            "# Shared account for all slots unless a per-slot account is supplied:",
+            "CLOUDFLARE_ACCOUNT_ID=",
+            "CLOUDFLARE_WORKERS_AI_OPENAI_BASE=",
+            "# Optional: when a numbered key belongs to a different account, set",
+            "# its matching account ID. Never put actual tokens in generated files.",
+        ])
+        lines.extend(f"CLOUDFLARE_ACCOUNT_ID_{n}=" for n in range(1, 8))
     for e in envs:
-        if e=="CLOUDFLARE_WORKERS_AI_OPENAI_BASE": lines.append(f"{e}=https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1")
-        else: lines.append(f"{e}=")
+        # Resolved internally from account IDs by gateway_cloudflare_auth.
+        if e.startswith("CLOUDFLARE_WORKERS_AI_OPENAI_BASE"):
+            continue
+        lines.append(f"{e}=")
     extras.extend([
         "# Interactive request/stream safety; includes routing, retries and stream consumption.",
         "GATEWAY_REQUEST_DEADLINE_SECONDS=180",

@@ -11,6 +11,11 @@ subprocess.run([sys.executable, "/opt/gateway-tools/tokenizer_cache.py", "verify
 
 from gateway_runtime import bootstrap, revision_path, write_json
 from gateway_compat import check_config, check_gateway_interfaces
+from gateway_cloudflare_auth import configure_cloudflare_bases
+
+# Bind each account-specific Workers AI endpoint to its numbered key before
+# LiteLLM resolves os.environ/ references from any immutable revision.
+configure_cloudflare_bases()
 
 # Fail before publishing a revision if a future :latest changes required APIs.
 check_gateway_interfaces()

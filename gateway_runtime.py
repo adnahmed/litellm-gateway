@@ -174,14 +174,20 @@ def bootstrap(source: Path, root: Path, *, deployment: bool = False) -> str:
         # native fallback map as fresh generation from THIS revision's models,
         # not the potentially older checked-in catalog. No provider refresh.
         from generate_from_inventories import configure_context_window_fallbacks
+        from gateway_cloudflare_auth import migrate_cloudflare_base_aliases
 
         from gateway_safety_config import configure_request_safety, configure_optional_compression
         from gateway_native_quotas import configure_native_quota_routing
         native_changed = configure_native_quota_routing(config)
         safety_changed = configure_request_safety(config, quotas)
         compression_changed = configure_optional_compression(config)
+        # Workers AI numbered credentials may belong to different accounts.
+        cloudflare_changed = migrate_cloudflare_base_aliases(config)
         recovery_changed = configure_context_window_fallbacks(config)
-        if removed or recovery_changed or safety_changed or compression_changed or native_changed:
+        from gateway_vision_contract import configure_agent_vision_contract
+        vision_changed = configure_agent_vision_contract(config, quotas)
+        if (removed or recovery_changed or cloudflare_changed or vision_changed
+                or safety_changed or compression_changed or native_changed):
             with tempfile.TemporaryDirectory(prefix=".context-cleanup-", dir=root) as name:
                 stage = Path(name)
                 (stage / RUNTIME_FILES[0]).write_text(
