@@ -4,6 +4,7 @@ The stock proxy walks its callback registry sequentially. Move this gateway's
 request profiler after Headroom so admission/fallbacks see the rewritten body.
 Other callbacks and guardrails keep their relative order.
 """
+
 from __future__ import annotations
 
 import logging
@@ -32,7 +33,9 @@ def configure_pre_call_order() -> None:
     profiler = profilers[0]
     registry[:] = [cb for cb in registry if cb is not profiler] + [profiler]
     assert_pre_call_order(profiler)
-    log.info("gateway_compaction_order=headroom_then_request_profile fallback_depth=1 targets_per_source=3")
+    log.info(
+        "gateway_compaction_order=headroom_then_request_profile fallback_depth=1 targets_per_source=all_compatible"
+    )
 
 
 def assert_pre_call_order(profiler) -> None:
@@ -43,8 +46,7 @@ def assert_pre_call_order(profiler) -> None:
 
     registry = litellm.callbacks
     profile_indices = [i for i, cb in enumerate(registry) if cb is profiler]
-    compressor_indices = [i for i, cb in enumerate(registry)
-                          if getattr(cb, "guardrail_name", None) == HEADROOM_NAME]
+    compressor_indices = [i for i, cb in enumerate(registry) if getattr(cb, "guardrail_name", None) == HEADROOM_NAME]
     if len(profile_indices) != 1 or len(compressor_indices) != 1 or compressor_indices[0] >= profile_indices[0]:
         raise RuntimeError("Headroom must precede the gateway request profiler; redeploy using gateway_entrypoint.py")
     if getattr(registry[compressor_indices[0]], "run_in_parallel", False):

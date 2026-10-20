@@ -3,6 +3,7 @@
 These are remediation categories, not assertions about provider catalog retirement.
 Explicit local transport evidence wins over LiteLLM's generic HTTP 500 wrapper.
 """
+
 import email.utils
 import math
 import re
@@ -28,6 +29,83 @@ def primary_error_text(exc: BaseException) -> str:
     return text[:16000].lower()
 
 
+def exception_chain(exc: BaseException):
+    """Walk causal wrappers once, without parsing appended fallback diagnostics."""
+    seen = set()
+    pending = [exc]
+    while pending:
+        current = pending.pop()
+        if not isinstance(current, BaseException) or id(current) in seen:
+            continue
+        seen.add(id(current))
+        yield current
+        original = getattr(current, "original_exception", None)
+        cause = current.__cause__
+        context = current.__context__ if not current.__suppress_context__ else None
+        parent = original if isinstance(original, BaseException) else cause if cause is not None else context
+        if isinstance(parent, BaseException):
+            pending.append(parent)
+
+
+def transport_failure_kind(exc: BaseException) -> str | None:
+    evidence = [
+        (type(error).__name__.replace("_", "").lower(), primary_error_text(error)) for error in exception_chain(exc)
+    ]
+    client_state = (
+        "responsenotread",
+        "requestnotread",
+        "streamconsumed",
+        "streamclosed",
+        "attempted to access streaming response content",
+        "attempted to access streaming request content",
+        "attempted to read or stream content, but the stream has been closed",
+        "attempted to read or stream some content, but the content has already been streamed",
+    )
+    if any(marker in name or marker in text for name, text in evidence for marker in client_state):
+        return "client_state"
+    for name, text in evidence:
+        if "upstream idle timeout" in text:
+            continue
+        if any(
+            marker in name or marker in text
+            for marker in (
+                "readerror",
+                "remoteprotocolerror",
+                "brokenresourceerror",
+                "broken pipe",
+                "server disconnected",
+                "incomplete chunked read",
+                "peer closed connection",
+            )
+        ):
+            return "read"
+        if any(
+            marker in name or marker in text
+            for marker in (
+                "connecterror",
+                "proxyerror",
+                "general socks server failure",
+                "proxy server could not connect",
+                "connection refused",
+                "all connection attempts failed",
+                "all attempts to connect",
+                "proxy connect",
+                "cannot connect",
+                "connection reset",
+                "network is unreachable",
+            )
+        ):
+            return "connect"
+        if any(
+            marker in text
+            for marker in ("name or service not known", "temporary failure in name resolution", "nodename nor servname")
+        ):
+            return "dns"
+        if any(marker in name or marker in text for marker in ("connecttimeout", "connect timeout", "proxy timeout")):
+            return "timeout"
+    return None
+
+
 def failed_before_transmission(exc: BaseException) -> bool:
     """Only positive local adapter/admission evidence can release estimated usage."""
     if getattr(exc, "_applypilot_pre_transmission", False):
@@ -46,28 +124,87 @@ def failure_class(exc: BaseException) -> str:
     # Explicit request/adapter evidence outranks a wrapper's HTTP status.
     # These deterministic categories must not burn credentials or WARP exits.
     reason = str(getattr(exc, "_applypilot_error_code", ""))
-    if reason.startswith("tool_history_") or "[tool_history_" in text or "missing corresponding tool call for tool response message" in text:
+    if (
+        reason.startswith("tool_history_")
+        or "[tool_history_" in text
+        or "missing corresponding tool call for tool response message" in text
+    ):
         return "request_configuration"
     if "[tool_stream_" in text:
         return "invalid_output"
-    if reason == "err_free_access_denied" or "err_free_access_denied" in text or "free models are not available to this account" in text:
+    if (
+        reason == "err_free_access_denied"
+        or "err_free_access_denied" in text
+        or "free models are not available to this account" in text
+    ):
         return "account_access"
-    if reason.startswith(("reasoning_signature_", "thinking_control_")) or any(marker in text for marker in ("thought_signature", "thoughtsignature", "reasoning_signature_", "thinking_control_")):
+    if reason.startswith(("reasoning_signature_", "thinking_control_")) or any(
+        marker in text
+        for marker in ("thought_signature", "thoughtsignature", "reasoning_signature_", "thinking_control_")
+    ):
         return "request_configuration"
-    if reason == "request_model_unconfigured" or "request_model_unconfigured" in text or any(term in text for term in (
-        "invalid model", "unknown model", "model not found",
-        "model does not exist", "model is not configured", "model/alias is not configured",
-    )):
+    if (
+        reason == "request_model_unconfigured"
+        or "request_model_unconfigured" in text
+        or any(
+            term in text
+            for term in (
+                "invalid model",
+                "unknown model",
+                "model not found",
+                "model does not exist",
+                "model is not configured",
+                "model/alias is not configured",
+            )
+        )
+    ):
         return "request_configuration"
-    if reason.startswith("input_file_") or "input_file_" in text or (("pdf" in text or "file input" in text or "document input" in text) and any(term in text for term in ("unsupported", "not support", "not supported", "invalid image", "image format", "cannot identify image", "loading image data"))):
+    if (
+        reason.startswith("input_file_")
+        or "input_file_" in text
+        or (
+            ("pdf" in text or "file input" in text or "document input" in text)
+            and any(
+                term in text
+                for term in (
+                    "unsupported",
+                    "not support",
+                    "not supported",
+                    "invalid image",
+                    "image format",
+                    "cannot identify image",
+                    "loading image data",
+                )
+            )
+        )
+    ):
         return "capability_mismatch"
-    if code == 413 or reason.lower() == "err_free_prompt_cap" or "err_free_prompt_cap" in text or any(term in text for term in (
-        "context length", "context window", "prompt is too long", "prompt too long",
-        "prompt is longer than the free tier allows", "input is too long", "input token limit",
-        "maximum prompt length", "prompt length limit",
-    )) or ("free" in text and "prompt" in text and any(term in text for term in ("too long", "length", "exceed"))):
+    if (
+        code == 413
+        or reason.lower() == "err_free_prompt_cap"
+        or "err_free_prompt_cap" in text
+        or any(
+            term in text
+            for term in (
+                "context length",
+                "context window",
+                "prompt is too long",
+                "prompt too long",
+                "prompt is longer than the free tier allows",
+                "input is too long",
+                "input token limit",
+                "maximum prompt length",
+                "prompt length limit",
+            )
+        )
+        or ("free" in text and "prompt" in text and any(term in text for term in ("too long", "length", "exceed")))
+    ):
         return "input_limit"
-    if ("choices" in text and "message" in text and any(term in text for term in ("none", "null", "nonetype", "missing"))) or ("message" in text and "nonetype" in text):
+    if (
+        "choices" in text
+        and "message" in text
+        and any(term in text for term in ("none", "null", "nonetype", "missing"))
+    ) or ("message" in text and "nonetype" in text):
         return "invalid_output"
     if "valid credit card" in text or "add a card" in text or code == 402:
         return "billing_required"
@@ -77,10 +214,24 @@ def failure_class(exc: BaseException) -> str:
         return "client_access"
     if code == 401:
         return "credential_auth"
+    if (
+        reason == "egress_provider_network_unavailable"
+        or "access denied. please check your network settings" in text
+        or (
+            code == 403
+            and "<html" in text
+            and "google.com/images/errors/robot.png" in text
+            and "your client does not have permission to get url" in text
+            and "/v1beta/models/" in text
+        )
+    ):
+        return "provider_network"
     if code == 403:
         return "credential_access"
     if code == 429 or "ratelimit" in name or "rate limit" in text:
-        if re.search(r"daily limit (?:reached|exceeded)|daily quota|limit_rpd|requests per day.*(?:exceeded|reached)", text):
+        if re.search(
+            r"daily limit (?:reached|exceeded)|daily quota|limit_rpd|requests per day.*(?:exceeded|reached)", text
+        ):
             return "daily_quota"
         if "overloaded" in text or "server is busy" in text:
             return "provider_capacity"
@@ -88,11 +239,7 @@ def failure_class(exc: BaseException) -> str:
     # These are explicit proxy/connect errors, NOT arbitrary provider read timeouts.
     if "upstream idle timeout" in text:
         return "timeout"
-    if any(x in text or x in name for x in (
-        "general socks server failure", "proxy server could not connect", "proxyerror",
-        "connecterror", "connection refused", "network is unreachable",
-        "name or service not known", "temporary failure in name resolution", "connecttimeout",
-    )):
+    if transport_failure_kind(exc) in {"connect", "read", "dns", "timeout"}:
         return "egress_transport_error"
     if "chat_template_kwargs" in text and "unsupported" in text:
         return "request_configuration"
@@ -139,6 +286,13 @@ def identity(data: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
     profile = profiles.get(lane) or info
     provider = str(profile.get("provider") or md.get("quota_provider") or "unknown")
     model = str(profile.get("inventory_model_id") or data.get("model") or llp.get("model") or "unknown")
-    credential = str(profile.get("credential_slot") or profile.get("quota_credential") or md.get("quota_credential") or "unknown")
-    return {"lane": str(lane or "unknown"), "provider": provider, "model": model,
-            "credential": credential, "profile": profile}
+    credential = str(
+        profile.get("credential_slot") or profile.get("quota_credential") or md.get("quota_credential") or "unknown"
+    )
+    return {
+        "lane": str(lane or "unknown"),
+        "provider": provider,
+        "model": model,
+        "credential": credential,
+        "profile": profile,
+    }

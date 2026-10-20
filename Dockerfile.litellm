@@ -24,4 +24,4 @@ RUN python /opt/gateway-tools/tokenizer_cache.py warm
 COPY gateway_compat.py /opt/gateway-compat/gateway_compat.py
 COPY warp_egress/ /opt/gateway-compat/warp_egress/
 FROM runtime AS verified
-RUN LITELLM_LOCAL_MODEL_COST_MAP=True python /opt/gateway-compat/gateway_compat.py --smoke
+RUN LITELLM_LOCAL_MODEL_COST_MAP=True python /opt/gateway-compat/gateway_compat.py

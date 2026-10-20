@@ -18,6 +18,10 @@ current_egress: ContextVar[EgressContext | None] = ContextVar(
     default=None,
 )
 
+request_egress: ContextVar[dict[str, EgressContext] | None] = ContextVar(
+    'litellm_request_egress_bindings', default=None,
+)
+
 
 def set_egress(context: EgressContext) -> None:
     current_egress.set(context)

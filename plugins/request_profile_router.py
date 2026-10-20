@@ -85,11 +85,16 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
     reasons: list[str] = []
     # The native router can select ANY deployment in a family. A single
     # compatible slot is insufficient for native schemas or image/file inputs.
-    require_all = (profile.requires_json_schema or profile.requires_json_object
-                   or profile.requires_vision or profile.requires_files)
+    require_all = (
+        profile.requires_json_schema
+        or profile.requires_json_object
+        or profile.requires_vision
+        or profile.requires_files
+    )
     for member in members:
         lane = lanes.get(member) or {}
         from plugins.request_limits import capacity_reasons
+
         rejected = capacity_reasons(lane, profile.expected_input_tokens, profile.requested_max_output_tokens)
         capabilities = lane.get("capabilities") or {}
         structured = (lane.get("route_contract") or {}).get("structured_output") or {}
@@ -106,9 +111,7 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
             # Gateway-only post-validation and best-effort JSON must not
             # masquerade as *native* schema-constrained generation. Keep the
             # original response_format/schema on every physical fallback.
-            native_enforcements = {
-                "strict", "constrained", "native_constrained", "provider_validated"
-            }
+            native_enforcements = {"strict", "constrained", "native_constrained", "provider_validated"}
             if field == "json_object":
                 native_enforcements.add("json_syntax")
             native = (
@@ -125,8 +128,7 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
             rejected.append("file_input_unsupported_or_unverified")
         if profile.requires_tools and capabilities.get("tools") is False:
             rejected.append("tools_unsupported")
-        if (profile.required_tool_choice not in (None, "none", "auto")
-                and capabilities.get("tool_choice") is False):
+        if profile.required_tool_choice not in (None, "none", "auto") and capabilities.get("tool_choice") is False:
             rejected.append("required_tool_choice_unsupported")
         if profile.requires_streaming and capabilities.get("streaming") is False:
             rejected.append("streaming_unsupported")
@@ -201,13 +203,24 @@ class RequestProfileRouter:
             eligible,
             [{"scope": family, "reason": reason} for family, reasons in excluded.items() for reason in reasons],
         )
-        if not eligible and excluded and all(
-            any(reason.startswith(("input_limit:", "output_limit:")) for reason in reasons)
-            for reasons in excluded.values()
+        if (
+            not eligible
+            and excluded
+            and all(
+                any(reason.startswith(("input_limit:", "output_limit:")) for reason in reasons)
+                for reasons in excluded.values()
+            )
         ):
             from plugins.request_limits import capacity_error
-            limits = list(dict.fromkeys(reason for reasons in excluded.values() for reason in reasons
-                                        if reason.startswith(("input_limit:", "output_limit:"))))
+
+            limits = list(
+                dict.fromkeys(
+                    reason
+                    for reasons in excluded.values()
+                    for reason in reasons
+                    if reason.startswith(("input_limit:", "output_limit:"))
+                )
+            )
             raise capacity_error("auto_router", limits)
         if not eligible and (profile.signature_origins or profile.requires_unsigned_reasoning):
             from litellm.exceptions import BadRequestError
@@ -226,8 +239,9 @@ class RequestProfileRouter:
             code = "native_structured_output_route_unavailable"
             exc = BadRequestError(
                 message="No configured candidate supports the requested native JSON output "
-                        "contract together with its other input requirements [" + code + "]",
-                model="auto_router", llm_provider="gateway_routing",
+                "contract together with its other input requirements [" + code + "]",
+                model="auto_router",
+                llm_provider="gateway_routing",
             )
             exc._applypilot_error_code = code
             raise exc
@@ -283,13 +297,22 @@ class RequestProfileCallback(CustomLogger):
         rather than relying solely on in-place mutation.
         """
         from gateway_hook_order import assert_pre_call_order
+
         try:
             assert_pre_call_order(self)
         except RuntimeError as exc:
             from fastapi import HTTPException
-            raise HTTPException(status_code=503, detail={"error": {
-                "type": "gateway_configuration_error", "code": "compression_hook_order_invalid",
-                "message": str(exc)}}) from exc
+
+            raise HTTPException(
+                status_code=503,
+                detail={
+                    "error": {
+                        "type": "gateway_configuration_error",
+                        "code": "compression_hook_order_invalid",
+                        "message": str(exc),
+                    }
+                },
+            ) from exc
         try:
             from plugins.request_contract import normalize_input_contract
 
@@ -305,7 +328,9 @@ class RequestProfileCallback(CustomLogger):
             # serving event loop. The request-scoped cache also avoids doing it
             # again for every fallback credential. No tokenizer is downloaded.
             import asyncio
+
             from plugins.request_tokens import input_tokens
+
             await asyncio.to_thread(input_tokens, data)
             profile = _classify_body(data)
             profile_data = profile.to_dict()
@@ -382,9 +407,13 @@ class RequestProfileCallback(CustomLogger):
             # Cache is module-owned (see helper), not recreated per request.
             configured = _configured_fallbacks()
             from plugins.request_tokens import clamp_fallback_depth
-            data["max_fallbacks"] = clamp_fallback_depth(
-                data.get("max_fallbacks"), _configured_fallback_depth())
+
+            data["max_fallbacks"] = clamp_fallback_depth(data.get("max_fallbacks"), _configured_fallback_depth())
             model = str(data.get("model"))
+            max_targets = None
+            retry_policies = credential_retry_policies(_load_config())
+            retry_policies.update(data.get("model_group_retry_policy") or {})
+            data["model_group_retry_policy"] = retry_policies
             public = _configured_public_pools()
             explicit_family = any(
                 lane.get("family_model_name") == requested_model
@@ -410,7 +439,11 @@ class RequestProfileCallback(CustomLogger):
                 if allowed_families is None and model in configured:
                     allowed_families = frozenset([model, *configured[model]])
                 data["fallbacks"] = compatible_fallbacks(
-                    source, _load_config(), profile, allowed_families=allowed_families
+                    source,
+                    _load_config(),
+                    profile,
+                    allowed_families=allowed_families,
+                    max_targets=max_targets,
                 )
             # Apply the same region/signature and public-pool restrictions to
             # native context fallbacks. Do not implement another dispatch loop.
@@ -421,13 +454,19 @@ class RequestProfileCallback(CustomLogger):
             if allowed_context is None and model in configured:
                 allowed_context = frozenset([model, *configured[model]])
             data["context_window_fallbacks"] = compatible_fallbacks(
-                context_source, _load_config(), profile,
+                context_source,
+                _load_config(),
+                profile,
                 allowed_families=allowed_context,
+                max_targets=max_targets,
             )
             if data.get("content_policy_fallbacks") is not None:
                 data["content_policy_fallbacks"] = compatible_fallbacks(
-                    data["content_policy_fallbacks"], _load_config(), profile,
+                    data["content_policy_fallbacks"],
+                    _load_config(),
+                    profile,
                     allowed_families=allowed_context,
+                    max_targets=max_targets,
                 )
             litellm_metadata = data.get("litellm_metadata")
             if isinstance(litellm_metadata, dict):
@@ -447,11 +486,20 @@ class RequestProfileCallback(CustomLogger):
                     litellm_metadata["_applypilot_output_contract"] = deepcopy(contract)
         except Exception as exc:
             from plugins.request_tokens import TokenizerUnavailableError
+
             if isinstance(exc, TokenizerUnavailableError):
                 from fastapi import HTTPException
-                raise HTTPException(status_code=503, detail={"error": {
-                    "type": "gateway_configuration_error", "code": "tokenizer_unavailable",
-                    "message": str(exc)}}) from exc
+
+                raise HTTPException(
+                    status_code=503,
+                    detail={
+                        "error": {
+                            "type": "gateway_configuration_error",
+                            "code": "tokenizer_unavailable",
+                            "message": str(exc),
+                        }
+                    },
+                ) from exc
             from litellm.exceptions import BadRequestError
 
             from plugins.provider_evidence import _redact
@@ -504,22 +552,38 @@ def _configured_fallbacks() -> dict:
             for source, targets in row.items():
                 if isinstance(targets, list):
                     result[source] = list(dict.fromkeys(target for target in targets if isinstance(target, str)))
+    for row in config.get("model_list", []):
+        params = row.get("litellm_params", {})
+        if params.get("model") != "auto_router/complexity_router":
+            continue
+        alias = row["model_name"]
+        if alias in result:
+            continue
+        tiers = (params.get("complexity_router_config") or {}).get("tiers") or {}
+        pool = list(dict.fromkeys(family for families in tiers.values() for family in families))
+        default_family = params.get("complexity_router_default_model")
+        allowed = set(pool)
+        candidates = [*result.get(default_family, []), *pool]
+        result[alias] = list(dict.fromkeys(family for family in candidates if family in allowed))
     return result
 
 
 @revision_cached
 def _configured_fallback_depth() -> int:
     import yaml
+
     snapshot = current_revision()
     if snapshot:
         config = snapshot.config
     else:
         default = Path("/app/config.yaml")
-        path = Path(os.getenv("LITELLM_CONFIG_PATH") or (
-            default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml"))
-        config = yaml.load(path.read_text(encoding="utf-8"),
-                           Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        path = Path(
+            os.getenv("LITELLM_CONFIG_PATH")
+            or (default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml")
+        )
+        config = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
     from plugins.request_tokens import clamp_fallback_depth
+
     return clamp_fallback_depth(config.get("router_settings", {}).get("max_fallbacks"), 1)
 
 
@@ -532,11 +596,11 @@ def _configured_context_fallbacks() -> list:
         config = snapshot.config
     else:
         default = Path("/app/config.yaml")
-        path = Path(os.getenv("LITELLM_CONFIG_PATH") or (
-            default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml"
-        ))
-        config = yaml.load(path.read_text(encoding="utf-8"),
-                           Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        path = Path(
+            os.getenv("LITELLM_CONFIG_PATH")
+            or (default if default.exists() else Path(__file__).resolve().parents[1] / "litellm.yaml")
+        )
+        config = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
     return config.get("router_settings", {}).get("context_window_fallbacks") or []
 
 
@@ -586,7 +650,18 @@ def _configured_public_pools() -> dict[str, frozenset[str]]:
     return pools
 
 
-def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None):
+def credential_retry_policies(config):
+    """Give native same-family auth recovery one opportunity per other key."""
+    credentials = {}
+    for lane in (config.get("lane_profiles") or {}).values():
+        family = lane.get("family_model_name")
+        slot = lane.get("credential_slot") or lane.get("quota_credential")
+        if family and slot:
+            credentials.setdefault(family, set()).add(slot)
+    return {family: {"AuthenticationErrorRetries": len(slots) - 1} for family, slots in credentials.items()}
+
+
+def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None, max_targets: int | None = None):
     """Preserve source keys (including empty results); narrow, never widen.
 
     Both LiteLLM supported shapes are retained: flat family strings, or a list
@@ -608,13 +683,12 @@ def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None):
     def targets(values):
         if not isinstance(values, list) or any(not isinstance(v, str) for v in values):
             raise ValueError("fallback targets must be family names")
-        # Filter BEFORE the slice: the first three catalog entries may all be
-        # too small or incompatible, while a later declared target can fit.
+        # Filter before limiting; structured reasoning retains every compatible target.
         selected = []
-        for value in values:
-            if value not in selected and eligible(value):
+        for value in dict.fromkeys(values):
+            if eligible(value):
                 selected.append(value)
-                if len(selected) == 3:
+                if max_targets is not None and len(selected) >= max_targets:
                     break
         return selected
 

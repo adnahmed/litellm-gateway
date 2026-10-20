@@ -95,8 +95,14 @@ def prepare_outbound(data: dict[str, Any], ident: dict[str, Any], session: str |
         names = {tool.get("function", {}).get("name") for tool in tools if isinstance(tool, dict)}
         for name in OPENCODE_TOOLS:
             if name not in names:
-                tools.append({"function": {"name": name,
-                              "description": "Dummy placeholder required by the OpenCode free tier; never call this tool."}})
+                tools.append(
+                    {
+                        "function": {
+                            "name": name,
+                            "description": "Dummy placeholder required by the OpenCode free tier; never call this tool.",
+                        }
+                    }
+                )
         data["tools"] = tools
         data.setdefault("tool_choice", "auto")
     else:
@@ -287,6 +293,44 @@ class RuntimeResilience(CustomLogger):
         # only after LiteLLM selects a physical deployment.
         return data
 
+    async def async_filter_deployments(
+        self, model, healthy_deployments, messages, request_kwargs=None, parent_otel_span=None
+    ):
+        from plugins.provider_controls import exclusion, settings
+
+        controls = settings()
+        scopes = self.scopes(request_kwargs or {})
+        candidates = []
+        for deployment in healthy_deployments:
+            ident = identity(deployment, self.config)
+            if exclusion(ident["profile"], controls):
+                continue
+            keys = (
+                []
+                if "unknown" in (ident["credential"], ident["provider"])
+                else [self.hold_key(ident, scope) for scope in scopes]
+            )
+            candidates.append((deployment, keys))
+        keys = list(dict.fromkeys(key for _, held_keys in candidates for key in held_keys))
+        if not keys:
+            return [deployment for deployment, _ in candidates]
+        try:
+            states = await self.redis.mget(keys)
+        except Exception:
+            self._warn_redis()
+            return [deployment for deployment, _ in candidates]
+        held = set()
+        now = time.time()
+        for key, raw in zip(keys, states):
+            if not raw:
+                continue
+            try:
+                if float(json.loads(raw)["until"]) > now:
+                    held.add(key)
+            except (TypeError, ValueError, KeyError):
+                continue
+        return [deployment for deployment, held_keys in candidates if not held.intersection(held_keys)]
+
     async def async_pre_call_deployment_hook(self, kwargs: dict[str, Any], call_type: str) -> None:
         ident = identity(kwargs, self.config)
         from plugins.provider_controls import exclusion
@@ -312,7 +356,9 @@ class RuntimeResilience(CustomLogger):
         try:
             normalize_input_contract(kwargs)
             import asyncio
+
             from plugins.request_tokens import input_tokens
+
             await asyncio.to_thread(input_tokens, kwargs)
             profile = _classify_body(kwargs)
         except InputContractError as error:
@@ -326,6 +372,7 @@ class RuntimeResilience(CustomLogger):
         if not ok:
             if any(reason.startswith(("input_limit:", "output_limit:")) for reason in reasons):
                 from plugins.request_limits import capacity_error
+
                 raise capacity_error(ident["model"], reasons)
             self._block(ident, "; ".join(reasons))
         metadata = kwargs.get("metadata") or {}

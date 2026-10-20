@@ -891,6 +891,28 @@
       "thinking_config": null,
       "supported_generation_method_details": []
     },
+    "gemini-4-argon": {
+      "name": "models/gemini-4-argon",
+      "base_model_id": null,
+      "version": "3.0",
+      "display_name": "Gemini 4 Argon",
+      "description": "Gemini 4 Argon",
+      "input_token_limit": 1048576,
+      "output_token_limit": 32768,
+      "supported_generation_methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
     "gemini-embedding-001": {
       "name": "models/gemini-embedding-001",
       "base_model_id": null,
@@ -1351,8 +1373,8 @@
     "The numeric limits below are bootstrap/community-observed values, not contractual limits. The updater can replace individual fields with values observed in your own Google 429 QuotaFailure payloads.",
     "RPD means requests per day. LiteLLM can use rpm/tpm for deployment routing/limits; it does not currently expose a normal deployment-level rpd setting."
   ],
-  "last_models_refresh": "2026-10-12T12:08:03+00:00",
-  "last_official_classification_refresh": "2026-10-12T12:08:03+00:00",
+  "last_models_refresh": "2026-10-19T18:57:46+00:00",
+  "last_official_classification_refresh": "2026-10-19T18:57:46+00:00",
   "last_quota_observation": null,
   "limit_semantics": {
     "capacity_estimates": null,
@@ -1618,7 +1640,7 @@
   "raw_source_responses": {
     "models": {
       "url": "https://generativelanguage.googleapis.com/v1beta/models",
-      "fetched_at": "2026-10-12T12:08:03+00:00",
+      "fetched_at": "2026-10-19T18:57:46+00:00",
       "body": [
         {
           "models": [
@@ -2178,6 +2200,24 @@
                 "generateContent",
                 "countTokens",
                 "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-argon",
+              "version": "3.0",
+              "displayName": "Gemini 4 Argon",
+              "description": "Gemini 4 Argon",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
                 "batchGenerateContent"
               ],
               "temperature": 1,
@@ -3153,6 +3193,12 @@
       "top_k": null,
       "max_temperature": null
     },
+    "gemini-4-argon": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
     "gemini-flash-latest": {
       "temperature": 1,
       "top_p": null,
@@ -3265,6 +3311,7 @@
     "gemini-3.7-flash",
     "gemini-3.8-flash",
     "gemini-3.8-live-extended-thinking",
+    "gemini-4-argon",
     "gemini-flash-latest",
     "gemini-flash-lite-latest",
     "gemini-nano-banana-2.1",

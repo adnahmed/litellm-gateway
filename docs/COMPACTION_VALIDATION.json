@@ -1,0 +1,17 @@
+{
+  "scope": "Static parsing and configuration-preservation validation, not runtime tests",
+  "model_rows": 5806,
+  "physical_quota_lanes": 5790,
+  "families": 801,
+  "configuration_matches_only_intended_migration": true,
+  "configuration_migration_idempotent": true,
+  "deployment_ids_and_order_preserved": true,
+  "quota_pools_credentials_identities_and_limits_preserved": true,
+  "general_and_litellm_settings_preserved": true,
+  "yaml_documents_parse": true,
+  "full_litellm_runtime_exercised": false,
+  "live_provider_calls_performed": false,
+  "regression_tests_executed": false,
+  "python_compile_passed": true,
+  "patch_whitespace_check_passed": true
+}

@@ -98,8 +98,11 @@ class RequestLifecycleMiddleware:
             return await self.app(scope, receive, send)
 
         from plugins.request_tokens import begin_request_cache, end_request_cache
+        from warp_egress.context import current_egress, request_egress
         cache_token = begin_request_cache()
         token = _request_deadline.set(anyio.current_time() + self.deadline_seconds)
+        lease_token = request_egress.set({})
+        egress_token = current_egress.set(None)
         started = False
         finished = False
         disconnected = False
@@ -142,6 +145,11 @@ class RequestLifecycleMiddleware:
                                 scope.get("path"), self.deadline_seconds)
                     await self._send_timeout(scope, send, started=started, is_sse=is_sse)
         finally:
+            bindings = request_egress.get()
+            if bindings is not None:
+                bindings.clear()
+            request_egress.reset(lease_token)
+            current_egress.reset(egress_token)
             _request_deadline.reset(token)
             end_request_cache(cache_token)
 

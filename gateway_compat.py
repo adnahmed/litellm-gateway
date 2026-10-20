@@ -30,7 +30,7 @@ def check_gateway_interfaces() -> None:
     from litellm.router_strategy.complexity_router.config import ComplexityRouterConfig
 
     from litellm.integrations.custom_logger import CustomLogger
-    for name in ("async_pre_call_deployment_hook", "async_post_call_streaming_iterator_hook"):
+    for name in ("async_filter_deployments", "async_pre_call_deployment_hook", "async_post_call_streaming_iterator_hook"):
         _require(callable(getattr(CustomLogger, name, None)), "CustomLogger." + name)
 
     # Check basic routing only. Do not require optional context features that
@@ -52,6 +52,11 @@ def check_gateway_interfaces() -> None:
     RouterGeneralSettings(async_only_mode=True)
     for name in ("get_valid_args", "get_model_list", "get_model_ids"):
         _require(callable(getattr(litellm.Router, name, None)), "Router." + name)
+    helper = getattr(litellm.Router, "_ageneric_api_call_with_fallbacks_helper", None)
+    if helper is None:
+        raise RuntimeError("Incompatible upstream gateway interface: async generic deployment boundary")
+    _require(inspect.iscoroutinefunction(helper), "async generic deployment boundary")
+    inspect.signature(helper).bind(None, model="interface-check", original_generic_function=None)
     for name, registry in {
         "deployment_callback_on_success": "_async_success_callback",
         "sync_deployment_callback_on_success": "success_callback",

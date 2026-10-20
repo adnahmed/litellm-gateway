@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "verified_on": "2026-10-12",
+  "verified_on": "2026-10-19",
   "purpose": "NVIDIA Build free-endpoint inventory for LiteLLM routing",
   "provider": {
     "name": "NVIDIA Build / NVIDIA NIM hosted API catalog",
@@ -118,11 +118,12 @@
       ],
       "source_url": "https://build.nvidia.com/moonshotai/kimi-k3",
       "live_api": {
-        "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "present": false,
+        "last_seen": "2026-10-13T15:35:23+00:00",
         "object": "model",
         "owned_by": "moonshotai",
-        "created": 735790403
+        "created": 735790403,
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -197,7 +198,7 @@
         "object": "model",
         "owned_by": "deepseek-ai",
         "created": 735790403,
-        "checked_at": "2026-10-12T12:08:05+00:00"
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -270,7 +271,7 @@
         "object": "model",
         "owned_by": "deepseek-ai",
         "created": 735790403,
-        "checked_at": "2026-10-12T12:08:05+00:00"
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -341,7 +342,7 @@
       "source_url": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -411,7 +412,7 @@
       "source_url": "https://build.nvidia.com/meta/muse-glimmer-30b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "meta",
         "created": 735790403
@@ -481,7 +482,7 @@
       "source_url": "https://build.nvidia.com/nvidia/riva-translate-4b-instruct-v2",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -552,7 +553,7 @@
       "source_url": "https://build.nvidia.com/nvidia/ising-calibration-1.5-31b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -634,7 +635,7 @@
       "direct_api_url": "https://integrate.api.nvidia.com/v1/embeddings",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -705,7 +706,7 @@
       "source_url": "https://build.nvidia.com/poolside/laguna-xs-2.1",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "poolside",
         "created": 735790403
@@ -783,7 +784,7 @@
         "object": "model",
         "owned_by": "minimaxai",
         "created": 735790403,
-        "checked_at": "2026-10-12T12:08:05+00:00"
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -855,7 +856,7 @@
       "source_url": "https://build.nvidia.com/google/diffusiongemma-26b-a4b-it",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "google",
         "created": 735790403
@@ -930,7 +931,7 @@
       "source_url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -1004,7 +1005,7 @@
       "source_url": "https://build.nvidia.com/nvidia/nemotron-3.5-content-safety",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -1210,7 +1211,7 @@
       "source_url": "https://build.nvidia.com/stepfun-ai/step-3.7-flash",
       "live_api": {
         "present": false,
-        "checked_at": "2026-10-12T12:08:05+00:00"
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -1276,7 +1277,7 @@
       "source_url": "https://build.nvidia.com/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -1539,7 +1540,7 @@
       "source_url": "https://build.nvidia.com/google/gemma-4-31b-it",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "google",
         "created": 735790403
@@ -1674,7 +1675,7 @@
       "source_url": "https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -1818,7 +1819,7 @@
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403,
-        "checked_at": "2026-10-12T12:08:05+00:00"
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -1889,7 +1890,7 @@
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403,
-        "checked_at": "2026-10-12T12:08:05+00:00"
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -2020,7 +2021,7 @@
       "source_url": "https://build.nvidia.com/nvidia/llama-3_1-nemotron-safety-guard-8b-v3",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -2091,7 +2092,7 @@
       "source_url": "https://build.nvidia.com/openai/gpt-oss-20b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "openai",
         "created": 735790403
@@ -2166,7 +2167,7 @@
         "object": "model",
         "owned_by": "openai",
         "created": 735790403,
-        "checked_at": "2026-10-12T12:08:05+00:00"
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -2237,7 +2238,7 @@
       "source_url": "https://build.nvidia.com/meta/llama-guard-4-12b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "meta",
         "created": 735790403
@@ -2441,7 +2442,7 @@
         "object": "model",
         "owned_by": "mistralai",
         "created": 735790403,
-        "checked_at": "2026-10-12T12:08:05+00:00"
+        "checked_at": "2026-10-19T18:57:48+00:00"
       },
       "supported_endpoint_types": [
         "chat_completions"
@@ -2764,7 +2765,7 @@
       "source_url": "https://build.nvidia.com/meta/llama-3.2-11b-vision-instruct",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "meta",
         "created": 735790403
@@ -2837,7 +2838,7 @@
       "source_url": "https://build.nvidia.com/meta/llama-3.2-90b-vision-instruct",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "meta",
         "created": 735790403
@@ -2933,8 +2934,8 @@
   "update_state": {
     "models_api": {
       "url": "https://integrate.api.nvidia.com/v1/models",
-      "checked_at": "2026-10-12T12:08:05+00:00",
-      "returned_model_count": 80,
+      "checked_at": "2026-10-19T18:57:48+00:00",
+      "returned_model_count": 81,
       "returned_model_ids": [
         "01-ai/yi-large",
         "adept/fuyu-8b",
@@ -2972,7 +2973,6 @@
         "mistralai/mistral-large-2-instruct",
         "mistralai/mixtral-8x22b-v0.1",
         "moonshotai/kimi-k2.6",
-        "moonshotai/kimi-k3",
         "nv-mistralai/mistral-nemo-12b-instruct",
         "nvidia/ai-synthetic-video-detector",
         "nvidia/cosmos-reason2-8b",
@@ -2995,6 +2995,7 @@
         "nvidia/nemotron-3-ultra-550b-a55b",
         "nvidia/nemotron-3.5-content-safety",
         "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "nvidia/nemotron-4-340b-instruct",
         "nvidia/nemotron-4-340b-reward",
         "nvidia/nemotron-nano-3-30b-a3b",
@@ -3009,6 +3010,7 @@
         "openai/gpt-oss-20b",
         "poolside/laguna-xs-2.1",
         "snowflake/arctic-embed-l",
+        "stepfun-ai/step-5-preview",
         "writer/palmyra-creative-122b",
         "writer/palmyra-fin-70b-32k",
         "writer/palmyra-med-70b",
@@ -3017,7 +3019,7 @@
         "z-ai/glm-5.3-flash",
         "zyphra/zamba2-7b-instruct"
       ],
-      "chat_compatible_returned": 68,
+      "chat_compatible_returned": 69,
       "embedding_returned": 8,
       "specialized_returned": 4,
       "embedding_inventory_count": 8,
@@ -3032,7 +3034,7 @@
       "free_endpoint_cards_found": 39,
       "added_unreviewed_count": 0
     },
-    "last_local_update": "2026-10-12T12:08:05+00:00",
+    "last_local_update": "2026-10-19T18:57:48+00:00",
     "seed_note": "Seeded from the supplied 41-model research JSON; run update_nvidia_build_models.py with your API key to reconcile live IDs.",
     "account_rate_limit": {
       "checked_at": "2026-09-26T20:30:06+00:00",
@@ -3078,7 +3080,7 @@
   "raw_source_responses": {
     "models": {
       "url": "https://integrate.api.nvidia.com/v1/models",
-      "fetched_at": "2026-10-12T12:08:05+00:00",
+      "fetched_at": "2026-10-19T18:57:48+00:00",
       "body": {
         "object": "list",
         "data": [
@@ -3299,12 +3301,6 @@
             "owned_by": "moonshotai"
           },
           {
-            "id": "moonshotai/kimi-k3",
-            "object": "model",
-            "created": 735790403,
-            "owned_by": "moonshotai"
-          },
-          {
             "id": "nv-mistralai/mistral-nemo-12b-instruct",
             "object": "model",
             "created": 735790403,
@@ -3437,6 +3433,12 @@
             "owned_by": "nvidia"
           },
           {
+            "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "nvidia"
+          },
+          {
             "id": "nvidia/nemotron-4-340b-instruct",
             "object": "model",
             "created": 735790403,
@@ -3519,6 +3521,12 @@
             "object": "model",
             "created": 735790403,
             "owned_by": "snowflake"
+          },
+          {
+            "id": "stepfun-ai/step-5-preview",
+            "object": "model",
+            "created": 735790403,
+            "owned_by": "stepfun-ai"
           },
           {
             "id": "writer/palmyra-creative-122b",
@@ -3613,7 +3621,7 @@
       "source_url": "https://build.nvidia.com/nvidia/embed-qa-4",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -3665,7 +3673,7 @@
       "source_url": "https://build.nvidia.com/nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -3717,7 +3725,7 @@
       "source_url": "https://build.nvidia.com/nvidia/llama-3.2-nv-embedqa-1b-v1",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -3769,7 +3777,7 @@
       "source_url": "https://build.nvidia.com/nvidia/llama-nemotron-embed-vl-1b-v2",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -3821,7 +3829,7 @@
       "source_url": "https://build.nvidia.com/nvidia/nemotron-3-embed-1b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -3873,7 +3881,7 @@
       "source_url": "https://build.nvidia.com/nvidia/nv-embedqa-mistral-7b-v2",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -3925,7 +3933,7 @@
       "source_url": "https://build.nvidia.com/nvidia/nvclip",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -3977,7 +3985,7 @@
       "source_url": "https://build.nvidia.com/snowflake/arctic-embed-l",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "snowflake",
         "created": 735790403
@@ -4031,7 +4039,7 @@
       "source_url": "https://build.nvidia.com/google/deplot",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "google",
         "created": 735790403
@@ -4083,7 +4091,7 @@
       "source_url": "https://build.nvidia.com/nvidia/ai-synthetic-video-detector",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -4135,7 +4143,7 @@
       "source_url": "https://build.nvidia.com/nvidia/cosmos-reason2-8b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403
@@ -4187,7 +4195,7 @@
       "source_url": "https://build.nvidia.com/nvidia/ising-calibration-1.5-31b",
       "live_api": {
         "present": true,
-        "last_seen": "2026-10-12T12:08:05+00:00",
+        "last_seen": "2026-10-19T18:57:48+00:00",
         "object": "model",
         "owned_by": "nvidia",
         "created": 735790403

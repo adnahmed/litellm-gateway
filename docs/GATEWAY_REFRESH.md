@@ -48,17 +48,18 @@ changes do not trigger a restart.
 
 The live adapter builds a replacement using LiteLLM's native `Router` in a
 background thread while the current router serves requests. It validates all
-deployments, complexity routers, tier membership, and quota definitions before
+deployments, complexity routers, tier membership, and lane metadata before
 publishing the replacement. The router and plugin snapshot switch together in
 the serving event loop. Routine refreshes do not stop the process, recreate the
 container, or rebuild the image.
 
 Each ASGI request retains its own revision through completion, including streamed
 responses. The existing request-processing hook selects that revision's native
-router. Quota, capability, fallback, resilience, and performance plugins read the
-same snapshot. Redis quota counters, reservations, holds, and sessions remain in
-their existing namespaces; unchanged native concurrency semaphores are reused.
-Durable accounting receipts record the revision whose quota rules they use.
+router. Capability, fallback, resilience, and performance plugins read the
+same snapshot. Native LiteLLM owns deployment RPM/TPM and cooldowns; its
+existing concurrency semaphores are reused. Previously stored custom quota
+keys are left untouched but are inert after removal of the legacy guard.
+Other Redis holds and OpenCode sessions retain their namespaces.
 
 A rejected replacement leaves the working router serving and records a redacted
 error in `application-failure.json`. The same failed revision retries later;
@@ -137,16 +138,17 @@ container requires an explicit deployment; refresh does not restart it.
   separately. Names beginning with `agent-` or `family-`, plus `browser` and
   `smart-agent`, are reserved.
 - `model_info.provider` supplies a stable provider/account namespace. Preserve
-  its old provider ID when migrating to keep existing Redis quota identities.
+  its old provider ID when migrating to keep existing lane and session identities.
   Without it, the provider name derives from `model_name`.
 - Native `model_info` capability and context fields drive family eligibility.
   Omitted capabilities stay unknown. Additional metadata is preserved; gateway
-  deployment IDs, quota identities, and revision metadata remain gateway-owned.
-- Native `rpm`/`tpm` and `model_info.rate_limits` share a physical-model quota
-  across aliases. `model_info.account_rate_limits` shares quotas across every
-  model on the same provider and credential. Shared limits accept `rpm`, `rpd`,
-  `tpm`, and `tpd`, using rolling minute/day windows. Unknown limits are not
-  invented. Conflicting declarations use the lower limit.
+  deployment IDs, lane identities, and revision metadata remain gateway-owned.
+- Native `litellm_params.rpm`/`tpm` are enforced on individual physical
+  deployments. Inventory `model_info.rate_limits` and
+  `model_info.account_rate_limits` remain descriptive inputs for the retained
+  metadata JSON, **not** a working cross-model account quota. Hourly/daily
+  allowances, multiple overlapping windows, and credits are not locally
+  enforced after removing the legacy guard. See `NATIVE_QUOTA_MIGRATION.md`.
 - Repeat a deployment with another `os.environ/KEY` reference to add an independent
   credential. For non-API-key authentication, declare `model_info.credential_slot`
   explicitly so accounting and egress have a stable credential identity.

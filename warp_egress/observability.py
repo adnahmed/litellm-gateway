@@ -74,6 +74,32 @@ def _response(response: Any, mode: str) -> None:
                  response.request.url.host, response.status_code)
 
 
+async def _observe_provider_rejection(response: Any) -> None:
+    # Deferred Gemini streams can fail after SDK completion logging returned.
+    # Observe the already-buffered error before that exception leaves HTTPX.
+    if response.status_code not in {400, 403}:
+        return
+    ctx = current_egress.get()
+    route = response.request.extensions.get("applypilot_egress_route") or {}
+    if ctx is None or route.get("worker") != ctx.worker_id:
+        return
+    from .provider_policy import provider_for_request
+    provider = provider_for_request({}, ctx.credential_slot)
+    hosts = {"gemini": "generativelanguage.googleapis.com", "groq": "api.groq.com"}
+    if hosts.get(provider) != response.request.url.host:
+        return
+    import httpx
+    from .policy import EgressAction, classify_failure
+    error = httpx.HTTPStatusError(response.text, request=response.request, response=response)
+    event, action = classify_failure(error)
+    if action == EgressAction.HOLD_PROVIDER_EXIT:
+        from .callback import warp_egress_callback
+        try:
+            await warp_egress_callback.hold_provider_exit(ctx, provider, event.value)
+        except Exception:
+            logger.warning("egress_provider_exit_observation_failed provider=%s", provider)
+
+
 def proxy_event_hooks(proxy_url: str, existing: Any = None, *, asynchronous: bool) -> dict[str, list[Any]]:
     """Copy, rather than mutate, hooks belonging to a shared LiteLLM handler."""
     hooks = {name: list(callbacks) for name, callbacks in (existing or {}).items()}
@@ -84,6 +110,7 @@ def proxy_event_hooks(proxy_url: str, existing: Any = None, *, asynchronous: boo
         async def on_response(response: Any) -> None:
             _response(response, "async")
             await prepare_async_error_body(response)
+            await _observe_provider_rejection(response)
     else:
         def on_request(request: Any) -> None:
             _request(request, proxy_url, "sync")

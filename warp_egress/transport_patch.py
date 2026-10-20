@@ -2,13 +2,18 @@ from __future__ import annotations
 
 import inspect
 import os
+from contextlib import contextmanager
+from functools import wraps
 import threading
-from typing import Any
+from types import CoroutineType
+from typing import Any, Awaitable, Callable, ParamSpec, TypeVar
 
-from .context import current_egress
+from .context import current_egress, request_egress
 from .observability import proxy_event_hooks
 
 _PATCHED = False
+_P = ParamSpec("_P")
+_T = TypeVar("_T")
 
 
 class MissingEgressContext(RuntimeError):
@@ -54,6 +59,50 @@ def _guard_default(client, *, asynchronous: bool):
     return client
 
 
+@contextmanager
+def _logging_egress_scope(logging_obj):
+    bindings = request_egress.get()
+    binding = getattr(logging_obj, "_applypilot_egress_binding", None)
+    if binding is None:
+        call_id = getattr(logging_obj, "litellm_call_id", None)
+        candidate = "call:" + call_id if isinstance(call_id, str) and call_id else None
+        if bindings is not None and candidate in bindings:
+            binding = candidate
+    if binding is None:
+        yield
+        return
+    lease = bindings.get(binding) if bindings is not None and isinstance(binding, str) else None
+    if lease is None:
+        raise MissingEgressContext("Deferred HTTP send requires its original verified request lease")
+    token = current_egress.set(lease)
+    try:
+        yield
+    finally:
+        current_egress.reset(token)
+
+
+def _bind_async_post_egress(post: Callable[_P, Awaitable[_T]]) -> Callable[_P, CoroutineType[Any, Any, _T]]:
+    signature = inspect.signature(post)
+
+    @wraps(post)
+    async def scoped_post(*args: _P.args, **kwargs: _P.kwargs) -> _T:
+        logging_obj = signature.bind(*args, **kwargs).arguments.get("logging_obj")
+        with _logging_egress_scope(logging_obj):
+            return await post(*args, **kwargs)
+    return scoped_post
+
+
+def _bind_sync_post_egress(post: Callable[_P, _T]) -> Callable[_P, _T]:
+    signature = inspect.signature(post)
+
+    @wraps(post)
+    def scoped_post(*args: _P.args, **kwargs: _P.kwargs) -> _T:
+        logging_obj = signature.bind(*args, **kwargs).arguments.get("logging_obj")
+        with _logging_egress_scope(logging_obj):
+            return post(*args, **kwargs)
+    return scoped_post
+
+
 
 def validate_transport_contract() -> None:
     """Check required interfaces, never an upstream version or source hash.
@@ -77,6 +126,11 @@ def validate_transport_contract() -> None:
                 class_name + ".client must be a readable/writable property")
         for method in ("create_client", "close"):
             require(callable(getattr(cls, method, None)), class_name + "." + method)
+        post = getattr(cls, "post", None)
+        if not callable(post):
+            raise RuntimeError("Incompatible LiteLLM proxy-egress interface: " + class_name + ".post")
+        require("logging_obj" in inspect.signature(post).parameters,
+                class_name + ".post logging_obj")
     require(inspect.iscoroutinefunction(hh.AsyncHTTPHandler.close), "async close")
     require(not inspect.iscoroutinefunction(hh.HTTPHandler.close), "sync close")
     for name in ("get_ssl_configuration", "get_default_headers", "blocked_cookie_jar"):
@@ -144,7 +198,10 @@ def install_transport_patch() -> None:
     def async_client_getter(self: Any):
         ctx = current_egress.get()
         if ctx is None:
-            return _guard_default(original_async_client_prop.fget(self), asynchronous=True)
+            default_getter = original_async_client_prop.fget
+            if default_getter is None:
+                raise RuntimeError("Async HTTP handler client getter is unavailable")
+            return _guard_default(default_getter(self), asynchronous=True)
         cache = getattr(self, "_warp_proxy_clients", None)
         if cache is None:
             cache = {}
@@ -210,7 +267,10 @@ def install_transport_patch() -> None:
     def sync_client_getter(self: Any):
         ctx = current_egress.get()
         if ctx is None:
-            return _guard_default(original_sync_client_prop.fget(self), asynchronous=False)
+            default_getter = original_sync_client_prop.fget
+            if default_getter is None:
+                raise RuntimeError("Sync HTTP handler client getter is unavailable")
+            return _guard_default(default_getter(self), asynchronous=False)
         cache = getattr(self, "_warp_proxy_clients", None)
         if cache is None:
             cache = {}
@@ -249,6 +309,8 @@ def install_transport_patch() -> None:
     HTTPHandler.create_client = patched_sync_create_client  # type: ignore[assignment]
     HTTPHandler.close = patched_sync_close  # type: ignore[assignment]
 
+    AsyncHTTPHandler.post = _bind_async_post_egress(AsyncHTTPHandler.post)
+    HTTPHandler.post = _bind_sync_post_egress(HTTPHandler.post)
     _PATCHED = True
 
 # Backend-neutral spelling; the original name remains an import compatibility alias.

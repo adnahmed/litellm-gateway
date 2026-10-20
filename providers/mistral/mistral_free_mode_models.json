@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
   "verified_on": "2026-08-28",
-  "last_refresh_utc": "2026-10-12T12:08:04+00:00",
+  "last_refresh_utc": "2026-10-19T18:57:47+00:00",
   "purpose": "Mistral Free-mode model inventory + organization-specific completion limits for LiteLLM",
   "provider": {
     "name": "Mistral AI",
@@ -79,10 +79,10 @@
   "diagnostics": {
     "unmatched_limit_rows": [],
     "removed_since_previous_refresh": [],
-    "last_models_api_count": 46
+    "last_models_api_count": 45
   },
   "counts": {
-    "models_available_to_key": 46,
+    "models_available_to_key": 45,
     "models_with_tpm": 14,
     "models_with_rps": 14
   },
@@ -3416,107 +3416,6 @@
       }
     },
     {
-      "id": "mistral-ocr-4-0",
-      "available_to_key": null,
-      "aliases": [],
-      "archived": false,
-      "max_context_length": 16384,
-      "capabilities": {
-        "completion_chat": false,
-        "function_calling": true,
-        "reasoning": false,
-        "completion_fim": false,
-        "fine_tuning": false,
-        "vision": true,
-        "ocr": true,
-        "classification": false,
-        "moderation": false,
-        "audio": false,
-        "audio_transcription": false,
-        "audio_transcription_realtime": false,
-        "audio_speech": false,
-        "unified_resources": false
-      },
-      "litellm": {
-        "provider": "mistral",
-        "model": "mistral/mistral-ocr-4-0",
-        "api_key_env": "MISTRAL_API_KEY"
-      },
-      "budget_capacity_estimates": {
-        "status": "pricing_missing",
-        "pricing": {
-          "kind": "tokens",
-          "input_per_m": null,
-          "output_per_m": null,
-          "source": null
-        },
-        "monthly_credit_usd": 10.0,
-        "days_for_daily_average": 30,
-        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
-        "profiles": {},
-        "computed_from": {
-          "rps": null,
-          "tpm": null,
-          "input_per_m": null,
-          "output_per_m": null,
-          "monthly_credit_usd": 10.0,
-          "normalized_days": 30
-        }
-      },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
-      "default_model_temperature": 0.0,
-      "billing_model_name": "mistral-ocr-4",
-      "type": "base",
-      "route_contract": {
-        "version": "1.0",
-        "protocol": "openai_chat",
-        "structured_output": {
-          "json_object": {
-            "support": "documented",
-            "wire": "response_format.json_object",
-            "enforcement": "json_syntax",
-            "streaming": null,
-            "source": "https://docs.mistral.ai/api/",
-            "note": null
-          },
-          "json_schema": {
-            "support": "unsupported",
-            "wire": "response_format.json_schema",
-            "enforcement": "best_effort",
-            "streaming": null,
-            "source": "https://docs.mistral.ai/api/",
-            "note": null
-          },
-          "forced_tool_schema": {
-            "support": "unknown",
-            "wire": null,
-            "enforcement": "unknown",
-            "streaming": null,
-            "source": null,
-            "note": null
-          }
-        },
-        "tools": {
-          "support": "documented",
-          "wire": null,
-          "enforcement": "unknown",
-          "streaming": null,
-          "source": "https://docs.mistral.ai/api/",
-          "note": null
-        },
-        "reasoning": {
-          "supported": null,
-          "default": "unknown",
-          "minimum": "unknown",
-          "can_disable": null,
-          "disable_wire": null,
-          "response_fields": [],
-          "shares_completion_budget": null
-        }
-      }
-    },
-    {
       "id": "mistral-ocr-4-1",
       "available_to_key": null,
       "aliases": [
@@ -5387,14 +5286,14 @@
   "raw_source_responses": {
     "models": {
       "url": "https://api.mistral.ai/v1/models",
-      "fetched_at": "2026-10-12T12:08:04+00:00",
+      "fetched_at": "2026-10-19T18:57:47+00:00",
       "body": {
         "object": "list",
         "data": [
           {
             "id": "codestral-2508",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5429,7 +5328,7 @@
           {
             "id": "codestral-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5464,7 +5363,7 @@
           {
             "id": "mistral-code-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5499,7 +5398,7 @@
           {
             "id": "mistral-code-fim-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5534,7 +5433,7 @@
           {
             "id": "labs-leanstral-1-5-1",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5567,7 +5466,7 @@
           {
             "id": "labs-leanstral-1-5",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5600,7 +5499,7 @@
           {
             "id": "ministral-14b-2512",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5633,7 +5532,7 @@
           {
             "id": "ministral-14b-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5666,7 +5565,7 @@
           {
             "id": "ministral-3b-2512",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5699,7 +5598,7 @@
           {
             "id": "ministral-3b-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5732,7 +5631,7 @@
           {
             "id": "ministral-8b-2512",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5765,7 +5664,7 @@
           {
             "id": "ministral-8b-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5798,7 +5697,7 @@
           {
             "id": "mistral-medium-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5838,7 +5737,7 @@
           {
             "id": "mistral-medium",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5878,7 +5777,7 @@
           {
             "id": "mistral-medium-3-5",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5918,7 +5817,7 @@
           {
             "id": "mistral-medium-3.5",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5958,7 +5857,7 @@
           {
             "id": "mistral-medium-3",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5998,7 +5897,7 @@
           {
             "id": "mistral-medium-2604",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6038,7 +5937,7 @@
           {
             "id": "mistral-vibe-cli-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6078,7 +5977,7 @@
           {
             "id": "mistral-vibe-cli-with-tools",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6118,7 +6017,7 @@
           {
             "id": "magistral-medium-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6158,7 +6057,7 @@
           {
             "id": "mistral-small-2603",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6193,7 +6092,7 @@
           {
             "id": "mistral-small-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6228,7 +6127,7 @@
           {
             "id": "mistral-vibe-cli-fast",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6263,7 +6162,7 @@
           {
             "id": "magistral-small-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6298,7 +6197,7 @@
           {
             "id": "voxtral-small-2507",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6316,7 +6215,7 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "voxtral-small-2507",
+            "name": "Voxtral Small Transcribe",
             "description": "A small audio understanding model released in July 2025",
             "max_context_length": 32768,
             "aliases": [
@@ -6331,7 +6230,7 @@
           {
             "id": "voxtral-small-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6349,7 +6248,7 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "voxtral-small-2507",
+            "name": "Voxtral Small Transcribe",
             "description": "A small audio understanding model released in July 2025",
             "max_context_length": 32768,
             "aliases": [
@@ -6364,7 +6263,7 @@
           {
             "id": "codestral-embed",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6397,7 +6296,7 @@
           {
             "id": "codestral-embed-2505",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6430,7 +6329,7 @@
           {
             "id": "mistral-embed-2312",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6463,7 +6362,7 @@
           {
             "id": "mistral-embed",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6496,7 +6395,7 @@
           {
             "id": "mistral-moderation-2603",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6527,7 +6426,7 @@
           {
             "id": "mistral-ocr-2512",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6545,8 +6444,8 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "mistral-ocr-2512",
-            "description": "Official mistral-ocr-2512 Mistral AI model",
+            "name": "Mistral OCR 3.0",
+            "description": "Official Mistral OCR 3.0 Mistral AI model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-3-0",
@@ -6561,7 +6460,7 @@
           {
             "id": "mistral-ocr-3-0",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6579,8 +6478,8 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "mistral-ocr-2512",
-            "description": "Official mistral-ocr-2512 Mistral AI model",
+            "name": "Mistral OCR 3.0",
+            "description": "Official Mistral OCR 3.0 Mistral AI model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-2512",
@@ -6595,7 +6494,7 @@
           {
             "id": "mistral-ocr-3",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6613,8 +6512,8 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "mistral-ocr-2512",
-            "description": "Official mistral-ocr-2512 Mistral AI model",
+            "name": "Mistral OCR 3.0",
+            "description": "Official Mistral OCR 3.0 Mistral AI model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-2512",
@@ -6627,40 +6526,9 @@
             "type": "base"
           },
           {
-            "id": "mistral-ocr-4-0",
-            "object": "model",
-            "created": 1791806884,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": false,
-              "function_calling": true,
-              "reasoning": false,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": true,
-              "ocr": true,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": false
-            },
-            "name": "mistral-ocr-4-0",
-            "description": "Official mistral-ocr-4-0 Mistral AI model",
-            "max_context_length": 16384,
-            "aliases": [],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 0.0,
-            "billing_model_name": "mistral-ocr-4",
-            "type": "base"
-          },
-          {
             "id": "mistral-ocr-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6678,8 +6546,8 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "mistral-ocr-latest",
-            "description": "Official mistral-ocr-latest Mistral AI model",
+            "name": "Mistral OCR 4.1",
+            "description": "Official Mistral OCR 4.1 Mistral AI model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-4",
@@ -6694,7 +6562,7 @@
           {
             "id": "mistral-ocr-4",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6712,8 +6580,8 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "mistral-ocr-latest",
-            "description": "Official mistral-ocr-latest Mistral AI model",
+            "name": "Mistral OCR 4.1",
+            "description": "Official Mistral OCR 4.1 Mistral AI model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-latest",
@@ -6728,7 +6596,7 @@
           {
             "id": "mistral-ocr-4-1",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6746,8 +6614,8 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "mistral-ocr-latest",
-            "description": "Official mistral-ocr-latest Mistral AI model",
+            "name": "Mistral OCR 4.1",
+            "description": "Official Mistral OCR 4.1 Mistral AI model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-latest",
@@ -6762,7 +6630,7 @@
           {
             "id": "voxtral-mini-2602",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6780,8 +6648,8 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "voxtral-mini-2602",
-            "description": "Official voxtral-mini-2602 Mistral AI model",
+            "name": "Voxtral Mini Transcribe",
+            "description": "Official Voxtral Mini Transcribe Mistral AI model",
             "max_context_length": 16384,
             "aliases": [
               "voxtral-mini-latest"
@@ -6795,7 +6663,7 @@
           {
             "id": "voxtral-mini-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6813,8 +6681,8 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "voxtral-mini-2602",
-            "description": "Official voxtral-mini-2602 Mistral AI model",
+            "name": "Voxtral Mini Transcribe",
+            "description": "Official Voxtral Mini Transcribe Mistral AI model",
             "max_context_length": 16384,
             "aliases": [
               "voxtral-mini-2602"
@@ -6828,7 +6696,7 @@
           {
             "id": "voxtral-mini-transcribe-realtime-2602",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6846,7 +6714,7 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "voxtral-mini-transcribe-realtime-2602",
+            "name": "Voxtral Mini Transcribe Realtime",
             "description": "A realtime transcription model released in January 2026",
             "max_context_length": 32768,
             "aliases": [
@@ -6862,7 +6730,7 @@
           {
             "id": "voxtral-mini-realtime-2602",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6880,7 +6748,7 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "voxtral-mini-transcribe-realtime-2602",
+            "name": "Voxtral Mini Transcribe Realtime",
             "description": "A realtime transcription model released in January 2026",
             "max_context_length": 32768,
             "aliases": [
@@ -6896,7 +6764,7 @@
           {
             "id": "voxtral-mini-realtime-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6914,7 +6782,7 @@
               "audio_speech": false,
               "unified_resources": false
             },
-            "name": "voxtral-mini-transcribe-realtime-2602",
+            "name": "Voxtral Mini Transcribe Realtime",
             "description": "A realtime transcription model released in January 2026",
             "max_context_length": 32768,
             "aliases": [
@@ -6930,7 +6798,7 @@
           {
             "id": "voxtral-mini-tts-2603",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6948,7 +6816,7 @@
               "audio_speech": true,
               "unified_resources": false
             },
-            "name": "voxtral-mini-tts-2603",
+            "name": "Voxtral Mini TTS",
             "description": "TTS v1 final checkpoint",
             "max_context_length": 4096,
             "aliases": [
@@ -6963,7 +6831,7 @@
           {
             "id": "voxtral-mini-tts-latest",
             "object": "model",
-            "created": 1791806884,
+            "created": 1792436267,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6981,7 +6849,7 @@
               "audio_speech": true,
               "unified_resources": false
             },
-            "name": "voxtral-mini-tts-2603",
+            "name": "Voxtral Mini TTS",
             "description": "TTS v1 final checkpoint",
             "max_context_length": 4096,
             "aliases": [

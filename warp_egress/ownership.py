@@ -92,3 +92,54 @@ if not p.exists then return 0 end
 redis.call('HSET', KEYS[1], 'last_used_at', ARGV[2])
 return 1
 """
+
+_TRANSPORT_WORKER = """
+if redis.call('EXISTS', KEYS[1]) == 0 then return 0 end
+if ARGV[1] ~= '' and (redis.call('HGET', KEYS[1], 'exit_ip') or '') ~= ARGV[1] then return 0 end
+if ARGV[2] ~= '' and (redis.call('HGET', KEYS[1], 'proxy_url') or '') ~= ARGV[2] then return 0 end
+local t = redis.call('TIME')
+local now = tonumber(t[1]) + tonumber(t[2]) / 1000000
+"""
+TRANSPORT_FAILURE = _TRANSPORT_WORKER + """
+local failures = redis.call('HINCRBY', KEYS[1], 'transport_failures', 1)
+redis.call('HINCRBY', KEYS[1], 'consecutive_failures', 1)
+redis.call('HSET', KEYS[1], 'last_failure_at', tostring(now), 'last_failure_reason', ARGV[3])
+if failures >= tonumber(ARGV[4]) then
+    local until_at = math.max(now + tonumber(ARGV[5]), tonumber(redis.call('HGET', KEYS[1], 'quarantine_until') or '0'))
+    redis.call('HSET', KEYS[1], 'healthy', '0', 'state', 'quarantined', 'quarantine_until', tostring(until_at))
+end
+return failures
+"""
+TRANSPORT_SUCCESS = _TRANSPORT_WORKER + """
+redis.call('HSET', KEYS[1], 'consecutive_failures', '0', 'transport_failures', '0', 'last_success_at', tostring(now))
+return 1
+"""
+UPSERT_WORKER = """
+local p = cjson.decode(ARGV[1])
+local same = (redis.call('HGET', KEYS[1], 'exit_ip') or '') == p.exit_ip
+    and (redis.call('HGET', KEYS[1], 'proxy_url') or '') == p.proxy_url
+local failures = same and tonumber(redis.call('HGET', KEYS[1], 'transport_failures') or '0') or 0
+p.transport_failures = tostring(failures)
+if not same then
+    p.country_code = ''
+    p.country_exit_ip = ''
+    p.country_verified_at = '0'
+    p.country_checked_at = '0'
+    p.country_source = ''
+end
+if same then
+    local t = redis.call('TIME')
+    local now = tonumber(t[1]) + tonumber(t[2]) / 1000000
+    local quarantine = tonumber(redis.call('HGET', KEYS[1], 'quarantine_until') or '0')
+    if quarantine > now then
+        p.healthy = '0'
+        p.state = redis.call('HGET', KEYS[1], 'state') or 'quarantined'
+        p.quarantine_until = tostring(quarantine)
+    end
+    if failures > 0 then
+        p.consecutive_failures = tostring(math.max(failures, tonumber(redis.call('HGET', KEYS[1], 'consecutive_failures') or '0')))
+    end
+end
+for field, value in pairs(p) do redis.call('HSET', KEYS[1], field, value) end
+return 1
+"""
