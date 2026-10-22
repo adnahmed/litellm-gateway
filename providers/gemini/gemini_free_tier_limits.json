@@ -1373,8 +1373,8 @@
     "The numeric limits below are bootstrap/community-observed values, not contractual limits. The updater can replace individual fields with values observed in your own Google 429 QuotaFailure payloads.",
     "RPD means requests per day. LiteLLM can use rpm/tpm for deployment routing/limits; it does not currently expose a normal deployment-level rpd setting."
   ],
-  "last_models_refresh": "2026-10-19T18:57:46+00:00",
-  "last_official_classification_refresh": "2026-10-19T18:57:46+00:00",
+  "last_models_refresh": "2026-10-22T09:45:39+00:00",
+  "last_official_classification_refresh": "2026-10-22T09:45:39+00:00",
   "last_quota_observation": null,
   "limit_semantics": {
     "capacity_estimates": null,
@@ -1640,7 +1640,7 @@
   "raw_source_responses": {
     "models": {
       "url": "https://generativelanguage.googleapis.com/v1beta/models",
-      "fetched_at": "2026-10-19T18:57:46+00:00",
+      "fetched_at": "2026-10-22T09:45:39+00:00",
       "body": [
         {
           "models": [

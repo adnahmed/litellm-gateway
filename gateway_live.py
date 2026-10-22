@@ -214,6 +214,12 @@ def record_applied(snapshot):
     write_json(
         ROOT / "serving.json", {"revision": snapshot.revision, "ready": True, "mode": "live", "pid": os.getpid()}
     )
+    source_revision = os.getenv("GATEWAY_DEPLOYMENT_SOURCE_REVISION")
+    if source_revision:
+        write_json(
+            ROOT / "deployment-source.json",
+            {"source_revision": source_revision, "applied_revision": snapshot.revision, "applied_at": time.time()},
+        )
 
 
 def install():

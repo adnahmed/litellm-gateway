@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
   "verified_on": "2026-08-28",
-  "last_refresh_utc": "2026-10-19T18:57:47+00:00",
+  "last_refresh_utc": "2026-10-22T09:45:41+00:00",
   "purpose": "Mistral Free-mode model inventory + organization-specific completion limits for LiteLLM",
   "provider": {
     "name": "Mistral AI",
@@ -79,10 +79,10 @@
   "diagnostics": {
     "unmatched_limit_rows": [],
     "removed_since_previous_refresh": [],
-    "last_models_api_count": 45
+    "last_models_api_count": 53
   },
   "counts": {
-    "models_available_to_key": 45,
+    "models_available_to_key": 53,
     "models_with_tpm": 14,
     "models_with_rps": 14
   },
@@ -4643,6 +4643,212 @@
       }
     },
     {
+      "id": "voxtral-mini-transcribe-3",
+      "available_to_key": null,
+      "aliases": [
+        "voxtral-mini-transcribe-3-0"
+      ],
+      "archived": false,
+      "max_context_length": 65536,
+      "capabilities": {
+        "completion_chat": false,
+        "function_calling": false,
+        "reasoning": false,
+        "completion_fim": false,
+        "fine_tuning": false,
+        "vision": false,
+        "ocr": false,
+        "classification": false,
+        "moderation": false,
+        "audio": false,
+        "audio_transcription": true,
+        "audio_transcription_realtime": false,
+        "audio_speech": false,
+        "unified_resources": false
+      },
+      "deprecation": null,
+      "deprecation_replacement_model": null,
+      "default_model_temperature": 0.0,
+      "billing_model_name": "voxtral-stt-3-preview",
+      "type": "base",
+      "litellm": {
+        "provider": "mistral",
+        "model": "mistral/voxtral-mini-transcribe-3",
+        "api_key_env": "MISTRAL_API_KEY"
+      },
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "openai_chat",
+        "structured_output": {
+          "json_object": {
+            "support": "documented",
+            "wire": "response_format.json_object",
+            "enforcement": "json_syntax",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "json_schema": {
+            "support": "unsupported",
+            "wire": "response_format.json_schema",
+            "enforcement": "best_effort",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "forced_tool_schema": {
+            "support": "unknown",
+            "wire": null,
+            "enforcement": "unknown",
+            "streaming": null,
+            "source": null,
+            "note": null
+          }
+        },
+        "tools": {
+          "support": "documented",
+          "wire": null,
+          "enforcement": "unknown",
+          "streaming": null,
+          "source": "https://docs.mistral.ai/api/",
+          "note": null
+        },
+        "reasoning": {
+          "supported": null,
+          "default": "unknown",
+          "minimum": "unknown",
+          "can_disable": null,
+          "disable_wire": null,
+          "response_fields": [],
+          "shares_completion_budget": null
+        }
+      },
+      "budget_capacity_estimates": {
+        "status": "pricing_missing",
+        "pricing": {
+          "kind": "tokens",
+          "input_per_m": null,
+          "output_per_m": null,
+          "source": null
+        },
+        "monthly_credit_usd": 10.0,
+        "days_for_daily_average": 30,
+        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
+        "profiles": {},
+        "computed_from": {
+          "rps": null,
+          "tpm": null,
+          "input_per_m": null,
+          "output_per_m": null,
+          "monthly_credit_usd": 10.0,
+          "normalized_days": 30
+        }
+      }
+    },
+    {
+      "id": "voxtral-mini-transcribe-3-0",
+      "available_to_key": null,
+      "aliases": [
+        "voxtral-mini-transcribe-3"
+      ],
+      "archived": false,
+      "max_context_length": 65536,
+      "capabilities": {
+        "completion_chat": false,
+        "function_calling": false,
+        "reasoning": false,
+        "completion_fim": false,
+        "fine_tuning": false,
+        "vision": false,
+        "ocr": false,
+        "classification": false,
+        "moderation": false,
+        "audio": false,
+        "audio_transcription": true,
+        "audio_transcription_realtime": false,
+        "audio_speech": false,
+        "unified_resources": false
+      },
+      "deprecation": null,
+      "deprecation_replacement_model": null,
+      "default_model_temperature": 0.0,
+      "billing_model_name": "voxtral-stt-3-preview",
+      "type": "base",
+      "litellm": {
+        "provider": "mistral",
+        "model": "mistral/voxtral-mini-transcribe-3-0",
+        "api_key_env": "MISTRAL_API_KEY"
+      },
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "openai_chat",
+        "structured_output": {
+          "json_object": {
+            "support": "documented",
+            "wire": "response_format.json_object",
+            "enforcement": "json_syntax",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "json_schema": {
+            "support": "unsupported",
+            "wire": "response_format.json_schema",
+            "enforcement": "best_effort",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "forced_tool_schema": {
+            "support": "unknown",
+            "wire": null,
+            "enforcement": "unknown",
+            "streaming": null,
+            "source": null,
+            "note": null
+          }
+        },
+        "tools": {
+          "support": "documented",
+          "wire": null,
+          "enforcement": "unknown",
+          "streaming": null,
+          "source": "https://docs.mistral.ai/api/",
+          "note": null
+        },
+        "reasoning": {
+          "supported": null,
+          "default": "unknown",
+          "minimum": "unknown",
+          "can_disable": null,
+          "disable_wire": null,
+          "response_fields": [],
+          "shares_completion_budget": null
+        }
+      },
+      "budget_capacity_estimates": {
+        "status": "pricing_missing",
+        "pricing": {
+          "kind": "tokens",
+          "input_per_m": null,
+          "output_per_m": null,
+          "source": null
+        },
+        "monthly_credit_usd": 10.0,
+        "days_for_daily_average": 30,
+        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
+        "profiles": {},
+        "computed_from": {
+          "rps": null,
+          "tpm": null,
+          "input_per_m": null,
+          "output_per_m": null,
+          "monthly_credit_usd": 10.0,
+          "normalized_days": 30
+        }
+      }
+    },
+    {
       "id": "voxtral-mini-transcribe-realtime-2602",
       "available_to_key": null,
       "aliases": [
@@ -4776,6 +4982,212 @@
       }
     },
     {
+      "id": "voxtral-mini-transcribe-realtime-3",
+      "available_to_key": null,
+      "aliases": [
+        "voxtral-mini-transcribe-realtime-3-0"
+      ],
+      "archived": false,
+      "max_context_length": 65536,
+      "capabilities": {
+        "completion_chat": false,
+        "function_calling": false,
+        "reasoning": false,
+        "completion_fim": false,
+        "fine_tuning": false,
+        "vision": false,
+        "ocr": false,
+        "classification": false,
+        "moderation": false,
+        "audio": false,
+        "audio_transcription": false,
+        "audio_transcription_realtime": true,
+        "audio_speech": false,
+        "unified_resources": false
+      },
+      "deprecation": null,
+      "deprecation_replacement_model": null,
+      "default_model_temperature": 0.0,
+      "billing_model_name": "voxtral-stt-3-preview",
+      "type": "base",
+      "litellm": {
+        "provider": "mistral",
+        "model": "mistral/voxtral-mini-transcribe-realtime-3",
+        "api_key_env": "MISTRAL_API_KEY"
+      },
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "openai_chat",
+        "structured_output": {
+          "json_object": {
+            "support": "documented",
+            "wire": "response_format.json_object",
+            "enforcement": "json_syntax",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "json_schema": {
+            "support": "unsupported",
+            "wire": "response_format.json_schema",
+            "enforcement": "best_effort",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "forced_tool_schema": {
+            "support": "unknown",
+            "wire": null,
+            "enforcement": "unknown",
+            "streaming": null,
+            "source": null,
+            "note": null
+          }
+        },
+        "tools": {
+          "support": "documented",
+          "wire": null,
+          "enforcement": "unknown",
+          "streaming": null,
+          "source": "https://docs.mistral.ai/api/",
+          "note": null
+        },
+        "reasoning": {
+          "supported": null,
+          "default": "unknown",
+          "minimum": "unknown",
+          "can_disable": null,
+          "disable_wire": null,
+          "response_fields": [],
+          "shares_completion_budget": null
+        }
+      },
+      "budget_capacity_estimates": {
+        "status": "pricing_missing",
+        "pricing": {
+          "kind": "tokens",
+          "input_per_m": null,
+          "output_per_m": null,
+          "source": null
+        },
+        "monthly_credit_usd": 10.0,
+        "days_for_daily_average": 30,
+        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
+        "profiles": {},
+        "computed_from": {
+          "rps": null,
+          "tpm": null,
+          "input_per_m": null,
+          "output_per_m": null,
+          "monthly_credit_usd": 10.0,
+          "normalized_days": 30
+        }
+      }
+    },
+    {
+      "id": "voxtral-mini-transcribe-realtime-3-0",
+      "available_to_key": null,
+      "aliases": [
+        "voxtral-mini-transcribe-realtime-3"
+      ],
+      "archived": false,
+      "max_context_length": 65536,
+      "capabilities": {
+        "completion_chat": false,
+        "function_calling": false,
+        "reasoning": false,
+        "completion_fim": false,
+        "fine_tuning": false,
+        "vision": false,
+        "ocr": false,
+        "classification": false,
+        "moderation": false,
+        "audio": false,
+        "audio_transcription": false,
+        "audio_transcription_realtime": true,
+        "audio_speech": false,
+        "unified_resources": false
+      },
+      "deprecation": null,
+      "deprecation_replacement_model": null,
+      "default_model_temperature": 0.0,
+      "billing_model_name": "voxtral-stt-3-preview",
+      "type": "base",
+      "litellm": {
+        "provider": "mistral",
+        "model": "mistral/voxtral-mini-transcribe-realtime-3-0",
+        "api_key_env": "MISTRAL_API_KEY"
+      },
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "openai_chat",
+        "structured_output": {
+          "json_object": {
+            "support": "documented",
+            "wire": "response_format.json_object",
+            "enforcement": "json_syntax",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "json_schema": {
+            "support": "unsupported",
+            "wire": "response_format.json_schema",
+            "enforcement": "best_effort",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "forced_tool_schema": {
+            "support": "unknown",
+            "wire": null,
+            "enforcement": "unknown",
+            "streaming": null,
+            "source": null,
+            "note": null
+          }
+        },
+        "tools": {
+          "support": "documented",
+          "wire": null,
+          "enforcement": "unknown",
+          "streaming": null,
+          "source": "https://docs.mistral.ai/api/",
+          "note": null
+        },
+        "reasoning": {
+          "supported": null,
+          "default": "unknown",
+          "minimum": "unknown",
+          "can_disable": null,
+          "disable_wire": null,
+          "response_fields": [],
+          "shares_completion_budget": null
+        }
+      },
+      "budget_capacity_estimates": {
+        "status": "pricing_missing",
+        "pricing": {
+          "kind": "tokens",
+          "input_per_m": null,
+          "output_per_m": null,
+          "source": null
+        },
+        "monthly_credit_usd": 10.0,
+        "days_for_daily_average": 30,
+        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
+        "profiles": {},
+        "computed_from": {
+          "rps": null,
+          "tpm": null,
+          "input_per_m": null,
+          "output_per_m": null,
+          "monthly_credit_usd": 10.0,
+          "normalized_days": 30
+        }
+      }
+    },
+    {
       "id": "voxtral-mini-tts-2603",
       "available_to_key": null,
       "aliases": [
@@ -4904,6 +5316,212 @@
           "disable_wire": null,
           "response_fields": [],
           "shares_completion_budget": null
+        }
+      }
+    },
+    {
+      "id": "voxtral-mini-tts-3",
+      "available_to_key": null,
+      "aliases": [
+        "voxtral-mini-tts-3-0"
+      ],
+      "archived": false,
+      "max_context_length": 4096,
+      "capabilities": {
+        "completion_chat": false,
+        "function_calling": false,
+        "reasoning": false,
+        "completion_fim": false,
+        "fine_tuning": false,
+        "vision": false,
+        "ocr": false,
+        "classification": false,
+        "moderation": false,
+        "audio": false,
+        "audio_transcription": false,
+        "audio_transcription_realtime": false,
+        "audio_speech": true,
+        "unified_resources": false
+      },
+      "deprecation": null,
+      "deprecation_replacement_model": null,
+      "default_model_temperature": 0.3,
+      "billing_model_name": "voxtral-tts-3-preview",
+      "type": "base",
+      "litellm": {
+        "provider": "mistral",
+        "model": "mistral/voxtral-mini-tts-3",
+        "api_key_env": "MISTRAL_API_KEY"
+      },
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "openai_chat",
+        "structured_output": {
+          "json_object": {
+            "support": "documented",
+            "wire": "response_format.json_object",
+            "enforcement": "json_syntax",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "json_schema": {
+            "support": "unsupported",
+            "wire": "response_format.json_schema",
+            "enforcement": "best_effort",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "forced_tool_schema": {
+            "support": "unknown",
+            "wire": null,
+            "enforcement": "unknown",
+            "streaming": null,
+            "source": null,
+            "note": null
+          }
+        },
+        "tools": {
+          "support": "documented",
+          "wire": null,
+          "enforcement": "unknown",
+          "streaming": null,
+          "source": "https://docs.mistral.ai/api/",
+          "note": null
+        },
+        "reasoning": {
+          "supported": null,
+          "default": "unknown",
+          "minimum": "unknown",
+          "can_disable": null,
+          "disable_wire": null,
+          "response_fields": [],
+          "shares_completion_budget": null
+        }
+      },
+      "budget_capacity_estimates": {
+        "status": "pricing_missing",
+        "pricing": {
+          "kind": "tokens",
+          "input_per_m": null,
+          "output_per_m": null,
+          "source": null
+        },
+        "monthly_credit_usd": 10.0,
+        "days_for_daily_average": 30,
+        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
+        "profiles": {},
+        "computed_from": {
+          "rps": null,
+          "tpm": null,
+          "input_per_m": null,
+          "output_per_m": null,
+          "monthly_credit_usd": 10.0,
+          "normalized_days": 30
+        }
+      }
+    },
+    {
+      "id": "voxtral-mini-tts-3-0",
+      "available_to_key": null,
+      "aliases": [
+        "voxtral-mini-tts-3"
+      ],
+      "archived": false,
+      "max_context_length": 4096,
+      "capabilities": {
+        "completion_chat": false,
+        "function_calling": false,
+        "reasoning": false,
+        "completion_fim": false,
+        "fine_tuning": false,
+        "vision": false,
+        "ocr": false,
+        "classification": false,
+        "moderation": false,
+        "audio": false,
+        "audio_transcription": false,
+        "audio_transcription_realtime": false,
+        "audio_speech": true,
+        "unified_resources": false
+      },
+      "deprecation": null,
+      "deprecation_replacement_model": null,
+      "default_model_temperature": 0.3,
+      "billing_model_name": "voxtral-tts-3-preview",
+      "type": "base",
+      "litellm": {
+        "provider": "mistral",
+        "model": "mistral/voxtral-mini-tts-3-0",
+        "api_key_env": "MISTRAL_API_KEY"
+      },
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "openai_chat",
+        "structured_output": {
+          "json_object": {
+            "support": "documented",
+            "wire": "response_format.json_object",
+            "enforcement": "json_syntax",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "json_schema": {
+            "support": "unsupported",
+            "wire": "response_format.json_schema",
+            "enforcement": "best_effort",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "forced_tool_schema": {
+            "support": "unknown",
+            "wire": null,
+            "enforcement": "unknown",
+            "streaming": null,
+            "source": null,
+            "note": null
+          }
+        },
+        "tools": {
+          "support": "documented",
+          "wire": null,
+          "enforcement": "unknown",
+          "streaming": null,
+          "source": "https://docs.mistral.ai/api/",
+          "note": null
+        },
+        "reasoning": {
+          "supported": null,
+          "default": "unknown",
+          "minimum": "unknown",
+          "can_disable": null,
+          "disable_wire": null,
+          "response_fields": [],
+          "shares_completion_budget": null
+        }
+      },
+      "budget_capacity_estimates": {
+        "status": "pricing_missing",
+        "pricing": {
+          "kind": "tokens",
+          "input_per_m": null,
+          "output_per_m": null,
+          "source": null
+        },
+        "monthly_credit_usd": 10.0,
+        "days_for_daily_average": 30,
+        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
+        "profiles": {},
+        "computed_from": {
+          "rps": null,
+          "tpm": null,
+          "input_per_m": null,
+          "output_per_m": null,
+          "monthly_credit_usd": 10.0,
+          "normalized_days": 30
         }
       }
     },
@@ -5218,6 +5836,212 @@
           "shares_completion_budget": null
         }
       }
+    },
+    {
+      "id": "voxtral-small-transcribe-3",
+      "available_to_key": null,
+      "aliases": [
+        "voxtral-small-transcribe-3-0"
+      ],
+      "archived": false,
+      "max_context_length": 65536,
+      "capabilities": {
+        "completion_chat": false,
+        "function_calling": false,
+        "reasoning": false,
+        "completion_fim": false,
+        "fine_tuning": false,
+        "vision": false,
+        "ocr": false,
+        "classification": false,
+        "moderation": false,
+        "audio": false,
+        "audio_transcription": true,
+        "audio_transcription_realtime": false,
+        "audio_speech": false,
+        "unified_resources": false
+      },
+      "deprecation": null,
+      "deprecation_replacement_model": null,
+      "default_model_temperature": 0.0,
+      "billing_model_name": "voxtral-stt-3-preview",
+      "type": "base",
+      "litellm": {
+        "provider": "mistral",
+        "model": "mistral/voxtral-small-transcribe-3",
+        "api_key_env": "MISTRAL_API_KEY"
+      },
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "openai_chat",
+        "structured_output": {
+          "json_object": {
+            "support": "documented",
+            "wire": "response_format.json_object",
+            "enforcement": "json_syntax",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "json_schema": {
+            "support": "unsupported",
+            "wire": "response_format.json_schema",
+            "enforcement": "best_effort",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "forced_tool_schema": {
+            "support": "unknown",
+            "wire": null,
+            "enforcement": "unknown",
+            "streaming": null,
+            "source": null,
+            "note": null
+          }
+        },
+        "tools": {
+          "support": "documented",
+          "wire": null,
+          "enforcement": "unknown",
+          "streaming": null,
+          "source": "https://docs.mistral.ai/api/",
+          "note": null
+        },
+        "reasoning": {
+          "supported": null,
+          "default": "unknown",
+          "minimum": "unknown",
+          "can_disable": null,
+          "disable_wire": null,
+          "response_fields": [],
+          "shares_completion_budget": null
+        }
+      },
+      "budget_capacity_estimates": {
+        "status": "pricing_missing",
+        "pricing": {
+          "kind": "tokens",
+          "input_per_m": null,
+          "output_per_m": null,
+          "source": null
+        },
+        "monthly_credit_usd": 10.0,
+        "days_for_daily_average": 30,
+        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
+        "profiles": {},
+        "computed_from": {
+          "rps": null,
+          "tpm": null,
+          "input_per_m": null,
+          "output_per_m": null,
+          "monthly_credit_usd": 10.0,
+          "normalized_days": 30
+        }
+      }
+    },
+    {
+      "id": "voxtral-small-transcribe-3-0",
+      "available_to_key": null,
+      "aliases": [
+        "voxtral-small-transcribe-3"
+      ],
+      "archived": false,
+      "max_context_length": 65536,
+      "capabilities": {
+        "completion_chat": false,
+        "function_calling": false,
+        "reasoning": false,
+        "completion_fim": false,
+        "fine_tuning": false,
+        "vision": false,
+        "ocr": false,
+        "classification": false,
+        "moderation": false,
+        "audio": false,
+        "audio_transcription": true,
+        "audio_transcription_realtime": false,
+        "audio_speech": false,
+        "unified_resources": false
+      },
+      "deprecation": null,
+      "deprecation_replacement_model": null,
+      "default_model_temperature": 0.0,
+      "billing_model_name": "voxtral-stt-3-preview",
+      "type": "base",
+      "litellm": {
+        "provider": "mistral",
+        "model": "mistral/voxtral-small-transcribe-3-0",
+        "api_key_env": "MISTRAL_API_KEY"
+      },
+      "route_contract": {
+        "version": "1.0",
+        "protocol": "openai_chat",
+        "structured_output": {
+          "json_object": {
+            "support": "documented",
+            "wire": "response_format.json_object",
+            "enforcement": "json_syntax",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "json_schema": {
+            "support": "unsupported",
+            "wire": "response_format.json_schema",
+            "enforcement": "best_effort",
+            "streaming": null,
+            "source": "https://docs.mistral.ai/api/",
+            "note": null
+          },
+          "forced_tool_schema": {
+            "support": "unknown",
+            "wire": null,
+            "enforcement": "unknown",
+            "streaming": null,
+            "source": null,
+            "note": null
+          }
+        },
+        "tools": {
+          "support": "documented",
+          "wire": null,
+          "enforcement": "unknown",
+          "streaming": null,
+          "source": "https://docs.mistral.ai/api/",
+          "note": null
+        },
+        "reasoning": {
+          "supported": null,
+          "default": "unknown",
+          "minimum": "unknown",
+          "can_disable": null,
+          "disable_wire": null,
+          "response_fields": [],
+          "shares_completion_budget": null
+        }
+      },
+      "budget_capacity_estimates": {
+        "status": "pricing_missing",
+        "pricing": {
+          "kind": "tokens",
+          "input_per_m": null,
+          "output_per_m": null,
+          "source": null
+        },
+        "monthly_credit_usd": 10.0,
+        "days_for_daily_average": 30,
+        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
+        "profiles": {},
+        "computed_from": {
+          "rps": null,
+          "tpm": null,
+          "input_per_m": null,
+          "output_per_m": null,
+          "monthly_credit_usd": 10.0,
+          "normalized_days": 30
+        }
+      }
     }
   ],
   "capacity_estimation": {
@@ -5286,14 +6110,14 @@
   "raw_source_responses": {
     "models": {
       "url": "https://api.mistral.ai/v1/models",
-      "fetched_at": "2026-10-19T18:57:47+00:00",
+      "fetched_at": "2026-10-22T09:45:41+00:00",
       "body": {
         "object": "list",
         "data": [
           {
             "id": "codestral-2508",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5323,12 +6147,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "codestral-2508",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "codestral-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5358,12 +6184,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "codestral-2508",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-code-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5393,12 +6221,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "codestral-2508",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-code-fim-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5428,12 +6258,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "codestral-2508",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "labs-leanstral-1-5-1",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5461,12 +6293,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "labs-leanstral-1-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "labs-leanstral-1-5",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5494,12 +6328,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "labs-leanstral-1-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "ministral-14b-2512",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5527,12 +6363,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "ministral-14b-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "ministral-14b-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5560,12 +6398,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "ministral-14b-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "ministral-3b-2512",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5593,12 +6433,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "ministral-3b-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "ministral-3b-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5626,12 +6468,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "ministral-3b-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "ministral-8b-2512",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5659,12 +6503,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "ministral-8b-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "ministral-8b-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5692,12 +6538,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "ministral-8b-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-medium-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5732,12 +6580,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-medium",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5772,12 +6622,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-medium-3-5",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5812,12 +6664,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-medium-3.5",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5852,12 +6706,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-medium-3",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5892,12 +6748,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-medium-2604",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5932,12 +6790,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-vibe-cli-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -5972,12 +6832,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-vibe-cli-with-tools",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6012,12 +6874,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "magistral-medium-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6052,12 +6916,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 1.0,
             "billing_model_name": "mistral-medium-3-5",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-small-2603",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6087,12 +6953,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "mistral-small-2603",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-small-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6122,12 +6990,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "mistral-small-2603",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-vibe-cli-fast",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6157,12 +7027,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "mistral-small-2603",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "magistral-small-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6192,12 +7064,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "mistral-small-2603",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "voxtral-small-2507",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6225,12 +7099,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.2,
             "billing_model_name": "voxtral-small-2507",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "voxtral-small-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6258,12 +7134,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.2,
             "billing_model_name": "voxtral-small-2507",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "codestral-embed",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6291,12 +7169,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": null,
             "billing_model_name": "codestral-embed-2505",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "codestral-embed-2505",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6324,12 +7204,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": null,
             "billing_model_name": "codestral-embed-2505",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-embed-2312",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6357,12 +7239,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": null,
             "billing_model_name": "mistral-embed",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-embed",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6390,12 +7274,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": null,
             "billing_model_name": "mistral-embed",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-moderation-2603",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6421,12 +7307,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": null,
             "billing_model_name": "mistral-moderation-2603",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-ocr-2512",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6455,12 +7343,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "mistral-ocr-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-ocr-3-0",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6489,12 +7379,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "mistral-ocr-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-ocr-3",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6523,12 +7415,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "mistral-ocr-2512",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-ocr-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6557,12 +7451,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "mistral-ocr-4",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-ocr-4",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6591,12 +7487,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "mistral-ocr-4",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "mistral-ocr-4-1",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6625,12 +7523,14 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "mistral-ocr-4",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": null
           },
           {
             "id": "voxtral-mini-2602",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6658,12 +7558,42 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-2602",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "offline"
+              ],
+              "diarization": true,
+              "speaker_references": false,
+              "context_bias": true,
+              "turn_detection": false,
+              "timestamp_granularities": [
+                "segment",
+                "word"
+              ],
+              "languages": [
+                "ar",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "hi",
+                "it",
+                "nl",
+                "pt",
+                "zh",
+                "ru",
+                "ko",
+                "ja"
+              ],
+              "streaming_delays_ms": []
+            },
+            "audio_speech_capabilities": null
           },
           {
             "id": "voxtral-mini-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6691,12 +7621,256 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-2602",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "offline"
+              ],
+              "diarization": true,
+              "speaker_references": false,
+              "context_bias": true,
+              "turn_detection": false,
+              "timestamp_granularities": [
+                "segment",
+                "word"
+              ],
+              "languages": [
+                "ar",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "hi",
+                "it",
+                "nl",
+                "pt",
+                "zh",
+                "ru",
+                "ko",
+                "ja"
+              ],
+              "streaming_delays_ms": []
+            },
+            "audio_speech_capabilities": null
+          },
+          {
+            "id": "voxtral-mini-transcribe-3",
+            "object": "model",
+            "created": 1792662341,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": true,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "Voxtral Mini Transcribe 3.0",
+            "description": "Fast, cost-effective transcription with diarization in 40+ languages - ideal for high-volume audio processing at scale.",
+            "max_context_length": 65536,
+            "aliases": [
+              "voxtral-mini-transcribe-3-0"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.0,
+            "billing_model_name": "voxtral-stt-3-preview",
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "offline"
+              ],
+              "diarization": true,
+              "speaker_references": true,
+              "context_bias": true,
+              "turn_detection": false,
+              "timestamp_granularities": [
+                "segment"
+              ],
+              "languages": [
+                "ar",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "hi",
+                "it",
+                "nl",
+                "pt",
+                "zh",
+                "ru",
+                "ko",
+                "ja",
+                "id",
+                "tr",
+                "vi",
+                "sv",
+                "pl",
+                "th",
+                "tl",
+                "no",
+                "da",
+                "hu",
+                "cs",
+                "uk",
+                "ro",
+                "ms",
+                "ca",
+                "el",
+                "sk",
+                "fi",
+                "lv",
+                "km",
+                "pa",
+                "ta",
+                "my",
+                "bg",
+                "mr",
+                "ur",
+                "et",
+                "te",
+                "gu",
+                "kn",
+                "fa",
+                "sl",
+                "ml",
+                "is",
+                "bn",
+                "hr",
+                "mk",
+                "eu",
+                "sr",
+                "ps",
+                "lb",
+                "ga",
+                "or",
+                "lt",
+                "mt"
+              ],
+              "streaming_delays_ms": []
+            },
+            "audio_speech_capabilities": null
+          },
+          {
+            "id": "voxtral-mini-transcribe-3-0",
+            "object": "model",
+            "created": 1792662341,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": true,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "Voxtral Mini Transcribe 3.0",
+            "description": "Fast, cost-effective transcription with diarization in 40+ languages - ideal for high-volume audio processing at scale.",
+            "max_context_length": 65536,
+            "aliases": [
+              "voxtral-mini-transcribe-3"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.0,
+            "billing_model_name": "voxtral-stt-3-preview",
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "offline"
+              ],
+              "diarization": true,
+              "speaker_references": true,
+              "context_bias": true,
+              "turn_detection": false,
+              "timestamp_granularities": [
+                "segment"
+              ],
+              "languages": [
+                "ar",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "hi",
+                "it",
+                "nl",
+                "pt",
+                "zh",
+                "ru",
+                "ko",
+                "ja",
+                "id",
+                "tr",
+                "vi",
+                "sv",
+                "pl",
+                "th",
+                "tl",
+                "no",
+                "da",
+                "hu",
+                "cs",
+                "uk",
+                "ro",
+                "ms",
+                "ca",
+                "el",
+                "sk",
+                "fi",
+                "lv",
+                "km",
+                "pa",
+                "ta",
+                "my",
+                "bg",
+                "mr",
+                "ur",
+                "et",
+                "te",
+                "gu",
+                "kn",
+                "fa",
+                "sl",
+                "ml",
+                "is",
+                "bn",
+                "hr",
+                "mk",
+                "eu",
+                "sr",
+                "ps",
+                "lb",
+                "ga",
+                "or",
+                "lt",
+                "mt"
+              ],
+              "streaming_delays_ms": []
+            },
+            "audio_speech_capabilities": null
           },
           {
             "id": "voxtral-mini-transcribe-realtime-2602",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6725,12 +7899,34 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-realtime-2602",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "realtime"
+              ],
+              "diarization": false,
+              "speaker_references": false,
+              "context_bias": false,
+              "turn_detection": false,
+              "timestamp_granularities": [],
+              "languages": [],
+              "streaming_delays_ms": [
+                {
+                  "min": 80,
+                  "max": 1200
+                },
+                {
+                  "min": 2400,
+                  "max": 2400
+                }
+              ]
+            },
+            "audio_speech_capabilities": null
           },
           {
             "id": "voxtral-mini-realtime-2602",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6759,12 +7955,34 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-realtime-2602",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "realtime"
+              ],
+              "diarization": false,
+              "speaker_references": false,
+              "context_bias": false,
+              "turn_detection": false,
+              "timestamp_granularities": [],
+              "languages": [],
+              "streaming_delays_ms": [
+                {
+                  "min": 80,
+                  "max": 1200
+                },
+                {
+                  "min": 2400,
+                  "max": 2400
+                }
+              ]
+            },
+            "audio_speech_capabilities": null
           },
           {
             "id": "voxtral-mini-realtime-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6793,12 +8011,476 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-realtime-2602",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "realtime"
+              ],
+              "diarization": false,
+              "speaker_references": false,
+              "context_bias": false,
+              "turn_detection": false,
+              "timestamp_granularities": [],
+              "languages": [],
+              "streaming_delays_ms": [
+                {
+                  "min": 80,
+                  "max": 1200
+                },
+                {
+                  "min": 2400,
+                  "max": 2400
+                }
+              ]
+            },
+            "audio_speech_capabilities": null
+          },
+          {
+            "id": "voxtral-mini-transcribe-realtime-3",
+            "object": "model",
+            "created": 1792662341,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": true,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "Voxtral Mini Transcribe Realtime 3.0",
+            "description": "Fast, cost-effective streaming transcription with diarization in 40+ languages - ideal for high-volume audio processing at scale.",
+            "max_context_length": 65536,
+            "aliases": [
+              "voxtral-mini-transcribe-realtime-3-0"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.0,
+            "billing_model_name": "voxtral-stt-3-preview",
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "realtime"
+              ],
+              "diarization": true,
+              "speaker_references": true,
+              "context_bias": true,
+              "turn_detection": true,
+              "timestamp_granularities": [],
+              "languages": [
+                "ar",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "hi",
+                "it",
+                "nl",
+                "pt",
+                "zh",
+                "ru",
+                "ko",
+                "ja",
+                "id",
+                "tr",
+                "vi",
+                "sv",
+                "pl",
+                "th",
+                "tl",
+                "no",
+                "da",
+                "hu",
+                "cs",
+                "uk",
+                "ro",
+                "ms",
+                "ca",
+                "el",
+                "sk",
+                "fi",
+                "lv",
+                "km",
+                "pa",
+                "ta",
+                "my",
+                "bg",
+                "mr",
+                "ur",
+                "et",
+                "te",
+                "gu",
+                "kn",
+                "fa",
+                "sl",
+                "ml",
+                "is",
+                "bn",
+                "hr",
+                "mk",
+                "eu",
+                "sr",
+                "ps",
+                "lb",
+                "ga",
+                "or",
+                "lt",
+                "mt"
+              ],
+              "streaming_delays_ms": [
+                {
+                  "min": 80,
+                  "max": 1200
+                },
+                {
+                  "min": 2400,
+                  "max": 2400
+                }
+              ]
+            },
+            "audio_speech_capabilities": null
+          },
+          {
+            "id": "voxtral-mini-transcribe-realtime-3-0",
+            "object": "model",
+            "created": 1792662341,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": true,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "Voxtral Mini Transcribe Realtime 3.0",
+            "description": "Fast, cost-effective streaming transcription with diarization in 40+ languages - ideal for high-volume audio processing at scale.",
+            "max_context_length": 65536,
+            "aliases": [
+              "voxtral-mini-transcribe-realtime-3"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.0,
+            "billing_model_name": "voxtral-stt-3-preview",
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "realtime"
+              ],
+              "diarization": true,
+              "speaker_references": true,
+              "context_bias": true,
+              "turn_detection": true,
+              "timestamp_granularities": [],
+              "languages": [
+                "ar",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "hi",
+                "it",
+                "nl",
+                "pt",
+                "zh",
+                "ru",
+                "ko",
+                "ja",
+                "id",
+                "tr",
+                "vi",
+                "sv",
+                "pl",
+                "th",
+                "tl",
+                "no",
+                "da",
+                "hu",
+                "cs",
+                "uk",
+                "ro",
+                "ms",
+                "ca",
+                "el",
+                "sk",
+                "fi",
+                "lv",
+                "km",
+                "pa",
+                "ta",
+                "my",
+                "bg",
+                "mr",
+                "ur",
+                "et",
+                "te",
+                "gu",
+                "kn",
+                "fa",
+                "sl",
+                "ml",
+                "is",
+                "bn",
+                "hr",
+                "mk",
+                "eu",
+                "sr",
+                "ps",
+                "lb",
+                "ga",
+                "or",
+                "lt",
+                "mt"
+              ],
+              "streaming_delays_ms": [
+                {
+                  "min": 80,
+                  "max": 1200
+                },
+                {
+                  "min": 2400,
+                  "max": 2400
+                }
+              ]
+            },
+            "audio_speech_capabilities": null
+          },
+          {
+            "id": "voxtral-small-transcribe-3",
+            "object": "model",
+            "created": 1792662341,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": true,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "Voxtral Small Transcribe 3.0",
+            "description": "Our most accurate transcription model, with state-of-the-art multilingual transcription, diarization and context-biasing in 40+ languages.",
+            "max_context_length": 65536,
+            "aliases": [
+              "voxtral-small-transcribe-3-0"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.0,
+            "billing_model_name": "voxtral-stt-3-preview",
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "offline"
+              ],
+              "diarization": true,
+              "speaker_references": true,
+              "context_bias": true,
+              "turn_detection": false,
+              "timestamp_granularities": [
+                "segment"
+              ],
+              "languages": [
+                "ar",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "hi",
+                "it",
+                "nl",
+                "pt",
+                "zh",
+                "ru",
+                "ko",
+                "ja",
+                "id",
+                "tr",
+                "vi",
+                "sv",
+                "pl",
+                "th",
+                "tl",
+                "no",
+                "da",
+                "hu",
+                "cs",
+                "uk",
+                "ro",
+                "ms",
+                "ca",
+                "el",
+                "sk",
+                "fi",
+                "lv",
+                "km",
+                "pa",
+                "ta",
+                "my",
+                "bg",
+                "mr",
+                "ur",
+                "et",
+                "te",
+                "gu",
+                "kn",
+                "fa",
+                "sl",
+                "ml",
+                "is",
+                "bn",
+                "hr",
+                "mk",
+                "eu",
+                "sr",
+                "ps",
+                "lb",
+                "ga",
+                "or",
+                "lt",
+                "mt"
+              ],
+              "streaming_delays_ms": []
+            },
+            "audio_speech_capabilities": null
+          },
+          {
+            "id": "voxtral-small-transcribe-3-0",
+            "object": "model",
+            "created": 1792662341,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": true,
+              "audio_transcription_realtime": false,
+              "audio_speech": false,
+              "unified_resources": false
+            },
+            "name": "Voxtral Small Transcribe 3.0",
+            "description": "Our most accurate transcription model, with state-of-the-art multilingual transcription, diarization and context-biasing in 40+ languages.",
+            "max_context_length": 65536,
+            "aliases": [
+              "voxtral-small-transcribe-3"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.0,
+            "billing_model_name": "voxtral-stt-3-preview",
+            "type": "base",
+            "audio_transcription_capabilities": {
+              "modes": [
+                "offline"
+              ],
+              "diarization": true,
+              "speaker_references": true,
+              "context_bias": true,
+              "turn_detection": false,
+              "timestamp_granularities": [
+                "segment"
+              ],
+              "languages": [
+                "ar",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "hi",
+                "it",
+                "nl",
+                "pt",
+                "zh",
+                "ru",
+                "ko",
+                "ja",
+                "id",
+                "tr",
+                "vi",
+                "sv",
+                "pl",
+                "th",
+                "tl",
+                "no",
+                "da",
+                "hu",
+                "cs",
+                "uk",
+                "ro",
+                "ms",
+                "ca",
+                "el",
+                "sk",
+                "fi",
+                "lv",
+                "km",
+                "pa",
+                "ta",
+                "my",
+                "bg",
+                "mr",
+                "ur",
+                "et",
+                "te",
+                "gu",
+                "kn",
+                "fa",
+                "sl",
+                "ml",
+                "is",
+                "bn",
+                "hr",
+                "mk",
+                "eu",
+                "sr",
+                "ps",
+                "lb",
+                "ga",
+                "or",
+                "lt",
+                "mt"
+              ],
+              "streaming_delays_ms": []
+            },
+            "audio_speech_capabilities": null
           },
           {
             "id": "voxtral-mini-tts-2603",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6826,12 +8508,27 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "voxtral-mini-tts-2603",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": {
+              "modes": [
+                "offline"
+              ],
+              "instruction": false,
+              "conversation_history": false,
+              "response_formats": [
+                "pcm",
+                "wav",
+                "mp3",
+                "flac",
+                "opus"
+              ]
+            }
           },
           {
             "id": "voxtral-mini-tts-latest",
             "object": "model",
-            "created": 1792436267,
+            "created": 1792662341,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -6859,7 +8556,120 @@
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
             "billing_model_name": "voxtral-mini-tts-2603",
-            "type": "base"
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": {
+              "modes": [
+                "offline"
+              ],
+              "instruction": false,
+              "conversation_history": false,
+              "response_formats": [
+                "pcm",
+                "wav",
+                "mp3",
+                "flac",
+                "opus"
+              ]
+            }
+          },
+          {
+            "id": "voxtral-mini-tts-3-0",
+            "object": "model",
+            "created": 1792662341,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": true,
+              "unified_resources": false
+            },
+            "name": "Voxtral Mini TTS 3.0",
+            "description": "Text-to-speech model that generates natural, expressive speech with controllable emotion and pace in 35+ languages and 50+ dialects.",
+            "max_context_length": 4096,
+            "aliases": [
+              "voxtral-mini-tts-3"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.3,
+            "billing_model_name": "voxtral-tts-3-preview",
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": {
+              "modes": [
+                "offline",
+                "realtime"
+              ],
+              "instruction": false,
+              "conversation_history": true,
+              "response_formats": [
+                "pcm",
+                "wav",
+                "mp3",
+                "flac",
+                "opus"
+              ]
+            }
+          },
+          {
+            "id": "voxtral-mini-tts-3",
+            "object": "model",
+            "created": 1792662341,
+            "owned_by": "mistralai",
+            "capabilities": {
+              "completion_chat": false,
+              "function_calling": false,
+              "reasoning": false,
+              "completion_fim": false,
+              "fine_tuning": false,
+              "vision": false,
+              "ocr": false,
+              "classification": false,
+              "moderation": false,
+              "audio": false,
+              "audio_transcription": false,
+              "audio_transcription_realtime": false,
+              "audio_speech": true,
+              "unified_resources": false
+            },
+            "name": "Voxtral Mini TTS 3.0",
+            "description": "Text-to-speech model that generates natural, expressive speech with controllable emotion and pace in 35+ languages and 50+ dialects.",
+            "max_context_length": 4096,
+            "aliases": [
+              "voxtral-mini-tts-3-0"
+            ],
+            "deprecation": null,
+            "deprecation_replacement_model": null,
+            "default_model_temperature": 0.3,
+            "billing_model_name": "voxtral-tts-3-preview",
+            "type": "base",
+            "audio_transcription_capabilities": null,
+            "audio_speech_capabilities": {
+              "modes": [
+                "offline",
+                "realtime"
+              ],
+              "instruction": false,
+              "conversation_history": true,
+              "response_formats": [
+                "pcm",
+                "wav",
+                "mp3",
+                "flac",
+                "opus"
+              ]
+            }
           }
         ]
       }

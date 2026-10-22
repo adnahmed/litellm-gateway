@@ -82,17 +82,17 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
-from html.parser import HTMLParser
 import os
 import re
 import sys
 import urllib.parse
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from common import fs, http, parse  # noqa: E402
-from common.contracts import capability, route_contract  # noqa: E402
+from common import fs, http, parse
+from common.contracts import capability, route_contract
 from common.yaml import yaml_quote
 
 now_utc = fs.now_utc
@@ -177,7 +177,9 @@ def norm_name(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.lower())
 
 
-def parse_zen_docs(doc_html: str) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]], dict[str, dict[str, str]]]:
+def parse_zen_docs(
+    doc_html: str,
+) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]], dict[str, dict[str, str]]]:
     """
     Return:
       endpoint_by_normalized_name
@@ -212,12 +214,23 @@ def parse_zen_docs(doc_html: str) -> tuple[dict[str, dict[str, str]], dict[str, 
                 if len(row) < 3:
                     continue
                 display, model_id, endpoint = row[0], row[1], row[2]
-                if not model_id or "opencode.ai/zen/" not in endpoint:
+                endpoint = urllib.parse.urljoin(ZEN_DOCS_URL, endpoint.strip("` "))
+                url = urllib.parse.urlsplit(endpoint)
+                if (
+                    not model_id.strip("` ")
+                    or url.scheme != "https"
+                    or url.hostname != "opencode.ai"
+                    or url.username is not None
+                    or url.password is not None
+                    or url.port not in (None, 443)
+                    or url.query
+                    or url.fragment
+                ):
                     continue
                 sdk = row[3] if len(row) > 3 else ""
                 endpoints[norm_name(display)] = {
                     "display_name": display,
-                    "model_id": model_id.strip(),
+                    "model_id": model_id.strip("` "),
                     "endpoint": endpoint.strip("` "),
                     "ai_sdk_package": sdk.strip("` "),
                 }
@@ -251,6 +264,20 @@ def parse_zen_docs(doc_html: str) -> tuple[dict[str, dict[str, str]], dict[str, 
     # A recognized table with no free rows (including no model rows) is valid.
     if not pricing_table_found:
         raise RuntimeError("OpenCode pricing table not found; cannot verify current free pricing")
+
+    unmatched_free = [
+        price["display_name"]
+        for name, price in pricing.items()
+        if is_free_price(price["input"])
+        and is_free_price(price["output"])
+        and name not in endpoints
+        and name not in deprecated
+    ]
+    if unmatched_free:
+        raise RuntimeError(
+            "OpenCode free pricing rows have no trusted endpoint mapping; "
+            "retaining the previous inventory: " + ", ".join(unmatched_free)
+        )
 
     return endpoints, pricing, deprecated
 
@@ -392,9 +419,7 @@ def preserve_observed_limits(record: dict[str, Any], previous: dict[str, Any] | 
             record["rate_limits"][field] = old[field]
 
     if any(old.get(k) is not None for k in ("rpm", "tpm", "rpd", "tpd")):
-        record["rate_limits"]["status"] = old.get(
-            "status", "preserved_account_specific_observation"
-        )
+        record["rate_limits"]["status"] = old.get("status", "preserved_account_specific_observation")
         if old.get("source"):
             record["rate_limits"]["source"] = old["source"]
         if old.get("observed_at"):
@@ -434,9 +459,7 @@ def build_inventory(
         live_metadata_source = "zen_models"
 
     old_by_id = {
-        x.get("model_id"): x
-        for x in previous.get("free_models", [])
-        if isinstance(x, dict) and x.get("model_id")
+        x.get("model_id"): x for x in previous.get("free_models", []) if isinstance(x, dict) and x.get("model_id")
     }
 
     records: list[dict[str, Any]] = []
@@ -471,7 +494,7 @@ def build_inventory(
         # item is important enough to record as unavailable rather than silently use.
         available = live_item is not None
 
-        path = urllib.parse.urlparse(endpoint["endpoint"]).path
+        path = urllib.parse.urlparse(endpoint["endpoint"]).path.rstrip("/")
         if path.endswith("/chat/completions"):
             protocol = "openai_chat_completions"
         elif path.endswith("/responses"):
@@ -503,9 +526,23 @@ def build_inventory(
         if md is None and use_models_dev:
             md = (old_by_id.get(model_id) or {}).get("models_dev")
 
-        md_caps = ((md or {}).get("capabilities") or {})
+        md_caps = (md or {}).get("capabilities") or {}
         md_params = md_caps.get("supported_parameters") or []
-        rc = route_contract(protocol="openai_chat", json_object=capability("reported", wire="response_format.json_object", enforcement="unknown", source="https://models.dev/"), json_schema=capability("reported" if any(x in md_params for x in ("structured_outputs", "response_format", "json_schema")) else "unsupported", wire="response_format.json_schema", enforcement="unknown", source="https://models.dev/"), tools=capability("reported", source="https://models.dev/"))
+        rc = route_contract(
+            protocol="openai_chat",
+            json_object=capability(
+                "reported", wire="response_format.json_object", enforcement="unknown", source="https://models.dev/"
+            ),
+            json_schema=capability(
+                "reported"
+                if any(x in md_params for x in ("structured_outputs", "response_format", "json_schema"))
+                else "unsupported",
+                wire="response_format.json_schema",
+                enforcement="unknown",
+                source="https://models.dev/",
+            ),
+            tools=capability("reported", source="https://models.dev/"),
+        )
         record: dict[str, Any] = {
             "model_id": model_id,
             "display_name": endpoint["display_name"],
@@ -541,7 +578,9 @@ def build_inventory(
                     else "protocol_specific_manual_configuration"
                 ),
                 "model": f"openai/{model_id}" if protocol == "openai_chat_completions" else None,
-                "api_base": ZEN_BASE if protocol == "openai_chat_completions" else None,
+                "api_base": endpoint["endpoint"].rstrip("/").removesuffix("/chat/completions")
+                if protocol == "openai_chat_completions"
+                else None,
                 "api_key_env": "OPENCODE_ZEN_API_KEY",
             },
             "sources": {
@@ -558,18 +597,13 @@ def build_inventory(
 
     current_ids = {x["model_id"] for x in records}
     previous_ids = {
-        x.get("model_id")
-        for x in previous.get("free_models", [])
-        if isinstance(x, dict) and x.get("model_id")
+        x.get("model_id") for x in previous.get("free_models", []) if isinstance(x, dict) and x.get("model_id")
     }
 
     # Interesting discrepancy detector: these look free-ish in /models but are
     # not in the authoritative free pricing table.
     live_freeish_not_priced_free = sorted(
-        mid
-        for mid in live
-        if ("free" in mid.lower() or mid == "big-pickle")
-        and mid not in current_ids
+        mid for mid in live if ("free" in mid.lower() or mid == "big-pickle") and mid not in current_ids
     )
 
     return {
@@ -629,9 +663,7 @@ def build_inventory(
             "live_freeish_ids_not_currently_free_in_pricing_table": live_freeish_not_priced_free,
             "deprecated_free_models_excluded": deprecated_excluded,
             "live_metadata_source": live_metadata_source,
-            "removed_since_previous_refresh": sorted(
-                x for x in previous_ids if x and x not in current_ids
-            ),
+            "removed_since_previous_refresh": sorted(x for x in previous_ids if x and x not in current_ids),
         },
         "free_models": records,
     }
@@ -651,7 +683,7 @@ def litellm_yaml(data: dict[str, Any]) -> str:
                 f"  - model_name: {yaml_quote(model_id)}",
                 "    litellm_params:",
                 f"      model: {yaml_quote('openai/' + model_id)}",
-                f"      api_base: {yaml_quote(ZEN_BASE)}",
+                f"      api_base: {yaml_quote(item['litellm']['api_base'])}",
                 "      api_key: os.environ/OPENCODE_ZEN_API_KEY",
             ]
         )
@@ -664,13 +696,9 @@ def litellm_yaml(data: dict[str, Any]) -> str:
 
         md = item.get("models_dev") or {}
         if md.get("context_window_tokens") is not None:
-            lines.append(
-                f"    # Models.dev canonical context: {int(md['context_window_tokens'])}"
-            )
+            lines.append(f"    # Models.dev canonical context: {int(md['context_window_tokens'])}")
         if md.get("max_output_tokens") is not None:
-            lines.append(
-                f"    # Models.dev canonical max output: {int(md['max_output_tokens'])}"
-            )
+            lines.append(f"    # Models.dev canonical max output: {int(md['max_output_tokens'])}")
         lines.append("")
 
     if len(lines) == 1:
@@ -712,10 +740,7 @@ def main() -> int:
 
     suspicious = data["diagnostics"]["live_freeish_ids_not_currently_free_in_pricing_table"]
     if suspicious:
-        print(
-            "Free-looking /models IDs not marked Free in Zen pricing: "
-            + ", ".join(suspicious)
-        )
+        print("Free-looking /models IDs not marked Free in Zen pricing: " + ", ".join(suspicious))
 
     removed = data["diagnostics"]["removed_since_previous_refresh"]
     if removed:
