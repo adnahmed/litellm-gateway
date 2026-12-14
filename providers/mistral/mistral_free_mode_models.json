@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
   "verified_on": "2026-08-28",
-  "last_refresh_utc": "2026-10-22T09:45:41+00:00",
+  "last_refresh_utc": "2026-12-14T16:17:30+00:00",
   "purpose": "Mistral Free-mode model inventory + organization-specific completion limits for LiteLLM",
   "provider": {
     "name": "Mistral AI",
@@ -79,12 +79,12 @@
   "diagnostics": {
     "unmatched_limit_rows": [],
     "removed_since_previous_refresh": [],
-    "last_models_api_count": 53
+    "last_models_api_count": 51
   },
   "counts": {
-    "models_available_to_key": 53,
-    "models_with_tpm": 14,
-    "models_with_rps": 14
+    "models_available_to_key": 51,
+    "models_with_tpm": 13,
+    "models_with_rps": 13
   },
   "models": [
     {
@@ -107,6 +107,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -251,6 +252,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": true,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -383,6 +385,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": true,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -488,6 +491,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -574,220 +578,6 @@
       }
     },
     {
-      "id": "labs-leanstral-1-5",
-      "available_to_key": null,
-      "aliases": [
-        "labs-leanstral-1-5-1"
-      ],
-      "archived": false,
-      "max_context_length": 262144,
-      "capabilities": {
-        "completion_chat": true,
-        "function_calling": true,
-        "reasoning": true,
-        "completion_fim": false,
-        "fine_tuning": false,
-        "vision": true,
-        "ocr": false,
-        "classification": false,
-        "moderation": false,
-        "audio": false,
-        "audio_transcription": false,
-        "audio_transcription_realtime": false,
-        "audio_speech": false,
-        "unified_resources": true
-      },
-      "litellm": {
-        "provider": "mistral",
-        "model": "mistral/labs-leanstral-1-5",
-        "api_key_env": "MISTRAL_API_KEY"
-      },
-      "budget_capacity_estimates": {
-        "status": "pricing_missing",
-        "pricing": {
-          "kind": "tokens",
-          "input_per_m": null,
-          "output_per_m": null,
-          "source": null
-        },
-        "monthly_credit_usd": 10.0,
-        "days_for_daily_average": 30,
-        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
-        "profiles": {},
-        "computed_from": {
-          "rps": null,
-          "tpm": null,
-          "input_per_m": null,
-          "output_per_m": null,
-          "monthly_credit_usd": 10.0,
-          "normalized_days": 30
-        }
-      },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
-      "default_model_temperature": 1.0,
-      "billing_model_name": "labs-leanstral-1-5",
-      "type": "base",
-      "route_contract": {
-        "version": "1.0",
-        "protocol": "openai_chat",
-        "structured_output": {
-          "json_object": {
-            "support": "documented",
-            "wire": "response_format.json_object",
-            "enforcement": "json_syntax",
-            "streaming": null,
-            "source": "https://docs.mistral.ai/api/",
-            "note": null
-          },
-          "json_schema": {
-            "support": "unsupported",
-            "wire": "response_format.json_schema",
-            "enforcement": "best_effort",
-            "streaming": null,
-            "source": "https://docs.mistral.ai/api/",
-            "note": null
-          },
-          "forced_tool_schema": {
-            "support": "unknown",
-            "wire": null,
-            "enforcement": "unknown",
-            "streaming": null,
-            "source": null,
-            "note": null
-          }
-        },
-        "tools": {
-          "support": "documented",
-          "wire": null,
-          "enforcement": "unknown",
-          "streaming": null,
-          "source": "https://docs.mistral.ai/api/",
-          "note": null
-        },
-        "reasoning": {
-          "supported": null,
-          "default": "unknown",
-          "minimum": "unknown",
-          "can_disable": null,
-          "disable_wire": null,
-          "response_fields": [],
-          "shares_completion_budget": null
-        }
-      }
-    },
-    {
-      "id": "labs-leanstral-1-5-1",
-      "available_to_key": null,
-      "aliases": [
-        "labs-leanstral-1-5"
-      ],
-      "archived": false,
-      "max_context_length": 262144,
-      "capabilities": {
-        "completion_chat": true,
-        "function_calling": true,
-        "reasoning": true,
-        "completion_fim": false,
-        "fine_tuning": false,
-        "vision": true,
-        "ocr": false,
-        "classification": false,
-        "moderation": false,
-        "audio": false,
-        "audio_transcription": false,
-        "audio_transcription_realtime": false,
-        "audio_speech": false,
-        "unified_resources": true
-      },
-      "rate_limits": {
-        "rps": 0.63,
-        "rpm_equivalent": 37.8,
-        "rpm_conservative_floor": 37,
-        "tpm": 5000000,
-        "rpd": null,
-        "tokens_per_month": null,
-        "source": "user_copied_mistral_admin_limits_2026-08-28",
-        "observed_at": "2026-08-28"
-      },
-      "litellm": {
-        "provider": "mistral",
-        "model": "mistral/labs-leanstral-1-5-1",
-        "api_key_env": "MISTRAL_API_KEY"
-      },
-      "budget_capacity_estimates": {
-        "status": "zero_price_model",
-        "pricing": {
-          "kind": "free",
-          "source": "https://docs.mistral.ai/inference/pricing"
-        },
-        "monthly_credit_usd": 10.0,
-        "days_for_daily_average": 30,
-        "important_note": "requests_per_day is a sustainable average over the monthly credit window, not a hard daily reset quota.",
-        "profiles": {
-          "throughput_only": {
-            "estimated_cost_usd_per_request": 0,
-            "estimated_requests_per_month_from_credit": null,
-            "sustainable_requests_per_day_average": null,
-            "theoretical_rps_requests_per_day": 54432.0,
-            "note": "The $10 monthly credit is not the limiting factor while this endpoint remains priced Free; RPS/TPM/availability are the meaningful constraints."
-          }
-        }
-      },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
-      "default_model_temperature": 1.0,
-      "billing_model_name": "labs-leanstral-1-5",
-      "type": "base",
-      "route_contract": {
-        "version": "1.0",
-        "protocol": "openai_chat",
-        "structured_output": {
-          "json_object": {
-            "support": "documented",
-            "wire": "response_format.json_object",
-            "enforcement": "json_syntax",
-            "streaming": null,
-            "source": "https://docs.mistral.ai/api/",
-            "note": null
-          },
-          "json_schema": {
-            "support": "unsupported",
-            "wire": "response_format.json_schema",
-            "enforcement": "best_effort",
-            "streaming": null,
-            "source": "https://docs.mistral.ai/api/",
-            "note": null
-          },
-          "forced_tool_schema": {
-            "support": "unknown",
-            "wire": null,
-            "enforcement": "unknown",
-            "streaming": null,
-            "source": null,
-            "note": null
-          }
-        },
-        "tools": {
-          "support": "documented",
-          "wire": null,
-          "enforcement": "unknown",
-          "streaming": null,
-          "source": "https://docs.mistral.ai/api/",
-          "note": null
-        },
-        "reasoning": {
-          "supported": null,
-          "default": "unknown",
-          "minimum": "unknown",
-          "can_disable": null,
-          "disable_wire": null,
-          "response_fields": [],
-          "shares_completion_budget": null
-        }
-      }
-    },
-    {
       "id": "magistral-medium-latest",
       "available_to_key": null,
       "aliases": [
@@ -812,6 +602,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -917,6 +708,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1020,6 +812,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1164,6 +957,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1267,6 +1061,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1411,6 +1206,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1514,6 +1310,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1658,6 +1455,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1763,6 +1561,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1868,6 +1667,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -1971,6 +1771,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": true,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -2074,6 +1875,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": true,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -2213,6 +2015,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -2323,6 +2126,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -2433,6 +2237,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -2543,6 +2348,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -2653,6 +2459,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -2763,6 +2570,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -2906,6 +2714,7 @@
         "ocr": false,
         "classification": true,
         "moderation": true,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3018,6 +2827,7 @@
         "ocr": true,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3122,6 +2932,7 @@
         "ocr": true,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3226,6 +3037,7 @@
         "ocr": true,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3330,6 +3142,7 @@
         "ocr": true,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3434,6 +3247,7 @@
         "ocr": true,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3538,6 +3352,7 @@
         "ocr": true,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3643,6 +3458,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3789,6 +3605,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -3894,6 +3711,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -4004,6 +3822,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -4114,6 +3933,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -4217,6 +4037,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": true,
         "audio_transcription_realtime": false,
@@ -4278,8 +4099,8 @@
           }
         }
       },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
+      "deprecation": "2027-02-28T12:00:00Z",
+      "deprecation_replacement_model": "voxtral-mini-transcribe-3",
       "default_model_temperature": 0.0,
       "billing_model_name": "voxtral-mini-2602",
       "type": "base",
@@ -4349,6 +4170,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": true,
         "audio_transcription_realtime": false,
@@ -4381,8 +4203,8 @@
           "normalized_days": 30
         }
       },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
+      "deprecation": "2027-02-28T12:00:00Z",
+      "deprecation_replacement_model": "voxtral-mini-transcribe-3",
       "default_model_temperature": 0.0,
       "billing_model_name": "voxtral-mini-2602",
       "type": "base",
@@ -4453,6 +4275,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": true,
@@ -4485,8 +4308,8 @@
           "normalized_days": 30
         }
       },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
+      "deprecation": "2027-02-28T12:00:00Z",
+      "deprecation_replacement_model": "voxtral-mini-transcribe-realtime-3",
       "default_model_temperature": 0.0,
       "billing_model_name": "voxtral-mini-realtime-2602",
       "type": "base",
@@ -4557,6 +4380,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": true,
@@ -4589,8 +4413,8 @@
           "normalized_days": 30
         }
       },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
+      "deprecation": "2027-02-28T12:00:00Z",
+      "deprecation_replacement_model": "voxtral-mini-transcribe-realtime-3",
       "default_model_temperature": 0.0,
       "billing_model_name": "voxtral-mini-realtime-2602",
       "type": "base",
@@ -4660,6 +4484,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": true,
         "audio_transcription_realtime": false,
@@ -4669,7 +4494,7 @@
       "deprecation": null,
       "deprecation_replacement_model": null,
       "default_model_temperature": 0.0,
-      "billing_model_name": "voxtral-stt-3-preview",
+      "billing_model_name": "voxtral-mini-transcribe-3",
       "type": "base",
       "litellm": {
         "provider": "mistral",
@@ -4763,6 +4588,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": true,
         "audio_transcription_realtime": false,
@@ -4772,7 +4598,7 @@
       "deprecation": null,
       "deprecation_replacement_model": null,
       "default_model_temperature": 0.0,
-      "billing_model_name": "voxtral-stt-3-preview",
+      "billing_model_name": "voxtral-mini-transcribe-3",
       "type": "base",
       "litellm": {
         "provider": "mistral",
@@ -4867,6 +4693,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": true,
@@ -4928,8 +4755,8 @@
           }
         }
       },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
+      "deprecation": "2027-02-28T12:00:00Z",
+      "deprecation_replacement_model": "voxtral-mini-transcribe-realtime-3",
       "default_model_temperature": 0.0,
       "billing_model_name": "voxtral-mini-realtime-2602",
       "type": "base",
@@ -4999,6 +4826,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": true,
@@ -5008,7 +4836,7 @@
       "deprecation": null,
       "deprecation_replacement_model": null,
       "default_model_temperature": 0.0,
-      "billing_model_name": "voxtral-stt-3-preview",
+      "billing_model_name": "voxtral-mini-transcribe-realtime-3",
       "type": "base",
       "litellm": {
         "provider": "mistral",
@@ -5102,6 +4930,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": true,
@@ -5111,7 +4940,7 @@
       "deprecation": null,
       "deprecation_replacement_model": null,
       "default_model_temperature": 0.0,
-      "billing_model_name": "voxtral-stt-3-preview",
+      "billing_model_name": "voxtral-mini-transcribe-realtime-3",
       "type": "base",
       "litellm": {
         "provider": "mistral",
@@ -5205,6 +5034,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -5266,8 +5096,8 @@
           }
         }
       },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
+      "deprecation": "2027-02-28T12:00:00Z",
+      "deprecation_replacement_model": "voxtral-mini-tts-3",
       "default_model_temperature": 0.3,
       "billing_model_name": "voxtral-mini-tts-2603",
       "type": "base",
@@ -5337,6 +5167,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -5346,7 +5177,7 @@
       "deprecation": null,
       "deprecation_replacement_model": null,
       "default_model_temperature": 0.3,
-      "billing_model_name": "voxtral-tts-3-preview",
+      "billing_model_name": "voxtral-mini-tts-3-0",
       "type": "base",
       "litellm": {
         "provider": "mistral",
@@ -5440,6 +5271,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -5449,7 +5281,7 @@
       "deprecation": null,
       "deprecation_replacement_model": null,
       "default_model_temperature": 0.3,
-      "billing_model_name": "voxtral-tts-3-preview",
+      "billing_model_name": "voxtral-mini-tts-3-0",
       "type": "base",
       "litellm": {
         "provider": "mistral",
@@ -5543,6 +5375,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -5575,8 +5408,8 @@
           "normalized_days": 30
         }
       },
-      "deprecation": null,
-      "deprecation_replacement_model": null,
+      "deprecation": "2027-02-28T12:00:00Z",
+      "deprecation_replacement_model": "voxtral-mini-tts-3",
       "default_model_temperature": 0.3,
       "billing_model_name": "voxtral-mini-tts-2603",
       "type": "base",
@@ -5646,6 +5479,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": true,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -5752,6 +5586,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": true,
         "audio_transcription": false,
         "audio_transcription_realtime": false,
@@ -5855,6 +5690,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": true,
         "audio_transcription_realtime": false,
@@ -5864,7 +5700,7 @@
       "deprecation": null,
       "deprecation_replacement_model": null,
       "default_model_temperature": 0.0,
-      "billing_model_name": "voxtral-stt-3-preview",
+      "billing_model_name": "voxtral-small-transcribe-3",
       "type": "base",
       "litellm": {
         "provider": "mistral",
@@ -5958,6 +5794,7 @@
         "ocr": false,
         "classification": false,
         "moderation": false,
+        "embedding": false,
         "audio": false,
         "audio_transcription": true,
         "audio_transcription_realtime": false,
@@ -5967,7 +5804,7 @@
       "deprecation": null,
       "deprecation_replacement_model": null,
       "default_model_temperature": 0.0,
-      "billing_model_name": "voxtral-stt-3-preview",
+      "billing_model_name": "voxtral-small-transcribe-3",
       "type": "base",
       "litellm": {
         "provider": "mistral",
@@ -6110,14 +5947,14 @@
   "raw_source_responses": {
     "models": {
       "url": "https://api.mistral.ai/v1/models",
-      "fetched_at": "2026-10-22T09:45:41+00:00",
+      "fetched_at": "2026-12-14T16:17:30+00:00",
       "body": {
         "object": "list",
         "data": [
           {
             "id": "codestral-2508",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6129,6 +5966,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6149,12 +5987,13 @@
             "billing_model_name": "codestral-2508",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-07-30"
           },
           {
             "id": "codestral-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6166,6 +6005,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6186,12 +6026,13 @@
             "billing_model_name": "codestral-2508",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-07-30"
           },
           {
             "id": "mistral-code-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6203,6 +6044,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6223,12 +6065,13 @@
             "billing_model_name": "codestral-2508",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-07-30"
           },
           {
             "id": "mistral-code-fim-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6240,6 +6083,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6260,82 +6104,13 @@
             "billing_model_name": "codestral-2508",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
-          },
-          {
-            "id": "labs-leanstral-1-5-1",
-            "object": "model",
-            "created": 1792662341,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": true,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": true
-            },
-            "name": "labs-leanstral-1-5-1",
-            "description": "A mid & post-trained version of mistral small 4 for Lean (260618 SFT)",
-            "max_context_length": 262144,
-            "aliases": [
-              "labs-leanstral-1-5"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 1.0,
-            "billing_model_name": "labs-leanstral-1-5",
-            "type": "base",
-            "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
-          },
-          {
-            "id": "labs-leanstral-1-5",
-            "object": "model",
-            "created": 1792662341,
-            "owned_by": "mistralai",
-            "capabilities": {
-              "completion_chat": true,
-              "function_calling": true,
-              "reasoning": true,
-              "completion_fim": false,
-              "fine_tuning": false,
-              "vision": true,
-              "ocr": false,
-              "classification": false,
-              "moderation": false,
-              "audio": false,
-              "audio_transcription": false,
-              "audio_transcription_realtime": false,
-              "audio_speech": false,
-              "unified_resources": true
-            },
-            "name": "labs-leanstral-1-5-1",
-            "description": "A mid & post-trained version of mistral small 4 for Lean (260618 SFT)",
-            "max_context_length": 262144,
-            "aliases": [
-              "labs-leanstral-1-5-1"
-            ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
-            "default_model_temperature": 1.0,
-            "billing_model_name": "labs-leanstral-1-5",
-            "type": "base",
-            "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-07-30"
           },
           {
             "id": "ministral-14b-2512",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6347,6 +6122,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6365,12 +6141,13 @@
             "billing_model_name": "ministral-14b-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": null
           },
           {
             "id": "ministral-14b-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6382,6 +6159,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6400,12 +6178,13 @@
             "billing_model_name": "ministral-14b-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": null
           },
           {
             "id": "ministral-3b-2512",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6417,6 +6196,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6435,12 +6215,13 @@
             "billing_model_name": "ministral-3b-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-12-02"
           },
           {
             "id": "ministral-3b-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6452,6 +6233,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6470,12 +6252,13 @@
             "billing_model_name": "ministral-3b-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-12-02"
           },
           {
             "id": "ministral-8b-2512",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6487,6 +6270,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6505,12 +6289,13 @@
             "billing_model_name": "ministral-8b-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-12-02"
           },
           {
             "id": "ministral-8b-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6522,6 +6307,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6540,12 +6326,13 @@
             "billing_model_name": "ministral-8b-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-12-02"
           },
           {
             "id": "mistral-medium-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6557,6 +6344,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6564,7 +6352,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium",
@@ -6582,12 +6370,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "mistral-medium",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6599,6 +6388,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6606,7 +6396,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium-latest",
@@ -6624,12 +6414,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "mistral-medium-3-5",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6641,6 +6432,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6648,7 +6440,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium-latest",
@@ -6666,12 +6458,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "mistral-medium-3.5",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6683,6 +6476,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6690,7 +6484,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium-latest",
@@ -6708,12 +6502,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "mistral-medium-3",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6725,6 +6520,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6732,7 +6528,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium-latest",
@@ -6750,12 +6546,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "mistral-medium-2604",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6767,6 +6564,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6774,7 +6572,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium-latest",
@@ -6792,12 +6590,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "mistral-vibe-cli-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6809,6 +6608,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6816,7 +6616,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium-latest",
@@ -6834,12 +6634,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "mistral-vibe-cli-with-tools",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6851,6 +6652,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6858,7 +6660,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium-latest",
@@ -6876,12 +6678,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "magistral-medium-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6893,6 +6696,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6900,7 +6704,7 @@
               "unified_resources": false
             },
             "name": "mistral-medium-latest",
-            "description": "Official mistral-medium-latest Mistral AI model",
+            "description": "Official mistral-medium-latest Mistral model",
             "max_context_length": 262144,
             "aliases": [
               "mistral-medium-latest",
@@ -6918,12 +6722,13 @@
             "billing_model_name": "mistral-medium-3-5",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-04-29"
           },
           {
             "id": "mistral-small-2603",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6935,6 +6740,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6955,12 +6761,13 @@
             "billing_model_name": "mistral-small-2603",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-03-16"
           },
           {
             "id": "mistral-small-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -6972,6 +6779,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -6992,12 +6800,13 @@
             "billing_model_name": "mistral-small-2603",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-03-16"
           },
           {
             "id": "mistral-vibe-cli-fast",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -7009,6 +6818,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7029,12 +6839,13 @@
             "billing_model_name": "mistral-small-2603",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-03-16"
           },
           {
             "id": "magistral-small-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -7046,6 +6857,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7066,12 +6878,13 @@
             "billing_model_name": "mistral-small-2603",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-03-16"
           },
           {
             "id": "voxtral-small-2507",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -7083,6 +6896,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": true,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7101,12 +6915,13 @@
             "billing_model_name": "voxtral-small-2507",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-07-15"
           },
           {
             "id": "voxtral-small-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": true,
@@ -7118,6 +6933,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": true,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7136,12 +6952,13 @@
             "billing_model_name": "voxtral-small-2507",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-07-15"
           },
           {
             "id": "codestral-embed",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7153,6 +6970,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": true,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7160,7 +6978,7 @@
               "unified_resources": false
             },
             "name": "codestral-embed",
-            "description": "Official codestral-embed Mistral AI model",
+            "description": "Our state-of-the-art embedding model for semantically understanding code released in May 2025.",
             "max_context_length": 8192,
             "aliases": [
               "codestral-embed-2505"
@@ -7171,12 +6989,13 @@
             "billing_model_name": "codestral-embed-2505",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-05-28"
           },
           {
             "id": "codestral-embed-2505",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7188,6 +7007,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": true,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7195,7 +7015,7 @@
               "unified_resources": false
             },
             "name": "codestral-embed",
-            "description": "Official codestral-embed Mistral AI model",
+            "description": "Our state-of-the-art embedding model for semantically understanding code released in May 2025.",
             "max_context_length": 8192,
             "aliases": [
               "codestral-embed"
@@ -7206,12 +7026,13 @@
             "billing_model_name": "codestral-embed-2505",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-05-28"
           },
           {
             "id": "mistral-embed-2312",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7223,6 +7044,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": true,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7230,7 +7052,7 @@
               "unified_resources": false
             },
             "name": "mistral-embed-2312",
-            "description": "Official mistral-embed-2312 Mistral AI model",
+            "description": "Our state-of-the-art semantic for extracting representation of text extracts.",
             "max_context_length": 8192,
             "aliases": [
               "mistral-embed"
@@ -7241,12 +7063,13 @@
             "billing_model_name": "mistral-embed",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2023-12-11"
           },
           {
             "id": "mistral-embed",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7258,6 +7081,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": true,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7265,7 +7089,7 @@
               "unified_resources": false
             },
             "name": "mistral-embed-2312",
-            "description": "Official mistral-embed-2312 Mistral AI model",
+            "description": "Our state-of-the-art semantic for extracting representation of text extracts.",
             "max_context_length": 8192,
             "aliases": [
               "mistral-embed-2312"
@@ -7276,12 +7100,13 @@
             "billing_model_name": "mistral-embed",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2023-12-11"
           },
           {
             "id": "mistral-moderation-2603",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7293,6 +7118,7 @@
               "ocr": false,
               "classification": true,
               "moderation": true,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7300,7 +7126,7 @@
               "unified_resources": false
             },
             "name": "mistral-moderation-2603",
-            "description": "Official mistral-moderation-2603 Mistral AI model",
+            "description": "Official mistral-moderation-2603 Mistral model",
             "max_context_length": 131072,
             "aliases": [],
             "deprecation": null,
@@ -7309,12 +7135,13 @@
             "billing_model_name": "mistral-moderation-2603",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-03-11"
           },
           {
             "id": "mistral-ocr-2512",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7326,6 +7153,7 @@
               "ocr": true,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7333,7 +7161,7 @@
               "unified_resources": false
             },
             "name": "Mistral OCR 3.0",
-            "description": "Official Mistral OCR 3.0 Mistral AI model",
+            "description": "Official Mistral OCR 3.0 Mistral model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-3-0",
@@ -7345,12 +7173,13 @@
             "billing_model_name": "mistral-ocr-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-12-18"
           },
           {
             "id": "mistral-ocr-3-0",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7362,6 +7191,7 @@
               "ocr": true,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7369,7 +7199,7 @@
               "unified_resources": false
             },
             "name": "Mistral OCR 3.0",
-            "description": "Official Mistral OCR 3.0 Mistral AI model",
+            "description": "Official Mistral OCR 3.0 Mistral model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-2512",
@@ -7381,12 +7211,13 @@
             "billing_model_name": "mistral-ocr-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-12-18"
           },
           {
             "id": "mistral-ocr-3",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7398,6 +7229,7 @@
               "ocr": true,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7405,7 +7237,7 @@
               "unified_resources": false
             },
             "name": "Mistral OCR 3.0",
-            "description": "Official Mistral OCR 3.0 Mistral AI model",
+            "description": "Official Mistral OCR 3.0 Mistral model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-2512",
@@ -7417,12 +7249,13 @@
             "billing_model_name": "mistral-ocr-2512",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2025-12-18"
           },
           {
             "id": "mistral-ocr-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7434,6 +7267,7 @@
               "ocr": true,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7441,7 +7275,7 @@
               "unified_resources": false
             },
             "name": "Mistral OCR 4.1",
-            "description": "Official Mistral OCR 4.1 Mistral AI model",
+            "description": "Official Mistral OCR 4.1 Mistral model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-4",
@@ -7453,12 +7287,13 @@
             "billing_model_name": "mistral-ocr-4",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-08-10"
           },
           {
             "id": "mistral-ocr-4",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7470,6 +7305,7 @@
               "ocr": true,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7477,7 +7313,7 @@
               "unified_resources": false
             },
             "name": "Mistral OCR 4.1",
-            "description": "Official Mistral OCR 4.1 Mistral AI model",
+            "description": "Official Mistral OCR 4.1 Mistral model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-latest",
@@ -7489,12 +7325,13 @@
             "billing_model_name": "mistral-ocr-4",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-08-10"
           },
           {
             "id": "mistral-ocr-4-1",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7506,6 +7343,7 @@
               "ocr": true,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -7513,7 +7351,7 @@
               "unified_resources": false
             },
             "name": "Mistral OCR 4.1",
-            "description": "Official Mistral OCR 4.1 Mistral AI model",
+            "description": "Official Mistral OCR 4.1 Mistral model",
             "max_context_length": 16384,
             "aliases": [
               "mistral-ocr-latest",
@@ -7525,12 +7363,13 @@
             "billing_model_name": "mistral-ocr-4",
             "type": "base",
             "audio_transcription_capabilities": null,
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-08-10"
           },
           {
             "id": "voxtral-mini-2602",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7542,6 +7381,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": true,
               "audio_transcription_realtime": false,
@@ -7549,13 +7389,13 @@
               "unified_resources": false
             },
             "name": "Voxtral Mini Transcribe",
-            "description": "Official Voxtral Mini Transcribe Mistral AI model",
+            "description": "Official Voxtral Mini Transcribe Mistral model",
             "max_context_length": 16384,
             "aliases": [
               "voxtral-mini-latest"
             ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
+            "deprecation": "2027-02-28T12:00:00Z",
+            "deprecation_replacement_model": "voxtral-mini-transcribe-3",
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-2602",
             "type": "base",
@@ -7588,12 +7428,13 @@
               ],
               "streaming_delays_ms": []
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-02-04"
           },
           {
             "id": "voxtral-mini-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7605,6 +7446,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": true,
               "audio_transcription_realtime": false,
@@ -7612,13 +7454,13 @@
               "unified_resources": false
             },
             "name": "Voxtral Mini Transcribe",
-            "description": "Official Voxtral Mini Transcribe Mistral AI model",
+            "description": "Official Voxtral Mini Transcribe Mistral model",
             "max_context_length": 16384,
             "aliases": [
               "voxtral-mini-2602"
             ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
+            "deprecation": "2027-02-28T12:00:00Z",
+            "deprecation_replacement_model": "voxtral-mini-transcribe-3",
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-2602",
             "type": "base",
@@ -7651,12 +7493,13 @@
               ],
               "streaming_delays_ms": []
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-02-04"
           },
           {
             "id": "voxtral-mini-transcribe-3",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7668,6 +7511,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": true,
               "audio_transcription_realtime": false,
@@ -7683,14 +7527,14 @@
             "deprecation": null,
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
-            "billing_model_name": "voxtral-stt-3-preview",
+            "billing_model_name": "voxtral-mini-transcribe-3",
             "type": "base",
             "audio_transcription_capabilities": {
               "modes": [
                 "offline"
               ],
               "diarization": true,
-              "speaker_references": true,
+              "speaker_references": false,
               "context_bias": true,
               "turn_detection": false,
               "timestamp_granularities": [
@@ -7758,12 +7602,13 @@
               ],
               "streaming_delays_ms": []
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-10-20"
           },
           {
             "id": "voxtral-mini-transcribe-3-0",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7775,6 +7620,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": true,
               "audio_transcription_realtime": false,
@@ -7790,14 +7636,14 @@
             "deprecation": null,
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
-            "billing_model_name": "voxtral-stt-3-preview",
+            "billing_model_name": "voxtral-mini-transcribe-3",
             "type": "base",
             "audio_transcription_capabilities": {
               "modes": [
                 "offline"
               ],
               "diarization": true,
-              "speaker_references": true,
+              "speaker_references": false,
               "context_bias": true,
               "turn_detection": false,
               "timestamp_granularities": [
@@ -7865,12 +7711,13 @@
               ],
               "streaming_delays_ms": []
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-10-20"
           },
           {
             "id": "voxtral-mini-transcribe-realtime-2602",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7882,6 +7729,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": true,
@@ -7895,8 +7743,8 @@
               "voxtral-mini-realtime-2602",
               "voxtral-mini-realtime-latest"
             ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
+            "deprecation": "2027-02-28T12:00:00Z",
+            "deprecation_replacement_model": "voxtral-mini-transcribe-realtime-3",
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-realtime-2602",
             "type": "base",
@@ -7921,12 +7769,13 @@
                 }
               ]
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-02-04"
           },
           {
             "id": "voxtral-mini-realtime-2602",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7938,6 +7787,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": true,
@@ -7951,8 +7801,8 @@
               "voxtral-mini-transcribe-realtime-2602",
               "voxtral-mini-realtime-latest"
             ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
+            "deprecation": "2027-02-28T12:00:00Z",
+            "deprecation_replacement_model": "voxtral-mini-transcribe-realtime-3",
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-realtime-2602",
             "type": "base",
@@ -7977,12 +7827,13 @@
                 }
               ]
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-02-04"
           },
           {
             "id": "voxtral-mini-realtime-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -7994,6 +7845,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": true,
@@ -8007,8 +7859,8 @@
               "voxtral-mini-transcribe-realtime-2602",
               "voxtral-mini-realtime-2602"
             ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
+            "deprecation": "2027-02-28T12:00:00Z",
+            "deprecation_replacement_model": "voxtral-mini-transcribe-realtime-3",
             "default_model_temperature": 0.0,
             "billing_model_name": "voxtral-mini-realtime-2602",
             "type": "base",
@@ -8033,12 +7885,13 @@
                 }
               ]
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-02-04"
           },
           {
             "id": "voxtral-mini-transcribe-realtime-3",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -8050,6 +7903,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": true,
@@ -8065,7 +7919,7 @@
             "deprecation": null,
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
-            "billing_model_name": "voxtral-stt-3-preview",
+            "billing_model_name": "voxtral-mini-transcribe-realtime-3",
             "type": "base",
             "audio_transcription_capabilities": {
               "modes": [
@@ -8147,12 +8001,13 @@
                 }
               ]
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-10-20"
           },
           {
             "id": "voxtral-mini-transcribe-realtime-3-0",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -8164,6 +8019,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": true,
@@ -8179,7 +8035,7 @@
             "deprecation": null,
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
-            "billing_model_name": "voxtral-stt-3-preview",
+            "billing_model_name": "voxtral-mini-transcribe-realtime-3",
             "type": "base",
             "audio_transcription_capabilities": {
               "modes": [
@@ -8261,12 +8117,13 @@
                 }
               ]
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-10-20"
           },
           {
             "id": "voxtral-small-transcribe-3",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -8278,6 +8135,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": true,
               "audio_transcription_realtime": false,
@@ -8293,7 +8151,7 @@
             "deprecation": null,
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
-            "billing_model_name": "voxtral-stt-3-preview",
+            "billing_model_name": "voxtral-small-transcribe-3",
             "type": "base",
             "audio_transcription_capabilities": {
               "modes": [
@@ -8368,12 +8226,13 @@
               ],
               "streaming_delays_ms": []
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-10-20"
           },
           {
             "id": "voxtral-small-transcribe-3-0",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -8385,6 +8244,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": true,
               "audio_transcription_realtime": false,
@@ -8400,7 +8260,7 @@
             "deprecation": null,
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.0,
-            "billing_model_name": "voxtral-stt-3-preview",
+            "billing_model_name": "voxtral-small-transcribe-3",
             "type": "base",
             "audio_transcription_capabilities": {
               "modes": [
@@ -8475,12 +8335,13 @@
               ],
               "streaming_delays_ms": []
             },
-            "audio_speech_capabilities": null
+            "audio_speech_capabilities": null,
+            "released_at": "2026-10-20"
           },
           {
             "id": "voxtral-mini-tts-2603",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -8492,6 +8353,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -8499,13 +8361,13 @@
               "unified_resources": false
             },
             "name": "Voxtral Mini TTS",
-            "description": "TTS v1 final checkpoint",
+            "description": "Official Text-to-Speech model",
             "max_context_length": 4096,
             "aliases": [
               "voxtral-mini-tts-latest"
             ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
+            "deprecation": "2027-02-28T12:00:00Z",
+            "deprecation_replacement_model": "voxtral-mini-tts-3",
             "default_model_temperature": 0.3,
             "billing_model_name": "voxtral-mini-tts-2603",
             "type": "base",
@@ -8523,12 +8385,13 @@
                 "flac",
                 "opus"
               ]
-            }
+            },
+            "released_at": "2026-03-26"
           },
           {
             "id": "voxtral-mini-tts-latest",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -8540,6 +8403,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -8547,13 +8411,13 @@
               "unified_resources": false
             },
             "name": "Voxtral Mini TTS",
-            "description": "TTS v1 final checkpoint",
+            "description": "Official Text-to-Speech model",
             "max_context_length": 4096,
             "aliases": [
               "voxtral-mini-tts-2603"
             ],
-            "deprecation": null,
-            "deprecation_replacement_model": null,
+            "deprecation": "2027-02-28T12:00:00Z",
+            "deprecation_replacement_model": "voxtral-mini-tts-3",
             "default_model_temperature": 0.3,
             "billing_model_name": "voxtral-mini-tts-2603",
             "type": "base",
@@ -8571,12 +8435,13 @@
                 "flac",
                 "opus"
               ]
-            }
+            },
+            "released_at": "2026-03-26"
           },
           {
             "id": "voxtral-mini-tts-3-0",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -8588,6 +8453,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -8603,7 +8469,7 @@
             "deprecation": null,
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
-            "billing_model_name": "voxtral-tts-3-preview",
+            "billing_model_name": "voxtral-mini-tts-3-0",
             "type": "base",
             "audio_transcription_capabilities": null,
             "audio_speech_capabilities": {
@@ -8620,12 +8486,13 @@
                 "flac",
                 "opus"
               ]
-            }
+            },
+            "released_at": "2026-10-20"
           },
           {
             "id": "voxtral-mini-tts-3",
             "object": "model",
-            "created": 1792662341,
+            "created": 1797265049,
             "owned_by": "mistralai",
             "capabilities": {
               "completion_chat": false,
@@ -8637,6 +8504,7 @@
               "ocr": false,
               "classification": false,
               "moderation": false,
+              "embedding": false,
               "audio": false,
               "audio_transcription": false,
               "audio_transcription_realtime": false,
@@ -8652,7 +8520,7 @@
             "deprecation": null,
             "deprecation_replacement_model": null,
             "default_model_temperature": 0.3,
-            "billing_model_name": "voxtral-tts-3-preview",
+            "billing_model_name": "voxtral-mini-tts-3-0",
             "type": "base",
             "audio_transcription_capabilities": null,
             "audio_speech_capabilities": {
@@ -8669,7 +8537,8 @@
                 "flac",
                 "opus"
               ]
-            }
+            },
+            "released_at": "2026-10-20"
           }
         ]
       }

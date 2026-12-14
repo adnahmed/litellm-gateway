@@ -5,13 +5,13 @@ USER root
 # Keep the LiteLLM distribution from the upstream image untouched. Install only
 # the gateway's optional SOCKS and schema-validation dependencies into its Python.
 RUN if python -m pip --version >/dev/null 2>&1; then \
-        python -m pip install --no-cache-dir "socksio>=1.0,<2" "fastjsonschema>=2.19,<3"; \
+        python -m pip install --timeout 120 --retries 8 --no-cache-dir "socksio>=1.0,<2" "fastjsonschema>=2.19,<3"; \
     elif command -v uv >/dev/null 2>&1; then \
         uv pip install --python "$(python -c 'import sys; print(sys.executable)')" \
             "socksio>=1.0,<2" "fastjsonschema>=2.19,<3"; \
     else \
         python -m ensurepip && \
-        python -m pip install --no-cache-dir "socksio>=1.0,<2" "fastjsonschema>=2.19,<3"; \
+        python -m pip install --timeout 120 --retries 8 --no-cache-dir "socksio>=1.0,<2" "fastjsonschema>=2.19,<3"; \
     fi
 
 # Native token counting and the gateway estimator also need an offline cache.

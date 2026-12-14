@@ -1,0 +1,8 @@
+.env
+.env.*
+.git
+runtime
+.gateway-history
+.gateway-stage-*
+.venv
+__pycache__

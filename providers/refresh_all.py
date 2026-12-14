@@ -795,7 +795,7 @@ def main():
         return run_check_only(a)
 
     loaded = env.load_env(a.env)
-    merged = env.merged_env(loaded)
+    merged = env.refresh_credentials(env.merged_env(loaded))
 
     print("Disabled providers (not refreshed): " + ", ".join(sorted(DISABLED_PROVIDERS)))
     job_list = []

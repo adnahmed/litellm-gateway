@@ -6,7 +6,7 @@ WORKDIR /app
 RUN apk add --no-cache ca-certificates tzdata
 COPY --from=singbox /usr/local/bin/sing-box /usr/local/bin/sing-box
 RUN sing-box version
-RUN pip install --no-cache-dir "redis>=5,<7" "httpx==0.28.1" "socksio==1.0.0" "pyyaml>=6,<7"
+RUN pip install --timeout 120 --retries 8 --no-cache-dir "redis>=5,<7" "httpx==0.28.1" "socksio==1.0.0" "pyyaml>=6,<7"
 COPY warp_egress /app/warp_egress
 COPY vpngate_egress /app/vpngate_egress
 COPY scripts /app/scripts

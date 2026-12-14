@@ -89,7 +89,7 @@
       "version": "deepthink-exp-05-20",
       "display_name": "Deep Research Max Preview (Apr-21-2026)",
       "description": "Preview release (April 21st, 2026) of Deep Research Max",
-      "input_token_limit": 131072,
+      "input_token_limit": 1048576,
       "output_token_limit": 65536,
       "supported_generation_methods": [
         "generateContent",
@@ -110,28 +110,7 @@
       "version": "deepthink-exp-05-20",
       "display_name": "Deep Research Preview (Apr-21-2026)",
       "description": "Preview release (April 21th, 2026) of Deep Research",
-      "input_token_limit": 131072,
-      "output_token_limit": 65536,
-      "supported_generation_methods": [
-        "generateContent",
-        "countTokens"
-      ],
-      "temperature": 1,
-      "max_temperature": 2,
-      "top_p": 0.95,
-      "top_k": 64,
-      "stop_sequences": null,
-      "thinking": true,
-      "thinking_config": null,
-      "supported_generation_method_details": []
-    },
-    "deep-research-pro-preview-12-2025": {
-      "name": "models/deep-research-pro-preview-12-2025",
-      "base_model_id": null,
-      "version": "deepthink-exp-05-20",
-      "display_name": "Deep Research Pro Preview (Dec-12-2025)",
-      "description": "Preview release (December 12th, 2025) of Deep Research Pro",
-      "input_token_limit": 131072,
+      "input_token_limit": 1048576,
       "output_token_limit": 65536,
       "supported_generation_methods": [
         "generateContent",
@@ -913,6 +892,132 @@
       "thinking_config": null,
       "supported_generation_method_details": []
     },
+    "gemini-4-carbon": {
+      "name": "models/gemini-4-carbon",
+      "base_model_id": null,
+      "version": "3.0",
+      "display_name": "Gemini 4 Carbon",
+      "description": "Gemini 4 Carbon",
+      "input_token_limit": 1048576,
+      "output_token_limit": 32768,
+      "supported_generation_methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "gemini-4-hydrogen": {
+      "name": "models/gemini-4-hydrogen",
+      "base_model_id": null,
+      "version": "3.0",
+      "display_name": "Gemini 4 Hydrogen",
+      "description": "Gemini 4 Hydrogen",
+      "input_token_limit": 1048576,
+      "output_token_limit": 65536,
+      "supported_generation_methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "gemini-4-live": {
+      "name": "models/gemini-4-live",
+      "base_model_id": null,
+      "version": "3.1-flash-live-03-2026",
+      "display_name": "Gemini 4 Live",
+      "description": "Gemini 4 Live",
+      "input_token_limit": 131072,
+      "output_token_limit": 65536,
+      "supported_generation_methods": [
+        "bidiGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "gemini-4-live-translate": {
+      "name": "models/gemini-4-live-translate",
+      "base_model_id": null,
+      "version": "gemini-4-live-translate",
+      "display_name": "Gemini 4 Live Translate",
+      "description": "Gemini 4 Live Translate",
+      "input_token_limit": 16384,
+      "output_token_limit": 32768,
+      "supported_generation_methods": [
+        "bidiGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": null,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "gemini-4-neon": {
+      "name": "models/gemini-4-neon",
+      "base_model_id": null,
+      "version": "3.0",
+      "display_name": "Gemini 4 Neon",
+      "description": "Gemini 4 Neon",
+      "input_token_limit": 1048576,
+      "output_token_limit": 65536,
+      "supported_generation_methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "gemini-decision-1": {
+      "name": "models/gemini-decision-1",
+      "base_model_id": null,
+      "version": "gemini-decision-1",
+      "display_name": "Gemini Decision 1",
+      "description": "Gemini Decision 1",
+      "input_token_limit": 262144,
+      "output_token_limit": 1,
+      "supported_generation_methods": [
+        "createDecision"
+      ],
+      "temperature": null,
+      "max_temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "stop_sequences": null,
+      "thinking": null,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
     "gemini-embedding-001": {
       "name": "models/gemini-embedding-001",
       "base_model_id": null,
@@ -1050,12 +1155,55 @@
       "thinking_config": null,
       "supported_generation_method_details": []
     },
+    "gemini-nano-banana-3": {
+      "name": "models/gemini-nano-banana-3",
+      "base_model_id": null,
+      "version": "3.0",
+      "display_name": "Nano Banana 3",
+      "description": "Gemini Nano Banana 3.",
+      "input_token_limit": 131072,
+      "output_token_limit": 65536,
+      "supported_generation_methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 1,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
     "gemini-omni-1.1-flash": {
       "name": "models/gemini-omni-1.1-flash",
       "base_model_id": null,
       "version": "001",
       "display_name": "Gemini Omni 1.1 Flash",
-      "description": "Gemini Omni 1.1 Flash ",
+      "description": "Gemini Omni 1.1 Flash",
+      "input_token_limit": 131072,
+      "output_token_limit": 65536,
+      "supported_generation_methods": [
+        "generateContent",
+        "countTokens"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "gemini-omni-1.2-flash": {
+      "name": "models/gemini-omni-1.2-flash",
+      "base_model_id": null,
+      "version": "001",
+      "display_name": "Gemini Omni 1.2 Flash",
+      "description": "Gemini Omni 1.2 Flash",
       "input_token_limit": 131072,
       "output_token_limit": 65536,
       "supported_generation_methods": [
@@ -1158,6 +1306,47 @@
       "thinking_config": null,
       "supported_generation_method_details": []
     },
+    "gemini-transcribe-1": {
+      "name": "models/gemini-transcribe-1",
+      "base_model_id": null,
+      "version": "gemini-transcribe-1",
+      "display_name": "Gemini Transcribe 1",
+      "description": "Gemini Transcribe 1",
+      "input_token_limit": 1048576,
+      "output_token_limit": 262144,
+      "supported_generation_methods": [
+        "generateContent",
+        "countTokens"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": null,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "gemini-transcribe-live-1": {
+      "name": "models/gemini-transcribe-live-1",
+      "base_model_id": null,
+      "version": "gemini-transcribe-live-1",
+      "display_name": "Gemini Transcribe Live 1",
+      "description": "Gemini Transcribe Live 1",
+      "input_token_limit": 32768,
+      "output_token_limit": 8192,
+      "supported_generation_methods": [
+        "bidiGenerateContent"
+      ],
+      "temperature": 1,
+      "max_temperature": 2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "stop_sequences": null,
+      "thinking": null,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
     "gemma-4-26b-a4b-it": {
       "name": "models/gemma-4-26b-a4b-it",
       "base_model_id": null,
@@ -1197,6 +1386,24 @@
       "top_k": 64,
       "stop_sequences": null,
       "thinking": true,
+      "thinking_config": null,
+      "supported_generation_method_details": []
+    },
+    "genie-4": {
+      "name": "models/genie-4",
+      "base_model_id": null,
+      "version": "001",
+      "display_name": "Genie 4",
+      "description": "Real-time audio-video generation model",
+      "input_token_limit": 1048576,
+      "output_token_limit": 65536,
+      "supported_generation_methods": [],
+      "temperature": null,
+      "max_temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "stop_sequences": null,
+      "thinking": null,
       "thinking_config": null,
       "supported_generation_method_details": []
     },
@@ -1304,66 +1511,6 @@
       "thinking": true,
       "thinking_config": null,
       "supported_generation_method_details": []
-    },
-    "veo-3.1-fast-generate-preview": {
-      "name": "models/veo-3.1-fast-generate-preview",
-      "base_model_id": null,
-      "version": "3.1",
-      "display_name": "Veo 3.1 fast",
-      "description": "Veo 3.1 fast",
-      "input_token_limit": 480,
-      "output_token_limit": 8192,
-      "supported_generation_methods": [
-        "predictLongRunning"
-      ],
-      "temperature": null,
-      "max_temperature": null,
-      "top_p": null,
-      "top_k": null,
-      "stop_sequences": null,
-      "thinking": null,
-      "thinking_config": null,
-      "supported_generation_method_details": []
-    },
-    "veo-3.1-generate-preview": {
-      "name": "models/veo-3.1-generate-preview",
-      "base_model_id": null,
-      "version": "3.1",
-      "display_name": "Veo 3.1",
-      "description": "Veo 3.1",
-      "input_token_limit": 480,
-      "output_token_limit": 8192,
-      "supported_generation_methods": [
-        "predictLongRunning"
-      ],
-      "temperature": null,
-      "max_temperature": null,
-      "top_p": null,
-      "top_k": null,
-      "stop_sequences": null,
-      "thinking": null,
-      "thinking_config": null,
-      "supported_generation_method_details": []
-    },
-    "veo-3.1-lite-generate-preview": {
-      "name": "models/veo-3.1-lite-generate-preview",
-      "base_model_id": null,
-      "version": "3.1",
-      "display_name": "Veo 3.1 lite",
-      "description": "Veo 3.1 lite",
-      "input_token_limit": 480,
-      "output_token_limit": 8192,
-      "supported_generation_methods": [
-        "predictLongRunning"
-      ],
-      "temperature": null,
-      "max_temperature": null,
-      "top_p": null,
-      "top_k": null,
-      "stop_sequences": null,
-      "thinking": null,
-      "thinking_config": null,
-      "supported_generation_method_details": []
     }
   },
   "generated_at": "2026-08-28",
@@ -1373,8 +1520,8 @@
     "The numeric limits below are bootstrap/community-observed values, not contractual limits. The updater can replace individual fields with values observed in your own Google 429 QuotaFailure payloads.",
     "RPD means requests per day. LiteLLM can use rpm/tpm for deployment routing/limits; it does not currently expose a normal deployment-level rpd setting."
   ],
-  "last_models_refresh": "2026-10-22T09:45:39+00:00",
-  "last_official_classification_refresh": "2026-10-22T09:45:39+00:00",
+  "last_models_refresh": "2026-12-14T16:22:21+00:00",
+  "last_official_classification_refresh": "2026-12-14T16:10:27+00:00",
   "last_quota_observation": null,
   "limit_semantics": {
     "capacity_estimates": null,
@@ -1640,48 +1787,10 @@
   "raw_source_responses": {
     "models": {
       "url": "https://generativelanguage.googleapis.com/v1beta/models",
-      "fetched_at": "2026-10-22T09:45:39+00:00",
+      "fetched_at": "2026-12-14T16:22:21+00:00",
       "body": [
         {
           "models": [
-            {
-              "name": "models/gemini-2.5-flash",
-              "version": "001",
-              "displayName": "Gemini 2.5 Flash",
-              "description": "Stable version of Gemini 2.5 Flash, our mid-size multimodal model that supports up to 1 million tokens, released in June of 2025.",
-              "inputTokenLimit": 1048576,
-              "outputTokenLimit": 65536,
-              "supportedGenerationMethods": [
-                "generateContent",
-                "countTokens",
-                "createCachedContent",
-                "batchGenerateContent"
-              ],
-              "temperature": 1,
-              "topP": 0.95,
-              "topK": 64,
-              "maxTemperature": 2,
-              "thinking": true
-            },
-            {
-              "name": "models/gemini-2.5-pro",
-              "version": "2.5",
-              "displayName": "Gemini 2.5 Pro",
-              "description": "Stable release (June 17th, 2025) of Gemini 2.5 Pro",
-              "inputTokenLimit": 1048576,
-              "outputTokenLimit": 65536,
-              "supportedGenerationMethods": [
-                "generateContent",
-                "countTokens",
-                "createCachedContent",
-                "batchGenerateContent"
-              ],
-              "temperature": 1,
-              "topP": 0.95,
-              "topK": 64,
-              "maxTemperature": 2,
-              "thinking": true
-            },
             {
               "name": "models/gemini-2.5-flash-preview-tts",
               "version": "gemini-2.5-flash-exp-tts-2025-05-19",
@@ -1792,6 +1901,44 @@
               "version": "Gemini Pro Latest",
               "displayName": "Gemini Pro Latest",
               "description": "Latest release of Gemini Pro",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-2.5-pro",
+              "version": "2.5",
+              "displayName": "Gemini 2.5 Pro",
+              "description": "Stable release (June 17th, 2025) of Gemini 2.5 Pro",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-2.5-flash",
+              "version": "001",
+              "displayName": "Gemini 2.5 Flash",
+              "description": "Stable version of Gemini 2.5 Flash, our mid-size multimodal model that supports up to 1 million tokens, released in June of 2025.",
               "inputTokenLimit": 1048576,
               "outputTokenLimit": 65536,
               "supportedGenerationMethods": [
@@ -2064,6 +2211,24 @@
               "thinking": true
             },
             {
+              "name": "models/gemini-nano-banana-3",
+              "version": "3.0",
+              "displayName": "Nano Banana 3",
+              "description": "Gemini Nano Banana 3.",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
               "name": "models/gemini-3.5-flash",
               "version": "3.5-flash-05-2026",
               "displayName": "Gemini 3.5 Flash",
@@ -2122,7 +2287,24 @@
               "name": "models/gemini-omni-1.1-flash",
               "version": "001",
               "displayName": "Gemini Omni 1.1 Flash",
-              "description": "Gemini Omni 1.1 Flash ",
+              "description": "Gemini Omni 1.1 Flash",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-omni-1.2-flash",
+              "version": "001",
+              "displayName": "Gemini Omni 1.2 Flash",
+              "description": "Gemini Omni 1.2 Flash",
               "inputTokenLimit": 131072,
               "outputTokenLimit": 65536,
               "supportedGenerationMethods": [
@@ -2215,6 +2397,60 @@
               "description": "Gemini 4 Argon",
               "inputTokenLimit": 1048576,
               "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-carbon",
+              "version": "3.0",
+              "displayName": "Gemini 4 Carbon",
+              "description": "Gemini 4 Carbon",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-hydrogen",
+              "version": "3.0",
+              "displayName": "Gemini 4 Hydrogen",
+              "description": "Gemini 4 Hydrogen",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-neon",
+              "version": "3.0",
+              "displayName": "Gemini 4 Neon",
+              "description": "Gemini 4 Neon",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
               "supportedGenerationMethods": [
                 "generateContent",
                 "countTokens",
@@ -2362,6 +2598,22 @@
               "thinking": true
             },
             {
+              "name": "models/gemini-transcribe-1",
+              "version": "gemini-transcribe-1",
+              "displayName": "Gemini Transcribe 1",
+              "description": "Gemini Transcribe 1",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 262144,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
               "name": "models/antigravity-preview-05-2026",
               "version": "0.1",
               "displayName": "Antigravity Agent Preview",
@@ -2402,7 +2654,7 @@
               "version": "deepthink-exp-05-20",
               "displayName": "Deep Research Max Preview (Apr-21-2026)",
               "description": "Preview release (April 21st, 2026) of Deep Research Max",
-              "inputTokenLimit": 131072,
+              "inputTokenLimit": 1048576,
               "outputTokenLimit": 65536,
               "supportedGenerationMethods": [
                 "generateContent",
@@ -2419,24 +2671,7 @@
               "version": "deepthink-exp-05-20",
               "displayName": "Deep Research Preview (Apr-21-2026)",
               "description": "Preview release (April 21th, 2026) of Deep Research",
-              "inputTokenLimit": 131072,
-              "outputTokenLimit": 65536,
-              "supportedGenerationMethods": [
-                "generateContent",
-                "countTokens"
-              ],
-              "temperature": 1,
-              "topP": 0.95,
-              "topK": 64,
-              "maxTemperature": 2,
-              "thinking": true
-            },
-            {
-              "name": "models/deep-research-pro-preview-12-2025",
-              "version": "deepthink-exp-05-20",
-              "displayName": "Deep Research Pro Preview (Dec-12-2025)",
-              "description": "Preview release (December 12th, 2025) of Deep Research Pro",
-              "inputTokenLimit": 131072,
+              "inputTokenLimit": 1048576,
               "outputTokenLimit": 65536,
               "supportedGenerationMethods": [
                 "generateContent",
@@ -2503,39 +2738,6 @@
               "temperature": 0.2,
               "topP": 1,
               "topK": 40
-            },
-            {
-              "name": "models/veo-3.1-generate-preview",
-              "version": "3.1",
-              "displayName": "Veo 3.1",
-              "description": "Veo 3.1",
-              "inputTokenLimit": 480,
-              "outputTokenLimit": 8192,
-              "supportedGenerationMethods": [
-                "predictLongRunning"
-              ]
-            },
-            {
-              "name": "models/veo-3.1-fast-generate-preview",
-              "version": "3.1",
-              "displayName": "Veo 3.1 fast",
-              "description": "Veo 3.1 fast",
-              "inputTokenLimit": 480,
-              "outputTokenLimit": 8192,
-              "supportedGenerationMethods": [
-                "predictLongRunning"
-              ]
-            },
-            {
-              "name": "models/veo-3.1-lite-generate-preview",
-              "version": "3.1",
-              "displayName": "Veo 3.1 lite",
-              "description": "Veo 3.1 lite",
-              "inputTokenLimit": 480,
-              "outputTokenLimit": 8192,
-              "supportedGenerationMethods": [
-                "predictLongRunning"
-              ]
             },
             {
               "name": "models/gemini-3.5-transcribe-live",
@@ -2650,6 +2852,30 @@
               "thinking": true
             },
             {
+              "name": "models/gemini-4-live",
+              "version": "3.1-flash-live-03-2026",
+              "displayName": "Gemini 4 Live",
+              "description": "Gemini 4 Live",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "bidiGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/genie-4",
+              "version": "001",
+              "displayName": "Genie 4",
+              "description": "Real-time audio-video generation model",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536
+            },
+            {
               "name": "models/gemini-robotics-er-2-streaming-preview",
               "version": "2-streaming-preview",
               "displayName": "Gemini Robotics-ER 2 Streaming Preview",
@@ -2680,6 +2906,36 @@
               "maxTemperature": 2
             },
             {
+              "name": "models/gemini-4-live-translate",
+              "version": "gemini-4-live-translate",
+              "displayName": "Gemini 4 Live Translate",
+              "description": "Gemini 4 Live Translate",
+              "inputTokenLimit": 16384,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "bidiGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/gemini-transcribe-live-1",
+              "version": "gemini-transcribe-live-1",
+              "displayName": "Gemini Transcribe Live 1",
+              "description": "Gemini Transcribe Live 1",
+              "inputTokenLimit": 32768,
+              "outputTokenLimit": 8192,
+              "supportedGenerationMethods": [
+                "bidiGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
               "name": "models/lyria-realtime-exp",
               "version": "lyria-realtime-exp",
               "displayName": "Lyria Realtime Experimental",
@@ -2688,6 +2944,17 @@
               "outputTokenLimit": 65536,
               "supportedGenerationMethods": [
                 "bidiGenerateMusic"
+              ]
+            },
+            {
+              "name": "models/gemini-decision-1",
+              "version": "gemini-decision-1",
+              "displayName": "Gemini Decision 1",
+              "description": "Gemini Decision 1",
+              "inputTokenLimit": 262144,
+              "outputTokenLimit": 1,
+              "supportedGenerationMethods": [
+                "createDecision"
               ]
             }
           ]
@@ -2983,12 +3250,6 @@
       "top_k": null,
       "max_temperature": null
     },
-    "deep-research-pro-preview-12-2025": {
-      "temperature": 1,
-      "top_p": null,
-      "top_k": null,
-      "max_temperature": null
-    },
     "gemini-2.5-computer-use-preview-10-2025": {
       "temperature": 1,
       "top_p": null,
@@ -3199,6 +3460,36 @@
       "top_k": null,
       "max_temperature": null
     },
+    "gemini-4-carbon": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
+    "gemini-4-hydrogen": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
+    "gemini-4-live": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
+    "gemini-4-live-translate": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
+    "gemini-4-neon": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
     "gemini-flash-latest": {
       "temperature": 1,
       "top_p": null,
@@ -3217,7 +3508,19 @@
       "top_k": null,
       "max_temperature": null
     },
+    "gemini-nano-banana-3": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
     "gemini-omni-1.1-flash": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
+    "gemini-omni-1.2-flash": {
       "temperature": 1,
       "top_p": null,
       "top_k": null,
@@ -3242,6 +3545,18 @@
       "max_temperature": null
     },
     "gemini-robotics-er-2-streaming-preview": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
+    "gemini-transcribe-1": {
+      "temperature": 1,
+      "top_p": null,
+      "top_k": null,
+      "max_temperature": null
+    },
+    "gemini-transcribe-live-1": {
       "temperature": 1,
       "top_p": null,
       "top_k": null,
@@ -3287,7 +3602,6 @@
   "thinking_models": [
     "deep-research-max-preview-04-2026",
     "deep-research-preview-04-2026",
-    "deep-research-pro-preview-12-2025",
     "gemini-2.5-computer-use-preview-10-2025",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
@@ -3312,10 +3626,16 @@
     "gemini-3.8-flash",
     "gemini-3.8-live-extended-thinking",
     "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-4-live",
+    "gemini-4-neon",
     "gemini-flash-latest",
     "gemini-flash-lite-latest",
     "gemini-nano-banana-2.1",
+    "gemini-nano-banana-3",
     "gemini-omni-1.1-flash",
+    "gemini-omni-1.2-flash",
     "gemini-omni-flash-preview",
     "gemini-pro-latest",
     "gemini-robotics-er-2-preview",
