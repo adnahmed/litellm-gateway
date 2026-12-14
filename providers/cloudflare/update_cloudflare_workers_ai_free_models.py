@@ -316,6 +316,24 @@ def yaml(data,mode):
         lines.append("")
     return "\n".join(lines).rstrip()+"\n"
 
+
+def sanitize_inventory(value, account=None, token=None):
+    # Persist catalog evidence, not account-identifying URLs or secrets.
+    if isinstance(value, str):
+        value = re.sub(r"(?i)(/accounts/)[a-f0-9]{32}(?=/|\\?|$)",
+                       r"\\g<1>{ACCOUNT_ID}", value)
+        if account:
+            value = value.replace(account, "{ACCOUNT_ID}")
+        if token:
+            value = value.replace(token, "[REDACTED]")
+        return value
+    if isinstance(value, dict):
+        return {key: sanitize_inventory(item, account, token) for key, item in value.items()}
+    if isinstance(value, list):
+        return [sanitize_inventory(item, account, token) for item in value]
+    return value
+
+
 def main():
     a=argparse.ArgumentParser()
     a.add_argument("--json",type=Path,default=DEFAULT_JSON); a.add_argument("--no-model-refresh",action="store_true")
@@ -368,6 +386,7 @@ def main():
       "capacity_estimates":{"note":"Requests/day are DERIVED from Neurons/request (published per-M input/output neuron costs), not RPD quotas — see capacity_estimates.profiles."},
       "notes":["RPM is separate from the Neuron budget and is task- or model-specific (default text generation 300); values parsed from the live limits page with static fallback for gaps.","Paid-billing-only models are excluded from the free pool (diagnostics.paid_billing_required_models); eligibility is live_catalog_model AND id not in paid list.","Positive neuron_pricing does not by itself mark a model paid — free-eligible models consume the shared free_allocation budget.","Per-request capacity figures are DERIVED estimates from neuron pricing, never RPD quotas."],
     }
+    data = sanitize_inventory(data, account, token)
     fs.save_json(args.json,data); print(f"Updated: {args.json}"); print(f"Free allocation: {daily:,} Neurons/day; reset 00:00 UTC")
     y=yaml(data,args.litellm_mode)
     if args.write_litellm:args.write_litellm.write_text(y); print(f"Wrote: {args.write_litellm}")

@@ -700,7 +700,7 @@
         "page_count": 1,
         "pages": [
           {
-            "url": "https://api.cloudflare.com/client/v4/accounts/d5ec0fe4c17d748f3e92855d791467da/ai/models/search?page=1&per_page=100&hide_experimental=false",
+            "url": "https://api.cloudflare.com/client/v4\\g<1>{ACCOUNT_ID}/ai/models/search?page=1&per_page=100&hide_experimental=false",
             "page": 1,
             "fetched_at": "2026-12-14T16:17:30+00:00",
             "payload": {
@@ -2862,7 +2862,7 @@
         "page_count": 1,
         "pages": [
           {
-            "url": "https://api.cloudflare.com/client/v4/accounts/d5ec0fe4c17d748f3e92855d791467da/ai/models/search?page=1&per_page=100&hide_experimental=false&format=openrouter",
+            "url": "https://api.cloudflare.com/client/v4\\g<1>{ACCOUNT_ID}/ai/models/search?page=1&per_page=100&hide_experimental=false&format=openrouter",
             "page": 1,
             "fetched_at": "2026-12-14T16:17:31+00:00",
             "payload": {
