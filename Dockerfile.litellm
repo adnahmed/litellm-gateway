@@ -21,7 +21,7 @@ RUN python /opt/gateway-tools/tokenizer_cache.py warm
 
 # No source patches, patch tool, hashes, or version equality assertions.
 # Check the integration interfaces in the actual image selected by :latest.
-COPY gateway_compat.py /opt/gateway-compat/gateway_compat.py
+COPY gateway_compat.py gateway_router_adapter.py /opt/gateway-compat/
 COPY warp_egress/ /opt/gateway-compat/warp_egress/
 FROM runtime AS verified
 RUN LITELLM_LOCAL_MODEL_COST_MAP=True python /opt/gateway-compat/gateway_compat.py

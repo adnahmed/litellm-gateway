@@ -14,6 +14,7 @@ from pathlib import Path
 
 import litellm
 from gateway_runtime import activate, documents, read_json, revision_path, write_json
+from gateway_router_adapter import uses_host_router, new_host_router, reconciliation_lock, retire_router
 from litellm.types.router import RouterGeneralSettings
 from plugins import gateway_revision
 
@@ -31,22 +32,27 @@ class Snapshot:
     cache: dict = field(default_factory=dict)
 
 
-class GenerationRouter(litellm.Router):
-    async def _ageneric_api_call_with_fallbacks_helper(self, model, original_generic_function, **kwargs):
-        from plugins.stream_admission import admission_failure, admit_stream
+HOST_ROUTER = uses_host_router()
 
-        async def admitted_call(**deployment_kwargs):
-            try:
-                response = await original_generic_function(**deployment_kwargs)
-            except Exception as error:
-                recovery = await admission_failure(error, deployment_kwargs)
-                if recovery is not error:
-                    raise recovery from error
-                raise
-            return await admit_stream(response, deployment_kwargs)
 
-        return await super()._ageneric_api_call_with_fallbacks_helper(model, admitted_call, **kwargs)
+if HOST_ROUTER:
+    GenerationRouter = None
+else:
+    class GenerationRouter(litellm.Router):
+        async def _ageneric_api_call_with_fallbacks_helper(self, model, original_generic_function, **kwargs):
+            from plugins.stream_admission import admission_failure, admit_stream
 
+            async def admitted_call(**deployment_kwargs):
+                try:
+                    response = await original_generic_function(**deployment_kwargs)
+                except Exception as error:
+                    recovery = await admission_failure(error, deployment_kwargs)
+                    if recovery is not error:
+                        raise recovery from error
+                    raise
+                return await admit_stream(response, deployment_kwargs)
+
+            return await super()._ageneric_api_call_with_fallbacks_helper(model, admitted_call, **kwargs)
 
 def _routing_callback(name):
     method = getattr(litellm.Router, name)
@@ -69,8 +75,9 @@ CALLBACKS = {
     "async_deployment_callback_on_failure": "_async_failure_callback",
     "deployment_callback_on_failure": "failure_callback",
 }
-for _name in CALLBACKS:
-    setattr(GenerationRouter, _name, staticmethod(_routing_callback(_name)))
+if not HOST_ROUTER:
+    for _name in CALLBACKS:
+        setattr(GenerationRouter, _name, staticmethod(_routing_callback(_name)))
 
 
 def validate_membership(router, config):
@@ -125,33 +132,43 @@ def prepare(revision, previous):
     unknown = set(settings) - set(litellm.Router.get_valid_args())
     if unknown:
         raise ValueError("Unsupported native router settings: " + ", ".join(sorted(unknown)))
-    router = GenerationRouter(
+    factory = new_host_router if HOST_ROUTER else GenerationRouter
+    router = factory(
         model_list=models,
         **settings,
         cache_responses=litellm.cache is not None,
         router_general_settings=RouterGeneralSettings(async_only_mode=True),
         ignore_invalid_deployments=False,
     )
-    validate_membership(router, config)
-    old = {row["model_info"]["id"]: row for row in previous.router.get_model_list()}
-    for row in router.get_model_list():
-        identifier = row["model_info"]["id"]
-        prior = old.get(identifier)
-        if prior and prior["litellm_params"].get("max_parallel_requests") == row["litellm_params"].get(
-            "max_parallel_requests"
-        ):
-            key = identifier + "_max_parallel_requests_client"
-            semaphore = previous.router.cache.get_cache(key=key, local_only=True)
-            if semaphore is not None:
-                router.cache.set_cache(key=key, value=semaphore, local_only=True)
-    return Snapshot(revision, config, quotas, router)
+    try:
+        validate_membership(router, config)
+        old = {row["model_info"]["id"]: row for row in previous.router.get_model_list()}
+        for row in router.get_model_list():
+            identifier = row["model_info"]["id"]
+            prior = old.get(identifier)
+            if prior and prior["litellm_params"].get("max_parallel_requests") == row["litellm_params"].get(
+                "max_parallel_requests"
+            ):
+                key = identifier + "_max_parallel_requests_client"
+                semaphore = previous.router.cache.get_cache(key=key, local_only=True)
+                if semaphore is not None:
+                    router.cache.set_cache(key=key, value=semaphore, local_only=True)
+        return Snapshot(revision, config, quotas, router)
+    except BaseException:
+        retire_router(router)
+        raise
 
 
 async def watch():
     from litellm.proxy import proxy_server as proxy
 
+    retired = []
     while True:
         await asyncio.sleep(5)
+        for snapshot in retired[:]:
+            if snapshot.inflight == 0:
+                retire_router(snapshot.router)
+                retired.remove(snapshot)
         desired = None
         candidate = None
         try:
@@ -169,8 +186,9 @@ async def watch():
                 continue
             # Parsing and client construction do not block the serving event loop.
             candidate = await asyncio.to_thread(prepare, desired, previous)
-            async with proxy.MODEL_RECONCILE_LOCK:
+            async with reconciliation_lock(proxy):
                 if read_json(ROOT / "requested.json")["revision"] != desired:
+                    retire_router(candidate.router)
                     continue
                 await asyncio.to_thread(activate, ROOT, desired)
                 # No await between these assignments: one event-loop commit point.
@@ -178,6 +196,8 @@ async def watch():
                 proxy.llm_router = candidate.router
                 proxy.llm_model_list = candidate.router.get_model_list()
                 proxy.user_config_file_path = str(ROOT / "revisions" / desired / "litellm.yaml")
+                if HOST_ROUTER:
+                    retired.append(previous)
             await asyncio.to_thread(record_applied, candidate)
             (ROOT / "application-failure.json").unlink(missing_ok=True)
             log.warning("Gateway revision applied online: %s; previous inflight=%s", desired, previous.inflight)
@@ -190,6 +210,8 @@ async def watch():
             if candidate is not None and gateway_revision.current() is candidate:
                 log.error("Gateway revision serves online; status publication will retry: %s", type(exc).__name__)
                 continue
+            if candidate is not None:
+                retire_router(candidate.router)
             log.error("Gateway live revision rejected; serving revision unchanged: %s: %s", type(exc).__name__, detail)
             try:
                 write_json(
@@ -266,16 +288,19 @@ def install():
             proxy.llm_router = snapshot.router
             proxy.llm_model_list = snapshot.router.get_model_list()
             gateway_revision.publish(snapshot)
-            for name, registry in CALLBACKS.items():
-                callbacks = getattr(litellm, registry)
-                callbacks[:] = [
-                    callback
-                    for callback in callbacks
-                    if getattr(callback, "__self__", None) not in (startup_router, snapshot.router)
-                ]
-                callback = getattr(GenerationRouter, name)
-                if callback not in callbacks:
-                    callbacks.append(callback)
+            if HOST_ROUTER:
+                retire_router(startup_router)
+            else:
+                for name, registry in CALLBACKS.items():
+                    callbacks = getattr(litellm, registry)
+                    callbacks[:] = [
+                        callback
+                        for callback in callbacks
+                        if getattr(callback, "__self__", None) not in (startup_router, snapshot.router)
+                    ]
+                    callback = getattr(GenerationRouter, name)
+                    if callback not in callbacks:
+                        callbacks.append(callback)
             del startup_router
             record_applied(snapshot)
             task = asyncio.create_task(watch(), name="gateway-live-reload")

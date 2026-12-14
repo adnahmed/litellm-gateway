@@ -43,7 +43,8 @@ def check_gateway_interfaces() -> None:
     _require(inspect.iscoroutinefunction(process), "async request processing")
     _require("llm_router" in inspect.signature(process).parameters, "request llm_router")
     _require(inspect.iscoroutinefunction(proxy.ProxyConfig.add_deployment), "async model reconciliation")
-    _require(hasattr(proxy.MODEL_RECONCILE_LOCK, "__aenter__"), "model reconciliation lock")
+    from gateway_router_adapter import reconciliation_lock, uses_host_router
+    reconciliation_lock(proxy)
     inspect.signature(proxy.ReconcileOutcome).bind(still_desired=frozenset(), live_after=frozenset())
     inspect.signature(proxy.resolve_complexity_router_plugins).bind("alias", {}, None)
     inspect.signature(proxy.resolve_routing_plugins).bind(
@@ -52,11 +53,18 @@ def check_gateway_interfaces() -> None:
     RouterGeneralSettings(async_only_mode=True)
     for name in ("get_valid_args", "get_model_list", "get_model_ids"):
         _require(callable(getattr(litellm.Router, name, None)), "Router." + name)
-    helper = getattr(litellm.Router, "_ageneric_api_call_with_fallbacks_helper", None)
-    if helper is None:
-        raise RuntimeError("Incompatible upstream gateway interface: async generic deployment boundary")
-    _require(inspect.iscoroutinefunction(helper), "async generic deployment boundary")
-    inspect.signature(helper).bind(None, model="interface-check", original_generic_function=None)
+    if uses_host_router():
+        from litellm.router import build_router_config, router_arguments
+        from litellm.router_python_host import PythonHost
+        for name in ("registry", "apply", "observe", "retire", "from_config"):
+            _require(callable(getattr(litellm.Router, name, None)), "host Router." + name)
+        inspect.signature(litellm.Router.from_config).bind(None, host=PythonHost())
+        inspect.signature(PythonHost.invoke).bind(PythonHost(), "acompletion")
+        _require(callable(build_router_config) and callable(router_arguments), "host router configuration")
+    else:
+        helper = getattr(litellm.Router, "_ageneric_api_call_with_fallbacks_helper", None)
+        _require(inspect.iscoroutinefunction(helper), "async generic deployment boundary")
+        inspect.signature(helper).bind(None, model="interface-check", original_generic_function=None)
     for name, registry in {
         "deployment_callback_on_success": "_async_success_callback",
         "sync_deployment_callback_on_success": "success_callback",

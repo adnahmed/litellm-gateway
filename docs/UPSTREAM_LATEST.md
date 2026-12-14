@@ -30,6 +30,26 @@ its existing non-WARP proxy controllers and allowed-backend settings unchanged.
 The old `compose.warp-egress.yaml` is a retired, optional legacy overlay; do not add
 it to this deployment. No Cloudflare service, client or account is added.
 
+## Rust-backed router migration
+
+New upstream releases expose a host-backed Router instead of allowing Router
+subclasses. The gateway now selects the supported host interface at runtime,
+with the legacy generic deployment adapter retained for older releases. The
+host wraps async inference streams inside the upstream attempt boundary so
+lazy provider failures remain eligible for the native fallback policy.
+
+The reconciliation lock is resolved from the installed interface. Old host
+router generations retire only after their pinned requests drain; rejected
+candidates are retired without publishing them. The build still fails closed
+on missing integration interfaces. Neither credential identity, catalog
+eligibility, regional restrictions nor the existing quota configuration is
+changed by this migration.
+
+Verify an upgrade with the installed image's compatibility check, provider-free
+stream/fallback tests, an authenticated completion and stream, and an isolated
+online revision application before replacing the running gateway. The moving
+base tag and the daily provider inventory schedule remain separate mechanisms.
+
 ## Context behavior: no migration-specific policy
 
 The follow-up removes the three optional fields added by the original migration:

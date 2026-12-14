@@ -112,6 +112,7 @@ class AdmissionTests(unittest.IsolatedAsyncioTestCase):
         await response.aclose()
         self.assertTrue(source.closed)
 
+    @unittest.skipIf(GenerationRouter is None, 'legacy router only; host equivalent tested below')
     async def test_native_generic_deployment_call_includes_admission(self):
         error = litellm.AuthenticationError("account disabled", model="example", llm_provider="gemini")
         source = Source([], error)
@@ -131,6 +132,64 @@ class AdmissionTests(unittest.IsolatedAsyncioTestCase):
                 await router._ageneric_api_call_with_fallbacks_helper("family", provider, stream=True)
         self.assertEqual(observed, [error])
         provider.assert_awaited_once()
+
+    async def test_host_provider_stream_admission(self):
+        from gateway_router_adapter import admission_endpoint
+
+        error = litellm.AuthenticationError("account disabled", model="example", llm_provider="gemini")
+        source = Source([], error)
+        provider = AsyncMock(return_value=source)
+        endpoint = admission_endpoint(provider)
+        with self.assertRaises(litellm.AuthenticationError) as caught:
+            await endpoint(model="family", stream=True)
+        self.assertIs(caught.exception, error)
+        self.assertTrue(source.closed)
+        provider.assert_awaited_once()
+
+    async def test_host_endpoint_preserves_nonstream_call(self):
+        from gateway_router_adapter import admission_endpoint
+        response = object()
+        provider = AsyncMock(return_value=response)
+        self.assertIs(await admission_endpoint(provider)(model="family", stream=False), response)
+        self.runtime_failure.assert_not_awaited()
+
+    @unittest.skipUnless(GenerationRouter is None, "native host-router integration only")
+    async def test_host_router_retries_lazy_stream_on_fallback(self):
+        from gateway_router_adapter import new_host_router
+        router = new_host_router(
+            model_list=[
+                {"model_name": "fixture-high", "litellm_params": {"model": "openai/gpt-4o", "api_key": "fixture"},
+                 "model_info": {"id": "fixture-high"}},
+                {"model_name": "fixture-low", "litellm_params": {"model": "openai/gpt-4o-mini", "api_key": "fixture"},
+                 "model_info": {"id": "fixture-low"}},
+            ],
+            num_retries=0, fallbacks=[{"fixture-high": ["fixture-low"]}],
+        )
+        original = litellm.acompletion
+        source = Source([{"choices": [{"delta": {"role": "assistant"}, "finish_reason": None}]}],
+                        litellm.AuthenticationError("fixture failure", model="gpt-4o", llm_provider="openai"))
+        attempts = []
+
+        async def provider(*args, **kwargs):
+            model = kwargs.get("model")
+            attempts.append(model)
+            if model == "gpt-4o" or model == "openai/gpt-4o":
+                return source
+            kwargs["mock_response"] = "fixture ok"
+            return await original(*args, **kwargs)
+
+        try:
+            with patch.object(litellm, "acompletion", provider):
+                stream = await router.acompletion(model="fixture-high",
+                    messages=[{"role": "user", "content": "hello"}], stream=True)
+                chunks = [chunk async for chunk in stream]
+            self.assertTrue(chunks)
+            self.assertTrue(source.closed)
+            self.assertEqual(len(attempts), 2)
+            self.assertIn("gpt-4o", attempts[0])
+            self.assertIn("gpt-4o-mini", attempts[1])
+        finally:
+            router.retire()
 
     async def test_held_key_is_filtered_before_native_shuffle(self):
         callback = object.__new__(RuntimeResilience)
