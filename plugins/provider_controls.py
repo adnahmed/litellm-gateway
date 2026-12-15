@@ -63,6 +63,15 @@ def exclusion(profile, selected=None):
     selected = settings() if selected is None else selected
     provider = profile.get('provider', 'unknown')
     credential = profile.get('credential_slot') or profile.get('quota_credential', 'unknown')
+    # Only advertised zero-cost/account-confirmed-free routes are admitted.
+    # Credit/trial/preview routes require independently verified no-charge
+    # account policy before being classified as account_confirmed_free.
+    if profile.get('access_class') is not None and profile.get('access_class') not in {
+        'zero_cost', 'account_confirmed_free', 'local'
+    }:
+        return 'route lacks confirmed zero-cost access'
+    if profile.get('credential_required') is True and not os.getenv(credential, '').strip():
+        return 'required provider credential is not loaded'
     if provider in selected.get('disabled_providers', []):
         return 'provider paused by owner'
     if credential in selected.get('disabled_credentials', {}).get(provider, []):

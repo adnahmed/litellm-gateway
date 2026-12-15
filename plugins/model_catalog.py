@@ -44,7 +44,7 @@ def model_cards(config):
             card.update(context_window=context, contextWindow=context, context_length=context)
             card["top_provider"]["context_length"] = context
         if output:
-            card.update(max_tokens=output, maxTokens=output)
+            card.update(max_tokens=output, maxTokens=output, max_output_tokens=output)
             card["top_provider"]["max_completion_tokens"] = output
         if input_limit:
             card["max_input_tokens"] = input_limit
@@ -57,5 +57,20 @@ def enrich_models(payload, config):
     if isinstance(payload, dict) and isinstance(payload.get("data"), list):
         for row in payload["data"]:
             if isinstance(row, dict) and row.get("id") in cards:
-                row.update(cards[row["id"]])
+                card = cards[row["id"]]
+                row.update(card)
+                if card["routing_mode"] == "auto":
+                    # API discovery gives agents a practical per-turn default,
+                    # not a physical maximum that consumes their entire context.
+                    # Explicit requests and physical families keep actual limits.
+                    physical = card.get("max_output_tokens")
+                    context = card.get("context_window")
+                    if physical and context and context > 1:
+                        default = min(16384, physical, max(1, context // 4))
+                        row["max_available_output_tokens"] = physical
+                        row["maxTokens"] = default
+                        row["max_tokens"] = default
+                        row["max_output_tokens"] = default
+                        row["top_provider"] = {**card["top_provider"], "max_completion_tokens": default}
+                        row["output_budget_semantics"] = "recommended_per_turn_not_physical_limit"
     return payload

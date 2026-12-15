@@ -18,7 +18,7 @@ import litellm
 from litellm.integrations.custom_logger import CustomLogger
 from redis.asyncio import Redis
 
-from plugins.runtime_policy import failure_class, identity, status_code
+from plugins.runtime_policy import failure_class, identity, status_code, retry_after_seconds
 
 log = logging.getLogger("runtime_resilience")
 from plugins.opencode_sessions import CredentialSessions
@@ -507,11 +507,19 @@ class RuntimeResilience(CustomLogger):
             evidence_id,
         )
         scope, seconds = "route", 0
-        if category in {"credential_auth", "billing_required"}:
+        if category in {"credential_auth", "billing_required", "account_access"}:
             scope, seconds = "account", 3600
+        elif category == "rate_limit":
+            # Keep evidence scoped to the affected credential and physical model.
+            # An upstream IP-wide limit is authoritative, not a global gateway
+            # credit allowance. Do not infer that unrelated accounts are exhausted
+            # or change egress to bypass a provider throttle.
+            scope = "account" if ident["provider"] == "kilo" else "route"
+            seconds = retry_after_seconds(exception) or (3600 if ident["provider"] == "kilo" else 60)
         elif category == "credential_access":
             # A generic 403 does not prove all models on the account are denied.
-            # Rate limits and transient failures are left to native LiteLLM cooldowns.
+            # Transient failures use native cooldowns; observed rate limits
+            # also receive a credential-scoped cross-alias hold above.
             scope, seconds = "route", 900
         elif category == "region_access" and ident["provider"] == "gemini":
             # The egress callback records a Gemini-only hold on the observed exit.

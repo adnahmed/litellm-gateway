@@ -59,6 +59,7 @@ class RequestProfile:
     requires_json_schema: bool = False
     requires_json_object: bool = False
     requires_tools: bool = False
+    requires_reasoning: bool = False
     requires_tool_schema_unions: bool = False
     required_tool_choice: str | None = None
     requires_vision: bool = False
@@ -83,6 +84,9 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
     members = (config.get("families") or {}).get(family, [family])
     lanes = config.get("lane_profiles") or {}
     reasons: list[str] = []
+    from plugins.provider_controls import exclusion, settings
+    controls = settings()
+    available = 0
     # The native router can select ANY deployment in a family. A single
     # compatible slot is insufficient for native schemas or image/file inputs.
     require_all = (
@@ -93,6 +97,11 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
     )
     for member in members:
         lane = lanes.get(member) or {}
+        # Excluded slots cannot satisfy a family, even if their metadata
+        # advertises a larger context. Count only admitted physical lanes.
+        if exclusion(lane, controls):
+            continue
+        available += 1
         from plugins.request_limits import capacity_reasons
 
         rejected = capacity_reasons(lane, profile.expected_input_tokens, profile.requested_max_output_tokens)
@@ -126,6 +135,11 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
             rejected.append("vision_input_unsupported_or_unverified")
         if profile.requires_files and capabilities.get("file_input") is not True:
             rejected.append("file_input_unsupported_or_unverified")
+        if profile.requires_reasoning and (
+            capabilities.get("reasoning") is not True
+            or (lane.get("reasoning_transform") or {}).get("applied") is True
+        ):
+            rejected.append("reasoning_unavailable_or_disabled")
         if profile.requires_tools and capabilities.get("tools") is False:
             rejected.append("tools_unsupported")
         if profile.required_tool_choice not in (None, "none", "auto") and capabilities.get("tool_choice") is False:
@@ -145,7 +159,7 @@ def family_satisfies(config: dict[str, Any], family: str, profile: RequestProfil
         if not rejected and not require_all:
             return True, []
         reasons.extend(reason for reason in rejected if reason not in reasons)
-    if require_all and not reasons:
+    if require_all and available and not reasons:
         return True, []
     return False, reasons or ["no eligible deployment"]
 
@@ -245,7 +259,21 @@ class RequestProfileRouter:
             )
             exc._applypilot_error_code = code
             raise exc
-        context.candidate_models = eligible
+        alias = (context.metadata or {}).get("applypilot_requested_alias")
+        if eligible and (profile.requires_reasoning or alias in {"agent-reasoning", "quality", "agent-code"}):
+            # The installed upstream router picks uniformly at random from
+            # the remaining candidates. Choose one ranked initial family;
+            # preserve the full compatible fallback map at ingress.
+            import asyncio
+            from plugins.route_quality import observations, family_ranks
+
+            evidence = await asyncio.to_thread(observations)
+            ranks, _ = family_ranks(self.config, eligible, profile, evidence)
+            selected = min(eligible, key=lambda family: ranks[family])
+            context.signals["quality_selected_family"] = selected
+            context.candidate_models = [selected]
+        else:
+            context.candidate_models = eligible
         context.signals["request_profile"] = profile.to_dict()
         context.signals["eligible_families"] = eligible
         context.signals["request_profile_filtered"] = excluded
@@ -411,6 +439,14 @@ class RequestProfileCallback(CustomLogger):
             data["max_fallbacks"] = clamp_fallback_depth(data.get("max_fallbacks"), _configured_fallback_depth())
             model = str(data.get("model"))
             max_targets = None
+            quality_ranks = None
+            if profile.requires_reasoning or model in {"agent-reasoning", "quality", "agent-code"}:
+                from plugins.route_quality import observations, family_ranks
+                catalog = _load_config()
+                quality_ranks = family_ranks(
+                    catalog, list((catalog.get("families") or {}).keys()), profile,
+                    await asyncio.to_thread(observations),
+                )
             retry_policies = credential_retry_policies(_load_config())
             retry_policies.update(data.get("model_group_retry_policy") or {})
             data["model_group_retry_policy"] = retry_policies
@@ -444,6 +480,7 @@ class RequestProfileCallback(CustomLogger):
                     profile,
                     allowed_families=allowed_families,
                     max_targets=max_targets,
+                    quality_ranks=quality_ranks,
                 )
             # Apply the same region/signature and public-pool restrictions to
             # native context fallbacks. Do not implement another dispatch loop.
@@ -651,17 +688,19 @@ def _configured_public_pools() -> dict[str, frozenset[str]]:
 
 
 def credential_retry_policies(config):
-    """Give native same-family auth recovery one opportunity per other key."""
+    """Do not multiply authentication retries by credential count."""
     credentials = {}
     for lane in (config.get("lane_profiles") or {}).values():
         family = lane.get("family_model_name")
         slot = lane.get("credential_slot") or lane.get("quota_credential")
         if family and slot:
             credentials.setdefault(family, set()).add(slot)
-    return {family: {"AuthenticationErrorRetries": len(slots) - 1} for family, slots in credentials.items()}
+    # Reject missing/denied accounts and use independent eligible fallback routes.
+    # Do not repeatedly retry credentials on authentication failure.
+    return {family: {"AuthenticationErrorRetries": 0} for family in credentials}
 
 
-def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None, max_targets: int | None = None):
+def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None, max_targets: int | None = None, quality_ranks=None):
     """Preserve source keys (including empty results); narrow, never widen.
 
     Both LiteLLM supported shapes are retained: flat family strings, or a list
@@ -680,17 +719,55 @@ def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None, m
             )[0]
         return eligibility[family]
 
-    def targets(values):
+    physical_sets = {}
+    controls = None
+    if quality_ranks:
+        from plugins.provider_controls import exclusion, settings
+        controls = settings()
+    lanes = config.get("lane_profiles") or {}
+    families = config.get("families") or {}
+
+    def physical_set(family):
+        if family not in physical_sets:
+            rows = []
+            for member in families.get(family, [family]):
+                lane = lanes.get(member)
+                if lane and not exclusion(lane, controls):
+                    rows.append((
+                        lane.get("provider"), lane.get("inventory_model_id"),
+                        lane.get("credential_slot") or lane.get("quota_credential"),
+                        lane.get("physical_protocol"),
+                        bool((lane.get("reasoning_transform") or {}).get("applied")),
+                    ))
+            physical_sets[family] = frozenset(rows)
+        return physical_sets[family]
+
+    def targets(values, source=None):
         if not isinstance(values, list) or any(not isinstance(v, str) for v in values):
             raise ValueError("fallback targets must be family names")
         # Filter before limiting; structured reasoning retains every compatible target.
-        selected = []
-        for value in dict.fromkeys(values):
-            if eligible(value):
-                selected.append(value)
-                if max_targets is not None and len(selected) >= max_targets:
-                    break
-        return selected
+        selected = [value for value in dict.fromkeys(values) if eligible(value)]
+        if quality_ranks:
+            from plugins.route_quality import diverse_order
+            selected = diverse_order(selected, *quality_ranks, source=source)
+            # Aliases can name the exact same model, protocol, and credential
+            # set. Avoid spending fallback attempts repeating identical routes.
+            # Distinct credentials and differing physical contracts are retained.
+            seen = set()
+            if source is not None:
+                origin = physical_set(source)
+                if origin:
+                    seen.add(origin)
+            deduped = []
+            for family in selected:
+                signature = physical_set(family)
+                if signature and signature in seen:
+                    continue
+                if signature:
+                    seen.add(signature)
+                deduped.append(family)
+            selected = deduped
+        return selected if max_targets is None else selected[:max_targets]
 
     if all(isinstance(value, str) for value in fallbacks):
         return targets(fallbacks)
@@ -698,7 +775,7 @@ def compatible_fallbacks(fallbacks, config, profile, *, allowed_families=None, m
     for row in fallbacks:
         if not isinstance(row, dict) or not all(isinstance(name, str) for name in row):
             raise ValueError("invalid fallback mapping")
-        result.append({name: targets(values) for name, values in row.items()})
+        result.append({name: targets(values, source=name) for name, values in row.items()})
     return result
 
 
@@ -726,6 +803,7 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
             "requires_json_schema",
             "requires_json_object",
             "requires_tools",
+            "requires_reasoning",
             "requires_tool_schema_unions",
             "requires_vision",
             "requires_files",
@@ -744,6 +822,15 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
 
     tools = request_data.get("tools") or request_data.get("functions")
     requires_tools = bool(tools)
+    reasoning = request_data.get("reasoning")
+    effort = request_data.get("reasoning_effort")
+    if isinstance(reasoning, dict):
+        effort = reasoning.get("effort") or effort
+    thinking = request_data.get("thinking")
+    requires_reasoning = (
+        effort in ("high", "xhigh", "max")
+        or isinstance(thinking, dict) and thinking.get("type") in ("enabled", "adaptive")
+    )
     from plugins.request_contract import tool_schema_uses_union_types
 
     requires_tool_schema_unions = tool_schema_uses_union_types(request_data)
@@ -798,6 +885,7 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
         requires_json_schema=requires_json_schema,
         requires_json_object=requires_json_object,
         requires_tools=requires_tools,
+        requires_reasoning=requires_reasoning,
         requires_tool_schema_unions=requires_tool_schema_unions,
         required_tool_choice=required_tool_choice,
         requires_vision=requires_vision,
@@ -814,6 +902,7 @@ def _classify_body(kwargs: dict[str, Any]) -> RequestProfile:
         "requires_json_schema",
         "requires_json_object",
         "requires_tools",
+        "requires_reasoning",
         "requires_tool_schema_unions",
         "requires_vision",
         "requires_files",
