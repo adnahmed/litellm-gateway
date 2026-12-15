@@ -25,3 +25,7 @@ COPY gateway_compat.py gateway_router_adapter.py /opt/gateway-compat/
 COPY warp_egress/ /opt/gateway-compat/warp_egress/
 FROM runtime AS verified
 RUN LITELLM_LOCAL_MODEL_COST_MAP=True python /opt/gateway-compat/gateway_compat.py
+
+# Use the optional dependency declared by the actual upstream LiteLLM image.
+COPY scripts/install_switchyard.py /opt/gateway-tools/install_switchyard.py
+RUN python /opt/gateway-tools/install_switchyard.py

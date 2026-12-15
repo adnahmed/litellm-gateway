@@ -799,7 +799,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
       custom_technical_keywords:
       - python
       - typescript
@@ -944,7 +944,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-fast-agnes-agnes-1-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -1154,7 +1154,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-general-agnes-agnes-1-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -1413,7 +1413,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-code-agnes-agnes-2-0-flash
   model_info:
     managed_by: applypilot-refresh
@@ -1718,7 +1718,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-reasoning-agnes-agnes-2-0-flash
   model_info:
     managed_by: applypilot-refresh
@@ -2027,7 +2027,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-long-context-agnes-agnes-1-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -2214,7 +2214,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-vision-agnes-agnes-1-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -2523,7 +2523,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-browser-agnes-agnes-2-0-flash
   model_info:
     managed_by: applypilot-refresh
@@ -2556,7 +2556,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-opportunistic-nvidia-nvidia-ising-calibration-1-5-31b
   model_info:
     managed_by: applypilot-refresh
@@ -2590,7 +2590,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-structured-fast-gemini-gemini-3-5-flash-lite
   model_info:
     managed_by: applypilot-refresh
@@ -2624,7 +2624,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-structured-gemini-gemini-3-5-flash-lite
   model_info:
     managed_by: applypilot-refresh
@@ -2656,7 +2656,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-structured-reasoning-gemini-gemini-3-5-flash-lite
   model_info:
     managed_by: applypilot-refresh
@@ -2775,7 +2775,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-local-json-fast-agnes-agnes-1-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -2894,7 +2894,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-local-json-agnes-agnes-1-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -3286,7 +3286,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-fast-agnes-agnes-1-5-flash
   model_info:
     managed_by: applypilot-refresh
@@ -4422,7 +4422,7 @@ model_list:
       classifier_type: heuristic
       session_affinity: false
       plugins:
-      - plugins.request_profile_router.request_profile_router
+      - plugins.agent_progress_router.agent_progress_router
     complexity_router_default_model: family-reasoning-agnes-agnes-2-0-flash
   model_info:
     managed_by: applypilot-refresh

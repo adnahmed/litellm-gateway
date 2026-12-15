@@ -2212,7 +2212,7 @@ def auto_router_entry(
         "tiers": tiers,
         "classifier_type": "heuristic",
         "session_affinity": False,
-        "plugins": ["plugins.request_profile_router.request_profile_router"],
+        "plugins": ["plugins.agent_progress_router.agent_progress_router"],
     }
     if smart:
         c.update(

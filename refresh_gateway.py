@@ -223,6 +223,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     try:
         with workflow_lock():
+            if not a.generate_only and not a.check_only and not a.offline and a.runtime_dir:
+                # Public benchmark metadata only; never run during offline/generate-only.
+                run_stage("Refresh public Arena model intelligence",
+                          [sys.executable, str(ROOT / "scripts" / "sync_arena_scores.py")], ROOT)
             if not a.generate_only:
                 code = run_stage("1. Refresh provider inventories" if not a.check_only else "Check provider inventories only", refresh_command(a), PROVIDERS)
                 if code:
