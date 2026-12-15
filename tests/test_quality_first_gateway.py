@@ -11,7 +11,7 @@ from plugins.model_catalog import enrich_models
 from plugins.provider_controls import exclusion
 from plugins.request_profile_router import RequestProfile, compatible_fallbacks, family_satisfies
 from plugins.route_quality import family_ranks
-from plugins.runtime_resilience import RuntimeResilience
+from plugins.runtime_resilience import RuntimeResilience, prepare_outbound
 
 
 def lane(slot, model="strong", reasoning=True, provider="example"):
@@ -84,6 +84,18 @@ class QualityGateway(unittest.TestCase):
                          RuntimeResilience.hold_key(obj, dict(a, model="two"), "account"))
         self.assertNotEqual(RuntimeResilience.hold_key(obj, a, "route"),
                             RuntimeResilience.hold_key(obj, dict(a, model="two"), "route"))
+
+    def test_groq_optional_cache_hint(self):
+        data = {"prompt_cache_key": "session", "extra_body": {"prompt_cache_key": "session"},
+                "reasoning_effort": "high", "tools": [{"type": "function", "function": {"name": "test"}}]}
+        other = dict(data, extra_body=dict(data["extra_body"]))
+        prepare_outbound(data, {"provider": "groq", "model": "openai/gpt-oss-120b", "profile": {}})
+        self.assertNotIn("prompt_cache_key", data)
+        self.assertNotIn("prompt_cache_key", data["extra_body"])
+        self.assertEqual(data["reasoning_effort"], "high")
+        self.assertTrue(data["tools"])
+        prepare_outbound(other, {"provider": "openrouter", "model": "test", "profile": {}})
+        self.assertEqual(other["prompt_cache_key"], "session")
 
     def test_discovery_budget_is_not_physical_ceiling(self):
         config = {"model_list": [

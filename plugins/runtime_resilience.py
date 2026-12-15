@@ -122,9 +122,14 @@ def prepare_outbound(data: dict[str, Any], ident: dict[str, Any], session: str |
             data["extra_body"] = body
 
     if provider == "groq":
+        # Groq rejects the optional OpenAI Responses session-cache hint.
+        # Strip it only at this provider boundary; preserve reasoning and
+        # native prompt caching/other providers' supported cache controls.
         data.pop("chat_template_kwargs", None)
+        data.pop("prompt_cache_key", None)
         body = dict(data.get("extra_body") or {})
         body.pop("chat_template_kwargs", None)
+        body.pop("prompt_cache_key", None)
         if "extra_body" in data:
             data["extra_body"] = body
         effort = data.get("reasoning_effort")
